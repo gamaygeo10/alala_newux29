@@ -62,7 +62,7 @@ export class PeoplePage implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.checkPatientMode();
+    this.loadPatientMode();
     this.peopleCards = this.getCards();
     if (this.peopleCards.length > 0) this.setCard(0);
 
@@ -150,17 +150,6 @@ export class PeoplePage implements OnInit, OnDestroy {
       this.isPatientMode = localStorage.getItem('patientMode') === 'true';
     } catch { this.isPatientMode = false; }
   }
-  
-  // Handle patient mode toggle from footer
-  onPatientModeToggle() {
-    this.isPatientMode = !this.isPatientMode;
-    localStorage.setItem('patientMode', this.isPatientMode.toString());
-    
-    // Dispatch event to notify other components
-    window.dispatchEvent(new CustomEvent('patientMode-changed', {
-      detail: this.isPatientMode
-    }));
-  }
 
   // ===== Data IO =====
   private storageKey(): string {
@@ -214,26 +203,14 @@ export class PeoplePage implements OnInit, OnDestroy {
         
         console.log('👥 People page: Final mapped cards:', mapped.length);
         
-        // Only update if Firebase has data, otherwise preserve local storage
-        if (mapped.length > 0) {
-          console.log('👥 People page: Firebase has data, updating with Firebase cards');
-          // Newest first (createdAt sorting is already applied upstream, but enforce here)
-          // Update local storage for offline support
-          this.saveCards(mapped);
-          
-          this.peopleCards = mapped;
-          if (this.peopleCards.length > 0 && !this.currentCard) this.setCard(0);
-          
-          console.log(`👥 People page: Loaded ${mapped.length} people flashcards from Firebase`);
-        } else {
-          console.log('👥 People page: Firebase returned empty, preserving local storage data');
-          // Don't override local storage data if Firebase is empty
-          // Just ensure we have the current local data displayed
-          if (this.peopleCards.length === 0) {
-            this.peopleCards = this.getCards();
-            if (this.peopleCards.length > 0 && !this.currentCard) this.setCard(0);
-          }
-        }
+        // Newest first (createdAt sorting is already applied upstream, but enforce here)
+        // Update local storage for offline support
+        this.saveCards(mapped);
+        
+        this.peopleCards = mapped;
+        if (this.peopleCards.length > 0 && !this.currentCard) this.setCard(0);
+        
+        console.log(`👥 People page: Loaded ${mapped.length} people flashcards from Firebase`);
       });
     } catch (e) {
       console.error('Failed to attach flashcards subscription:', e);
@@ -254,28 +231,9 @@ export class PeoplePage implements OnInit, OnDestroy {
 
     const storedDur = Number(this.currentCard?.duration ?? 0);
     this.buildPlayer(this.currentCard?.audio, storedDur);
-    
-    // Force UI update for the new card
-    this.cdr.detectChanges();
   }
-  
-  nextCard() { 
-    this.setCard(this.currentIndex + 1); 
-  }
-  
-  prevCard() { 
-    this.setCard(this.currentIndex - 1); 
-  }
-  
-  // Check if we can go to previous card
-  canGoPrevious(): boolean {
-    return this.peopleCards.length > 0;
-  }
-  
-  // Check if we can go to next card
-  canGoNext(): boolean {
-    return this.peopleCards.length > 0;
-  }
+  nextCard() { this.setCard(this.currentIndex + 1); }
+  prevCard() { this.setCard(this.currentIndex - 1); }
 
   // ===== Skip (recorded) =====
   skipCurrent() {
@@ -526,10 +484,8 @@ export class PeoplePage implements OnInit, OnDestroy {
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategory: 'people',
-        editLabel: this.currentCard.label,
-        editImage: this.currentCard.image,
-        editAudio: this.currentCard.audio,
-        editDuration: this.currentCard.duration || 0
+        editCardId: this.currentCard.id,
+        editLabel: this.currentCard.label
       }
     });
   }
@@ -562,36 +518,6 @@ export class PeoplePage implements OnInit, OnDestroy {
 
   closeImageModal() {
     this.isImageModalOpen = false;
-  }
-  
-  // Get the current person's name for display
-  getCurrentPersonName(): string {
-    return this.currentCard?.label || 'Unknown Person';
-  }
-  
-  // Get the current person's image for display
-  getCurrentPersonImage(): string {
-    return this.currentCard?.image || '';
-  }
-  
-  // Check if current card has audio
-  hasAudio(): boolean {
-    return !!(this.currentCard?.audio);
-  }
-  
-  // Get audio duration for display
-  getAudioDuration(): number {
-    return this.duration;
-  }
-  
-  // Get current audio time for display
-  getCurrentAudioTime(): number {
-    return this.currentTime;
-  }
-  
-  // Check if we're in patient mode for footer display
-  checkPatientMode() {
-    this.loadPatientMode();
   }
 
   // Debug method to check Firebase data
@@ -670,17 +596,12 @@ export class PeoplePage implements OnInit, OnDestroy {
   // Force reload from local storage (like Photo Memories does)
   reloadFromLocalStorage() {
     console.log('👥 People page: Force reloading from local storage...');
-    console.log('👥 People page: Storage key:', this.storageKey());
-    console.log('👥 People page: Raw localStorage data:', localStorage.getItem(this.storageKey()));
-    
     const previousCount = this.peopleCards.length;
     this.peopleCards = this.getCards();
     console.log('👥 People page: Reloaded cards from local storage:', this.peopleCards.length);
-    console.log('👥 People page: Cards data:', this.peopleCards);
     
     // Only update UI if data actually changed
     if (previousCount !== this.peopleCards.length) {
-      console.log('👥 People page: Card count changed, updating UI...');
       if (this.peopleCards.length > 0 && !this.currentCard) {
         this.setCard(0);
       } else if (this.peopleCards.length === 0) {
@@ -690,8 +611,6 @@ export class PeoplePage implements OnInit, OnDestroy {
       
       // Force UI update only when data changes
       this.cdr.detectChanges();
-    } else {
-      console.log('👥 People page: Card count unchanged, skipping UI update');
     }
   }
 

@@ -172,7 +172,7 @@
 }
 
 /* ===== Timeline ===== */
-.audio-timeline { width: 100%; max-width: 420px; padding: 0 4px; }
+.audio-timeline { width: 100%; max-width: 420px; padding: 0 8px; }
 .audio-timeline ion-range {
   --bar-background: rgba(255,255,255,0.35);
   --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
@@ -180,7 +180,6 @@
   --knob-size: 26px;
   --bar-height: 10px;
   --bar-border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(0,0,0,.12);
 }
 .audio-timeline.disabled { opacity: .5; }
 .time-display {
@@ -293,8 +292,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -323,7 +322,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -392,8 +391,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -422,7 +421,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -491,8 +490,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -521,7 +520,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -593,8 +592,8 @@ ion-back-button:active,
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -623,7 +622,7 @@ ion-back-button:active,
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -694,8 +693,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -724,7 +723,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -793,8 +792,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -823,7 +822,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -892,8 +891,8 @@ ion-back-button::part(icon) {
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -922,7 +921,7 @@ ion-back-button::part(icon) {
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     
@@ -994,8 +993,8 @@ ion-back-button:active,
   align-items: center;
   width: 100%;
   max-width: 100%;
-  padding: 0;
-  margin: 16px 0;
+  padding: 0 16px;
+  overflow: hidden;
 
   .small-play-btn {
     --background: transparent;
@@ -1024,7 +1023,7 @@ ion-back-button:active,
       --knob-size: 26px;
       --bar-height: 10px;
       --bar-border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0,0,0,.12);
+      box-shadow: none;
       width: 100%;
     }
     

@@ -40,7 +40,6 @@ interface UnifiedCard {
   id: string;
   label: string;
   image: string;
-  audio?: string;
   category: Category;
   createdAt?: number;
   // distinguish origin so we can delete/update correctly
@@ -77,16 +76,12 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
   private touchStartX = 0;
   private touchStartY = 0;
   private minSwipeDistance = 50;
+  swipeOffset = 0;
+  private isDragging = false;
 
   // Deletion state
   private isDeleting = false;
   private deletedCardIds = new Set<string>(); // Track recently deleted cards
-
-  // Audio/timeline
-  private audio?: HTMLAudioElement;
-  isPlaying = false;
-  duration = 0;  // seconds
-  current  = 0;  // seconds
 
    constructor(
     private alertCtrl: AlertController,
@@ -126,13 +121,12 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
     this.isPatientMode = localStorage.getItem('patientMode') === 'true';
     const prev = this.currentCard?.id;
     this.loadAll();
-    if (this.cards.length === 0) { this.idx = -1; this.stopAudio(); return; }
+    if (this.cards.length === 0) { this.idx = -1; return; }
     const keep = prev ? this.cards.findIndex(c => c.id === prev) : -1;
     this.idx = keep >= 0 ? keep : Math.min(Math.max(this.idx, 0), this.cards.length - 1);
   }
 
   ngOnDestroy(): void {
-    this.stopAudio();
     window.removeEventListener('patientMode-changed', this.onPatientModeChange as any);
     window.removeEventListener('flashcard-added', this.onFlashcardAdded as any);
     window.removeEventListener('flashcard-deleted', this.onFlashcardDeleted as any);
@@ -241,10 +235,9 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
     // Generate a consistent ID based on content, not timestamp
     const label = (c.label || c.name || '').toString().trim();
     const image = (c.image || c.photo || c.photoUrl || c.imagePath || '').toString().trim();
-    const audio = (c.audio || c.audioUrl || c.audioPath || '').toString().trim();
     
     // Create a consistent ID based on content hash
-    const contentHash = this.createContentHash(label, image, audio);
+    const contentHash = this.createContentHash(label, image);
     const id = c.id || `${originKey}-${contentHash}`;
     
     if (!label || !image) return null;
@@ -259,7 +252,6 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
       id,
       label,
       image,
-      audio: audio || undefined,
       category,
       createdAt,
       origin: { kind: 'builtin', key: originKey }
@@ -329,115 +321,12 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
   // ===== Navigation =====
   prev() {
     if (!this.hasCard) return;
-    this.stopAudio();
     this.idx = (this.idx - 1 + this.cards.length) % this.cards.length;
   }
 
   next() {
     if (!this.hasCard) return;
-    this.stopAudio();
     this.idx = (this.idx + 1) % this.cards.length;
-  }
-
-  // ===== Audio + timeline =====
-  async togglePlay() {
-    const card = this.currentCard;
-    if (!card?.audio) { await this.toast('No audio for this memory', 'warning'); return; }
-
-    // Recreate audio when switching cards
-    if (!this.audio || this.audio.src !== card.audio) {
-      this.stopAudio();
-      this.audio = new Audio(card.audio);
-      this.audio.preload = 'metadata';
-      this.audio.addEventListener('loadedmetadata', () => {
-        this.duration = this.audio?.duration ?? 0;
-      });
-      this.audio.addEventListener('timeupdate', () => {
-        this.current = this.audio?.currentTime ?? 0;
-      });
-      this.audio.addEventListener('ended', () => {
-        this.isPlaying = false;
-        this.current = 0;
-      });
-    }
-
-    if (this.isPlaying) {
-      this.audio.pause();
-      this.isPlaying = false;
-    } else {
-      try {
-        await this.audio.play();
-        this.isPlaying = true;
-      } catch {
-        this.isPlaying = false;
-        await this.toast('Unable to play audio', 'danger');
-      }
-    }
-  }
-
-  // ===== Audio for Patient Mode Grid =====
-  async togglePlayForCard(card: UnifiedCard, event: Event) {
-    event.stopPropagation(); // Prevent opening detail view
-    
-    if (!card?.audio) { 
-      await this.toast('No audio for this memory', 'warning'); 
-      return; 
-    }
-
-    // If we're already playing this card's audio, pause it
-    if (this.isPlaying && this.currentCard?.id === card.id) {
-      this.stopAudio();
-      return;
-    }
-
-    // Stop any currently playing audio
-    this.stopAudio();
-
-    // Set current card for reference (use idx instead of direct assignment)
-    const cardIndex = this.cards.findIndex(c => c.id === card.id);
-    if (cardIndex >= 0) {
-      this.idx = cardIndex;
-    }
-
-    // Create new audio for this card
-    this.audio = new Audio(card.audio);
-    this.audio.preload = 'metadata';
-    this.audio.addEventListener('loadedmetadata', () => {
-      this.duration = this.audio?.duration ?? 0;
-    });
-    this.audio.addEventListener('timeupdate', () => {
-      this.current = this.audio?.currentTime ?? 0;
-    });
-    this.audio.addEventListener('ended', () => {
-      this.isPlaying = false;
-      this.current = 0;
-    });
-
-    try {
-      await this.audio.play();
-      this.isPlaying = true;
-    } catch {
-      this.isPlaying = false;
-      await this.toast('Unable to play audio', 'danger');
-    }
-  }
-
-  onSeek(ev: CustomEvent) {
-    if (!this.audio) return;
-    const val = Number((ev as any).detail?.value || 0);
-    this.audio.currentTime = val;
-    this.current = val;
-  }
-
-  private stopAudio() {
-    if (this.audio) {
-      try { this.audio.pause(); } catch {}
-      try { this.audio.src = ''; } catch {}
-      this.audio = undefined;
-    }
-    this.isPlaying = false;
-    this.duration = 0;
-    this.current = 0;
   }
 
   // ===== Delete (supports builtins + custom) =====
@@ -467,10 +356,6 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
       position: 'bottom'
     });
     await t.present();
-  }
-
-  goBack() {
-    this.location.back();
   }
 
   // ===== Refresh Data =====
@@ -525,22 +410,10 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
     return card.id;
   }
 
-  // ===== Audio Playback =====
-  playAudio(card: UnifiedCard) {
-    if (!card.audio) return;
-    
-    this.loadAudio(card.audio);
-    if (this.audio) {
-      this.audio.play().catch(error => {
-        console.error('Error playing audio:', error);
-      });
-    }
-  }
-
   // ===== Content Hash Function =====
-  private createContentHash(label: string, image: string, audio: string): string {
+  private createContentHash(label: string, image: string): string {
     // Create a simple hash based on content
-    const content = `${label}|${image}|${audio}`;
+    const content = `${label}|${image}`;
     let hash = 0;
     for (let i = 0; i < content.length; i++) {
       const char = content.charCodeAt(i);
@@ -558,8 +431,7 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
         needsMigration = true;
         const label = (card.label || card.name || '').toString().trim();
         const image = (card.image || card.photo || card.photoUrl || card.imagePath || '').toString().trim();
-        const audio = (card.audio || card.audioUrl || card.audioPath || '').toString().trim();
-        const contentHash = this.createContentHash(label, image, audio);
+        const contentHash = this.createContentHash(label, image);
         return { ...card, id: `${originKey}-${contentHash}` };
       }
       return card;
@@ -573,53 +445,24 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
   }
 
   // Debug and cleanup methods removed - Photo Memories now only loads from People, Places, Objects
-  private loadAudio(audioSrc: string) {
-    if (!audioSrc) return;
-    
-    this.stopAudio();
-    this.audio = new Audio(audioSrc);
-    this.audio.preload = 'metadata';
-    
-    this.audio.addEventListener('loadedmetadata', () => {
-      this.duration = this.audio?.duration || 0;
-    });
-    
-    this.audio.addEventListener('timeupdate', () => {
-      this.current = this.audio?.currentTime || 0;
-    });
-    
-    this.audio.addEventListener('ended', () => {
-      this.isPlaying = false;
-      this.current = 0;
-    });
-  }
 
   // ===== Gallery Detail View =====
   openDetailView(card: UnifiedCard, index: number) {
     this.selectedCard = card;
     this.selectedIndex = index;
     this.showDetailModal = true;
-    
-    // Load audio if available
-    if (card.audio) {
-      this.loadAudio(card.audio);
-    }
   }
 
   closeDetailView() {
     this.showDetailModal = false;
     this.selectedCard = null;
     this.selectedIndex = -1;
-    this.stopAudio();
   }
 
   nextImage() {
     if (this.selectedIndex < this.cards.length - 1) {
       this.selectedIndex++;
       this.selectedCard = this.cards[this.selectedIndex];
-      if (this.selectedCard.audio) {
-        this.loadAudio(this.selectedCard.audio);
-      }
     }
   }
 
@@ -627,9 +470,6 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
     if (this.selectedIndex > 0) {
       this.selectedIndex--;
       this.selectedCard = this.cards[this.selectedIndex];
-      if (this.selectedCard.audio) {
-        this.loadAudio(this.selectedCard.audio);
-      }
     }
   }
 
@@ -637,9 +477,12 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
   onTouchStart(event: TouchEvent) {
     this.touchStartX = event.touches[0].clientX;
     this.touchStartY = event.touches[0].clientY;
+    this.isDragging = true;
   }
 
   onTouchEnd(event: TouchEvent) {
+    this.isDragging = false;
+    
     const touchEndX = event.changedTouches[0].clientX;
     const touchEndY = event.changedTouches[0].clientY;
     
@@ -656,6 +499,36 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
         this.nextImage();
       }
     }
+  }
+
+  // ===== Gallery Swipe Methods =====
+  onSwipeLeft() {
+    // Swipe left - move to next set of photos
+    this.swipeOffset -= 100;
+    if (this.swipeOffset < -200) {
+      this.swipeOffset = -200; // Limit swipe distance
+    }
+  }
+
+  onSwipeRight() {
+    // Swipe right - move to previous set of photos
+    this.swipeOffset += 100;
+    if (this.swipeOffset > 0) {
+      this.swipeOffset = 0; // Don't swipe past start
+    }
+  }
+
+  onTouchMove(event: TouchEvent) {
+    if (!this.isDragging) return;
+    
+    const touchX = event.touches[0].clientX;
+    const deltaX = touchX - this.touchStartX;
+    
+    // Update swipe offset with resistance
+    this.swipeOffset = deltaX * 0.5;
+    
+    // Prevent default scrolling
+    event.preventDefault();
   }
 
   // ===== Selection Mode =====
@@ -1024,5 +897,9 @@ export class PhotoMemoriesPage implements OnInit, OnDestroy {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  goBack() {
+    this.location.back();
   }
 }

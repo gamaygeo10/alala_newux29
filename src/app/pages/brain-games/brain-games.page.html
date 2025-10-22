@@ -1,28 +1,43 @@
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
+<ion-header>
+  <ion-toolbar class="lavender-toolbar">
+    <!-- Left side: Back button -->
     <ion-buttons slot="start">
       <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
         <ion-icon name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
 
-    <!-- Title (center) -->
-    <ion-title class="app-title">Brain Games</ion-title>
+    <!-- Center: Page title -->
+    <ion-title class="cute-title">Brain Games</ion-title>
 
+    <!-- Right side: Settings -->
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings" class="icon-btn" fill="clear" *ngIf="!isPatientMode">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="game-home-screen" [fullscreen]="true">
+<ion-content class="lavender-content" [scrollY]="false">
 
-  <!-- Brain Games Section -->
-  <div class="game-section">
-    <div class="section-header-text">
-      <h2>🎮 Brain Games</h2>
-      <p>Fun cognitive exercises</p>
+  <div class="lavender-container">
+    
+    <!-- Welcome Card -->
+    <div class="cute-card welcome-card">
+      <div class="card-content">
+        <div class="welcome-avatar">
+          <ion-icon name="game-controller-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Brain Games</h1>
+          <p>Fun cognitive exercises to boost your memory</p>
+        </div>
+      </div>
     </div>
 
-    <div class="game-grid brain-games">
+    <!-- Games Grid -->
+    <div class="games-grid">
       <div class="game-card" routerLink="/name-that-memory">
         <div class="card-glow"></div>
         <div class="game-icon">🎯</div>
@@ -45,5 +60,60 @@
         </div>
       </div>
     </div>
+
   </div>
 </ion-content>
+
+<!-- Caregiver Bottom Navigation -->
+<div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
+  <div class="nav-container">
+    
+    <div class="nav-item" routerLink="/home">
+      <div class="nav-icon home-icon">
+        <ion-icon name="home"></ion-icon>
+      </div>
+      <span class="nav-label">Home</span>
+    </div>
+    
+    <div class="nav-item" routerLink="/brain-games">
+      <div class="nav-icon">
+        <ion-icon name="game-controller-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Games</span>
+    </div>
+    
+    <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">
+      <div class="nav-icon caregiver-icon">
+        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
+      </div>
+      <span class="nav-label">{{ isPatientMode ? 'Patient' : 'Caregiver' }}</span>
+    </div>
+    
+    <div class="nav-item" routerLink="/progress">
+      <div class="nav-icon progress-icon">
+        <ion-icon name="trending-up-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Progress</span>
+    </div>
+    
+    <div class="nav-item" routerLink="/profile">
+      <div class="nav-icon">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Profile</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Patient Mode Bottom Navigation -->
+<div class="patient-bottom-nav" *ngIf="isPatientMode">
+  <div class="nav-container">
+    <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">
+      <div class="nav-icon caregiver-icon">
+        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
+      </div>
+      <span class="nav-label">{{ isPatientMode ? 'Patient' : 'Caregiver' }}</span>
+    </div>
+  </div>
+</div>

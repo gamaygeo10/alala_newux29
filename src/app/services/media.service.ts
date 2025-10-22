@@ -17,21 +17,88 @@ export class MediaService {
 
   /* -------------------- IMAGE -------------------- */
   async takePhoto(): Promise<string> {
-    const image = await Camera.getPhoto({
-      quality: 80,
-      resultType: CameraResultType.DataUrl,
-      source: CameraSource.Camera,
-    });
-    return image.dataUrl!;
+    try {
+      console.log('📸 Taking photo with camera...');
+      
+      const image = await Camera.getPhoto({
+        quality: 80,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Camera,
+        allowEditing: false,
+        correctOrientation: true,
+        saveToGallery: true // Save to device gallery
+      });
+      
+      console.log('📸 Camera photo result:', image.dataUrl ? 'Success' : 'Failed');
+      return image.dataUrl!;
+      
+    } catch (error) {
+      console.error('📸 Camera photo failed:', error);
+      throw new Error('Failed to take photo');
+    }
   }
 
   async chooseFromGallery(): Promise<string> {
-    const image = await Camera.getPhoto({
-      quality: 80,
-      resultType: CameraResultType.DataUrl,
-      source: CameraSource.Photos,
-    });
-    return image.dataUrl!;
+    try {
+      console.log('📷 Choosing image from gallery...');
+      
+      // Try using FilePicker first for better Android compatibility
+      if (Capacitor.isNativePlatform()) {
+        try {
+          const result = await FilePicker.pickFiles({ 
+            types: ['image/*']
+          });
+          
+          if (result.files?.length) {
+            const file = result.files[0];
+            console.log('📷 FilePicker selected file:', file);
+            
+            // Handle different file formats
+            if ((file as any).data) {
+              // Base64 data provided
+              const dataUrl = (file as any).data.startsWith('data:')
+                ? (file as any).data
+                : `data:${file.mimeType || 'image/jpeg'};base64,${(file as any).data}`;
+              console.log('📷 Using base64 data from FilePicker');
+              return dataUrl;
+            }
+            
+            if ((file as any).blob) {
+              // Blob provided - convert to data URL
+              const blob: Blob = (file as any).blob;
+              const dataUrl = await this.blobToDataUrl(blob);
+              console.log('📷 Using blob data from FilePicker');
+              return dataUrl;
+            }
+            
+            if (file.path) {
+              // Native path - convert for WebView
+              const webviewUrl = Capacitor.convertFileSrc(file.path);
+              console.log('📷 Using native path from FilePicker:', webviewUrl);
+              return webviewUrl;
+            }
+          }
+        } catch (filePickerError) {
+          console.warn('📷 FilePicker failed, falling back to Camera plugin:', filePickerError);
+        }
+      }
+      
+      // Fallback to Camera plugin
+      const image = await Camera.getPhoto({
+        quality: 80,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Photos,
+        allowEditing: false,
+        correctOrientation: true
+      });
+      
+      console.log('📷 Camera plugin result:', image.dataUrl ? 'Success' : 'Failed');
+      return image.dataUrl!;
+      
+    } catch (error) {
+      console.error('📷 Gallery selection failed:', error);
+      throw new Error('Failed to select image from gallery');
+    }
   }
 
   /* -------------------- AUDIO RECORD -------------------- */
@@ -188,47 +255,127 @@ export class MediaService {
   /* -------------------- PICK AUDIO FILE -------------------- */
   async pickAudioFile(): Promise<{ url: string; base64?: string; mimeType: string; fileName?: string }> {
     try {
-      console.log('MediaService: Starting file picker...');
-      const result = await FilePicker.pickFiles({ types: ['audio/*'] });
-      console.log('MediaService: File picker result:', result);
+      console.log('🎵 Starting audio file picker...');
+      const result = await FilePicker.pickFiles({ 
+        types: ['audio/*']
+      });
+      console.log('🎵 File picker result:', result);
       
       if (!result.files?.length) {
-        console.log('MediaService: No files selected');
+        console.log('🎵 No audio files selected');
         throw new Error('No audio selected');
       }
       
       const f = result.files[0];
-      console.log('MediaService: Selected file:', f);
+      console.log('🎵 Selected audio file:', f);
 
       // Web: Blob available - convert to data URL for persistent storage
       if ((f as any).blob) {
-        console.log('MediaService: Processing blob file');
+        console.log('🎵 Processing blob audio file');
         const blob: Blob = (f as any).blob;
         const base64 = await this.blobToDataUrl(blob);
         // Return data URL as both url and base64 for persistent storage
-        return { url: base64, base64, mimeType: f.mimeType || blob.type || 'audio/mpeg', fileName: f.name };
+        return { 
+          url: base64, 
+          base64, 
+          mimeType: f.mimeType || blob.type || 'audio/mpeg', 
+          fileName: f.name 
+        };
       }
 
       // Base64 provided by plugin - already in data URL format
       if ((f as any).data) {
-        console.log('MediaService: Processing base64 data');
+        console.log('🎵 Processing base64 audio data');
         const dataUrl = (f as any).data.startsWith('data:')
           ? (f as any).data
           : `data:${f.mimeType || 'audio/mpeg'};base64,${(f as any).data}`;
-        return { url: dataUrl, base64: dataUrl, mimeType: f.mimeType || 'audio/mpeg', fileName: f.name };
+        return { 
+          url: dataUrl, 
+          base64: dataUrl, 
+          mimeType: f.mimeType || 'audio/mpeg', 
+          fileName: f.name 
+        };
       }
 
       // Native path → convert for WebView playback
       if (f.path) {
-        console.log('MediaService: Processing native path');
+        console.log('🎵 Processing native audio path');
         const webviewUrl = Capacitor.convertFileSrc(f.path);
-        return { url: webviewUrl, mimeType: f.mimeType || 'audio/mpeg', fileName: f.name };
+        return { 
+          url: webviewUrl, 
+          mimeType: f.mimeType || 'audio/mpeg', 
+          fileName: f.name 
+        };
       }
 
-      console.error('MediaService: Unsupported file payload:', f);
-      throw new Error('Unsupported file payload from picker');
+      console.error('🎵 Unsupported audio file payload:', f);
+      throw new Error('Unsupported audio file payload from picker');
     } catch (error) {
-      console.error('MediaService: File picker error:', error);
+      console.error('🎵 Audio file picker error:', error);
+      throw error;
+    }
+  }
+
+  /* -------------------- PICK VIDEO FILE -------------------- */
+  async pickVideoFile(): Promise<{ url: string; base64?: string; mimeType: string; fileName?: string }> {
+    try {
+      console.log('🎬 Starting video file picker...');
+      const result = await FilePicker.pickFiles({ 
+        types: ['video/*']
+      });
+      console.log('🎬 File picker result:', result);
+      
+      if (!result.files?.length) {
+        console.log('🎬 No video files selected');
+        throw new Error('No video selected');
+      }
+      
+      const f = result.files[0];
+      console.log('🎬 Selected video file:', f);
+
+      // Web: Blob available - convert to data URL for persistent storage
+      if ((f as any).blob) {
+        console.log('🎬 Processing blob video file');
+        const blob: Blob = (f as any).blob;
+        const base64 = await this.blobToDataUrl(blob);
+        // Return data URL as both url and base64 for persistent storage
+        return { 
+          url: base64, 
+          base64, 
+          mimeType: f.mimeType || blob.type || 'video/mp4', 
+          fileName: f.name 
+        };
+      }
+
+      // Base64 provided by plugin - already in data URL format
+      if ((f as any).data) {
+        console.log('🎬 Processing base64 video data');
+        const dataUrl = (f as any).data.startsWith('data:')
+          ? (f as any).data
+          : `data:${f.mimeType || 'video/mp4'};base64,${(f as any).data}`;
+        return { 
+          url: dataUrl, 
+          base64: dataUrl, 
+          mimeType: f.mimeType || 'video/mp4', 
+          fileName: f.name 
+        };
+      }
+
+      // Native path → convert for WebView playback
+      if (f.path) {
+        console.log('🎬 Processing native video path');
+        const webviewUrl = Capacitor.convertFileSrc(f.path);
+        return { 
+          url: webviewUrl, 
+          mimeType: f.mimeType || 'video/mp4', 
+          fileName: f.name 
+        };
+      }
+
+      console.error('🎬 Unsupported video file payload:', f);
+      throw new Error('Unsupported video file payload from picker');
+    } catch (error) {
+      console.error('🎬 Video file picker error:', error);
       throw error;
     }
   }

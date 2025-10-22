@@ -102,6 +102,7 @@ export class SignupPage {
 
       // Ensure no default data exists for new accounts
       try {
+        localStorage.removeItem('patientDetails'); // Clear old patient details
         ['peopleCards','placesCards','objectsCards'].forEach(k => localStorage.removeItem(k));
         ['peopleCards_'+user.uid,'placesCards_'+user.uid,'objectsCards_'+user.uid].forEach(k => localStorage.removeItem(k));
       } catch {}

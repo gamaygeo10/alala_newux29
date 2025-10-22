@@ -91,16 +91,7 @@
           </div>
         </button>
 
-        <button
-          type="button"
-          class="option-button end-card"
-          (click)="endGame()"
-          aria-label="End game and record score">
-          <div class="end-content">
-            <ion-icon name="stop-outline" class="end-icon" aria-hidden="true"></ion-icon>
-            <span class="end-text">END</span>
-          </div>
-        </button>
+      
       </div>
     </div>
   </div>
@@ -195,10 +186,10 @@
       <span *ngIf="!isCorrect">💙</span>
     </div>
 
-    <h2 *ngIf="isCorrect" class="result-title">Nice!</h2>
-    <h2 *ngIf="!isCorrect" class="result-title">Good try!</h2>
+    <h2 *ngIf="isCorrect" class="result-title">You recognized that perfectly!</h2>
+    <h2 *ngIf="!isCorrect" class="result-title">That was a good try!</h2>
 
-    <p *ngIf="!isCorrect" class="correct-answer">
+    <p class="correct-answer">
       Answer: <strong>{{ currentCard?.label }}</strong>
     </p>
 

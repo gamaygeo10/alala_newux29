@@ -76,9 +76,9 @@ export class SettingsPage implements OnInit {
     private firebaseService: FirebaseService
   ) {}
 
-  ngOnInit() {
-    this.loadUserDataFromFirebase();
-    this.loadPinState();
+  async ngOnInit() {
+    await this.loadUserDataFromFirebase();
+    await this.loadPinState();
     this.loadTrustedContacts();
     this.checkPatientMode();
   }
@@ -142,7 +142,7 @@ export class SettingsPage implements OnInit {
 
   /* ---------- Security code (alphanumeric, no words) ---------- */
 
-  private ensureSecurityCode() {
+  private async ensureSecurityCode() {
     const validRe = new RegExp(`^[${this.ALPHABET}]{${this.CODE_LEN}}$`);
     const existing = this.userData?.securityCode;
 
@@ -152,7 +152,7 @@ export class SettingsPage implements OnInit {
       return;
     }
 
-    // If not present in Firebase/local, retain legacy behavior
+    // Generate new security code and save to Firebase
     let code = '';
     const used = this._getUsedCodes();
     do {
@@ -161,6 +161,17 @@ export class SettingsPage implements OnInit {
 
     this.securityCode = code;
     this.userData = { ...(this.userData || {}), securityCode: code };
+    
+    // Save to Firebase
+    try {
+      const currentUser = this.firebaseService.getCurrentUser();
+      if (currentUser) {
+        await this.firebaseService.updateUserData(currentUser.uid, { securityCode: code });
+      }
+    } catch (error) {
+      console.error('Failed to save security code to Firebase:', error);
+    }
+    
     localStorage.setItem('userData', JSON.stringify(this.userData));
     this._addToUsedCodes(code);
     window.dispatchEvent(new CustomEvent('user-profile-updated'));
@@ -312,11 +323,31 @@ export class SettingsPage implements OnInit {
 
   /* ---------- Caregiver PIN ---------- */
 
-  loadPinState() {
-    const savedPin = localStorage.getItem('caregiverPin');
-    this.hasPin = !!savedPin;
-    this.maskedPin = this.hasPin ? this.makeMask(savedPin!.length) : '—';
-    this.revealedPin = savedPin || '';
+  async loadPinState() {
+    try {
+      const currentUser = this.firebaseService.getCurrentUser();
+      if (!currentUser) {
+        this.hasPin = false;
+        this.maskedPin = '—';
+        this.revealedPin = '';
+        return;
+      }
+
+      const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
+      this.hasPin = !!savedPin;
+      if (savedPin) {
+        this.maskedPin = this.makeMask(savedPin.length);
+        this.revealedPin = savedPin;
+      } else {
+        this.maskedPin = '—';
+        this.revealedPin = '';
+      }
+    } catch (error) {
+      console.error('Failed to load caregiver password:', error);
+      this.hasPin = false;
+      this.maskedPin = '—';
+      this.revealedPin = '';
+    }
   }
 
   makeMask(len: number) {
@@ -328,39 +359,55 @@ export class SettingsPage implements OnInit {
     if (this.saving) return;
     this.saving = true;
 
-    const savedPin = localStorage.getItem('caregiverPin');
+    try {
+      const currentUser = this.firebaseService.getCurrentUser();
+      if (!currentUser) {
+        await this.toast('User not authenticated', 'danger');
+        this.saving = false;
+        return;
+      }
 
-    if (savedPin) {
-      if (!this.form.currentPin) {
-        await this.toast('Enter your current password', 'warning');
+      const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
+
+      if (savedPin) {
+        if (!this.form.currentPin) {
+          await this.toast('Enter your current password', 'warning');
+          this.saving = false; return;
+        }
+        if (this.form.currentPin !== savedPin) {
+          await this.toast('Current password is incorrect', 'danger');
+          this.saving = false; return;
+        }
+      }
+
+      if (!this.form.newPin || !this.form.confirmPin) {
+        await this.toast('Enter and confirm the new password', 'warning');
         this.saving = false; return;
       }
-      if (this.form.currentPin !== savedPin) {
-        await this.toast('Current password is incorrect', 'danger');
+      if (this.form.newPin.length < 4 || this.form.newPin.length > 32) {
+        await this.toast('Password must be 4–32 characters', 'warning');
         this.saving = false; return;
       }
-    }
+      if (this.form.newPin !== this.form.confirmPin) {
+        await this.toast('New passwords do not match', 'danger');
+        this.saving = false; return;
+      }
 
-    if (!this.form.newPin || !this.form.confirmPin) {
-      await this.toast('Enter and confirm the new password', 'warning');
-      this.saving = false; return;
-    }
-    if (this.form.newPin.length < 4 || this.form.newPin.length > 32) {
-      await this.toast('Password must be 4–32 characters', 'warning');
-      this.saving = false; return;
-    }
-    if (this.form.newPin !== this.form.confirmPin) {
-      await this.toast('New passwords do not match', 'danger');
-      this.saving = false; return;
-    }
+      // Save to Firebase per account
+      await this.firebaseService.setCaregiverPassword(currentUser.uid, this.form.newPin);
+      
+      this.form = { currentPin: '', newPin: '', confirmPin: '' };
+      this.showCurrent = this.showNew = this.showConfirm = false;
+      this.isEditingPassword = false; // Close editing mode
 
-    localStorage.setItem('caregiverPin', this.form.newPin);
-    this.form = { currentPin: '', newPin: '', confirmPin: '' };
-    this.showCurrent = this.showNew = this.showConfirm = false;
-    this.isEditingPassword = false; // Close editing mode
-
-    this.loadPinState();
-    await this.toast(savedPin ? 'Password updated' : 'Password set', 'success');
+      this.loadPinState();
+      await this.toast(savedPin ? 'Password updated' : 'Password set', 'success');
+      
+    } catch (error) {
+      console.error('Failed to save caregiver password:', error);
+      await this.toast('Failed to save password. Please try again.', 'danger');
+    }
+    
     this.saving = false;
   }
 
@@ -379,18 +426,33 @@ export class SettingsPage implements OnInit {
   }
 
   async removePin(inputPin?: string) {
-    const savedPin = localStorage.getItem('caregiverPin');
-    if (!savedPin) return;
+    try {
+      const currentUser = this.firebaseService.getCurrentUser();
+      if (!currentUser) {
+        await this.toast('User not authenticated', 'danger');
+        return false;
+      }
 
-    if (!inputPin || inputPin !== savedPin) {
-      await this.toast('Incorrect password', 'danger');
+      const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
+      if (!savedPin) {
+        await this.toast('No password to remove', 'warning');
+        return false;
+      }
+
+      if (!inputPin || inputPin !== savedPin) {
+        await this.toast('Incorrect password', 'danger');
+        return false;
+      }
+
+      await this.firebaseService.removeCaregiverPassword(currentUser.uid);
+      await this.loadPinState();
+      await this.toast('Password removed', 'success');
+      return true;
+    } catch (error) {
+      console.error('Failed to remove caregiver password:', error);
+      await this.toast('Failed to remove password. Please try again.', 'danger');
       return false;
     }
-
-    localStorage.removeItem('caregiverPin');
-    this.loadPinState();
-    await this.toast('Password removed', 'success');
-    return true;
   }
 
   toggleMask() {
@@ -423,6 +485,7 @@ export class SettingsPage implements OnInit {
             localStorage.removeItem('placesCards');
             localStorage.removeItem('objectsCards');
             localStorage.removeItem('gameSessions');
+            localStorage.removeItem('patientDetails'); // Clear patient details
             await this.toast('All data cleared', 'success');
           }
         }

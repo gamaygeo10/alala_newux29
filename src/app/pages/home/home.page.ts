@@ -267,7 +267,13 @@ export class HomePage implements OnInit, OnDestroy {
   /* ---------------- Patient Mode ---------------- */
   // Enable via card button
   async enablePatientMode() {
-    const savedPin = localStorage.getItem('caregiverPin');
+    const currentUser = this.firebaseService.getCurrentUser();
+    if (!currentUser) {
+      this.presentToast('User not authenticated', 'danger');
+      return;
+    }
+
+    const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
 
     // If no password exists yet, require setting it first in Settings
     if (!savedPin) {
@@ -332,7 +338,13 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   private async verifyAndExitPatientMode(inputPin: string) {
-    const savedPin = localStorage.getItem('caregiverPin');
+    const currentUser = this.firebaseService.getCurrentUser();
+    if (!currentUser) {
+      this.presentToast('User not authenticated', 'danger');
+      return false;
+    }
+
+    const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
 
     if (!savedPin) {
       const alert = await this.alertCtrl.create({

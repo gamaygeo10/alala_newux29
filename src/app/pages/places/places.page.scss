@@ -17,9 +17,10 @@
   --ion-background-color: transparent;
   background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
   font-family: 'Nunito', sans-serif;
-  min-height: 100%;
+  min-height: 100vh;
+  max-height: 100vh;
   padding: 10px 10px 140px;
-  overflow: auto;
+  overflow: hidden;
   position: relative;
 
   &::before {
@@ -285,49 +286,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -378,49 +385,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -471,49 +484,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -567,49 +586,55 @@ ion-back-button:active,
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -662,49 +687,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -755,49 +786,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -848,49 +885,55 @@ ion-back-button::part(icon) {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }
@@ -944,49 +987,55 @@ ion-back-button:active,
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ===== Audio Player (copied from add-flashcard) ===== */
+/* ===== Audio Player ===== */
 .audio-player {
-  background: #fdfdff;
-  border: 1px solid #eef1f7;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
 
-  .player-header {
-    display: flex; 
-    align-items: center; 
-    gap: 8px;
-    border-bottom: 1px solid #eef1f7; 
-    padding-bottom: 8px; 
-    margin-bottom: 8px;
+  .small-play-btn {
+    --background: transparent;
+    --color: #a855f7;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    margin-bottom: 12px;
     
-    span { 
-      font-weight: 800; 
-      color: #2b3448; 
-      flex: 1; 
+    ion-icon {
+      font-size: 20px;
+      color: #a855f7;
     }
   }
 
-  .player-controls {
-    display: flex; 
-    align-items: center; 
-    gap: 12px;
-
-    ion-button { 
-      width: 54px; 
-      height: 54px; 
-      --border-radius: 50%; 
-    }
-
-    .progress-container { 
-      flex: 1; 
+  .audio-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+    
+    .audio-slider {
+      --bar-background: rgba(255,255,255,0.35);
+      --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+      --knob-background: #ffffff;
+      --knob-size: 26px;
+      --bar-height: 10px;
+      --bar-border-radius: 999px;
+      box-shadow: none;
+      width: 100%;
     }
     
-    .time-display { 
-      display: flex; 
-      justify-content: space-between; 
-      font-weight: 800; 
+    .time-display {
+      text-align: center; 
       color: #4a5568; 
+      font-size: 16px; 
+      font-weight: 800; 
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }

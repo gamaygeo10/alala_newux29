@@ -136,3 +136,45 @@
 
   </div>
 </ion-content>
+
+<!-- Caregiver Bottom Navigation -->
+<div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
+  <div class="nav-container">
+    
+    <div class="nav-item" routerLink="/home">
+      <div class="nav-icon home-icon">
+        <ion-icon name="home"></ion-icon>
+      </div>
+      <span class="nav-label">Home</span>
+    </div>
+    
+    <div class="nav-item active" routerLink="/memory-categories">
+      <div class="nav-icon">
+        <ion-icon name="albums-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Memories</span>
+    </div>
+    
+    <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">
+      <div class="nav-icon">
+        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
+      </div>
+      <span class="nav-label">{{ isPatientMode ? 'Patient' : 'Caregiver' }}</span>
+    </div>
+    
+    <div class="nav-item" routerLink="/settings">
+      <div class="nav-icon">
+        <ion-icon name="settings-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Settings</span>
+    </div>
+    
+    <div class="nav-item" routerLink="/profile">
+      <div class="nav-icon">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <span class="nav-label">Profile</span>
+    </div>
+
+  </div>
+</div>

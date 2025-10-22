@@ -40,6 +40,7 @@ export class LoginPage {
         const lastUid = localStorage.getItem('userId');
         localStorage.removeItem('gameSessions');
         if (lastUid) localStorage.removeItem(`gameSessions:${lastUid}`);
+        localStorage.removeItem('patientDetails'); // Clear old patient details
         ['peopleCards','placesCards','objectsCards'].forEach(k => localStorage.removeItem(k));
       } catch {}
 
@@ -111,22 +112,58 @@ export class LoginPage {
     }
   }
 
+
   private async loginWithCode(rawCode: string) {
     const code = (rawCode || '').trim().toUpperCase();
     if (!code) throw new Error('Empty code');
-    const found = await this.firebaseService.findUserBySecurityCode(code);
-    if (!found) {
-      alert('Security code not found.');
-      return;
+    
+    try {
+      const found = await this.firebaseService.findUserBySecurityCode(code);
+      if (!found) {
+        alert('Security code not found.');
+        return;
+      }
+      
+      // First, sign out any existing Firebase user to clear authentication state
+      try {
+        await this.firebaseService.logout();
+      } catch (error) {
+        console.warn('Logout failed (may not be signed in):', error);
+      }
+      
+      // Clear any existing session data
+      localStorage.removeItem('userLoggedIn');
+      localStorage.removeItem('userId');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userData');
+      localStorage.removeItem('caregiverPin'); // Clear old caregiver password
+      localStorage.removeItem('patientDetails'); // Clear old patient details
+      
+      // Set up session for the correct user account
+      localStorage.setItem('userLoggedIn', 'true');
+      localStorage.setItem('userId', found.uid);
+      if (found.email) localStorage.setItem('userEmail', found.email);
+      
+      // For hardcoded users, we already have the user data from the security code lookup
+      // No need to fetch additional data from Firebase
+      const userData = {
+        email: found.email || '',
+        name: found.name || '',
+        uid: found.uid
+      };
+      localStorage.setItem('userData', JSON.stringify(userData));
+      
+      // For hardcoded users, skip Firebase progress initialization
+      // Progress will be initialized when needed through localStorage
+      console.log('✅ Hardcoded user login - skipping Firebase progress initialization');
+      
+      // Navigate to home with correct user context
+      this.router.navigate(['/home']);
+      
+    } catch (error) {
+      console.error('Security code login failed:', error);
+      alert('Login failed. Please try again.');
     }
-    // Emulate a session for the found user (no password required per requirement)
-    localStorage.setItem('userLoggedIn', 'true');
-    localStorage.setItem('userId', found.uid);
-    if (found.email) localStorage.setItem('userEmail', found.email);
-    const userData = await this.firebaseService.getUserData(found.uid);
-    if (userData) localStorage.setItem('userData', JSON.stringify(userData));
-    try { await this.firebaseService.ensureProgressInitialized(); } catch {}
-    this.router.navigate(['/home']);
   }
 }
 

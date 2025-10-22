@@ -244,4 +244,19 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
   goBack() {
     this.router.navigate(['/home']);
   }
+
+  onPatientModeToggle() {
+    this.isPatientMode = !this.isPatientMode;
+    localStorage.setItem('patientMode', this.isPatientMode.toString());
+    
+    // Navigate to home page when switching to patient mode
+    if (this.isPatientMode) {
+      this.router.navigate(['/home']);
+    }
+    
+    // Dispatch event to notify other components
+    window.dispatchEvent(new CustomEvent('patientModeChanged', { 
+      detail: { isPatientMode: this.isPatientMode } 
+    }));
+  }
 }

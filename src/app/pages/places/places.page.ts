@@ -368,6 +368,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategory: 'places',
+        editCardId: this.currentCard.id, // Add the card ID for edit mode
         editLabel: this.currentCard.label,
         editImage: this.currentCard.image,
         editAudio: this.currentCard.audio,

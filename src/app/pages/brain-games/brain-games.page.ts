@@ -10,12 +10,35 @@ import { Location } from '@angular/common';
 })
 export class BrainGamesPage implements OnInit {
 
+  isPatientMode: boolean = false;
+
   constructor(private router: Router, private location: Location) {}
 
   ngOnInit() {
+    this.loadPatientMode();
   }
 
   goBack() {
     this.location.back();
+  }
+
+  loadPatientMode() {
+    const savedMode = localStorage.getItem('patientMode');
+    this.isPatientMode = savedMode === 'true';
+  }
+
+  onPatientModeToggle() {
+    this.isPatientMode = !this.isPatientMode;
+    localStorage.setItem('patientMode', this.isPatientMode.toString());
+    
+    // Navigate to home page when switching to patient mode
+    if (this.isPatientMode) {
+      this.router.navigate(['/home']);
+    }
+    
+    // Dispatch event to notify other components
+    window.dispatchEvent(new CustomEvent('patientModeChanged', { 
+      detail: { isPatientMode: this.isPatientMode } 
+    }));
   }
 }

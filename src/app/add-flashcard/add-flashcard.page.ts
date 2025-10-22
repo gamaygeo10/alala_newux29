@@ -30,7 +30,7 @@ interface BuiltinCard {
 
 const CATEGORIES_KEY = 'alala_custom_categories_v1';
 const CARDS_PREFIX   = 'alala_cards_';
-const MAX_RECORDING_TIME = 120; // 2 minutes in seconds
+const MAX_RECORDING_TIME = 60; // 60 seconds in seconds
 
 // ---- Encoding shim (works across Capacitor versions) ----
 const FS_BASE64: any = ((): any => {
@@ -251,12 +251,24 @@ export class AddFlashcardPage implements OnInit {
 
   /* ---------- Image ---------- */
   async takePhoto() {
-    try { this.image = await this.mediaService.takePhoto(); }
-    catch (e) { console.error(e); alert('Failed to take a photo.'); }
+    try { 
+      this.image = await this.mediaService.takePhoto(); 
+      console.log('📸 Photo taken successfully');
+    }
+    catch (e) { 
+      console.error('📸 Photo capture failed:', e); 
+      alert('Failed to take a photo. Please try again.'); 
+    }
   }
   async selectImage() {
-    try { this.image = await this.mediaService.chooseFromGallery(); }
-    catch (e) { console.error(e); alert('Failed to select image.'); }
+    try { 
+      this.image = await this.mediaService.chooseFromGallery(); 
+      console.log('📷 Image selected successfully');
+    }
+    catch (e) { 
+      console.error('📷 Image selection failed:', e); 
+      alert('Failed to select image. Please try again.'); 
+    }
   }
 
   /* ---------- Audio: file ---------- */
@@ -346,20 +358,20 @@ export class AddFlashcardPage implements OnInit {
       this.recordingInterval = setInterval(() => {
         const elapsed = Math.floor((Date.now() - this.recordingStartTime) / 1000);
 
-        // Show warning at 1:50 (110 seconds) - only once
-        if (elapsed >= 110 && !this.recordingLimitReached) {
+        // Show warning at 50 seconds - only once
+        if (elapsed >= 50 && !this.recordingLimitReached) {
           this.recordingLimitReached = true;
-          console.warn('Recording approaching 2-minute limit');
+          console.warn('Recording approaching 60-second limit');
         }
 
-        // Auto-stop recording if 2 minutes reached
+        // Auto-stop recording if 60 seconds reached
         if (elapsed >= MAX_RECORDING_TIME) {
           clearInterval(this.recordingInterval);
           this.recordAudio(); // Stop recording
           // Show alert only when actually stopping due to limit
           const alert = this.alertCtrl.create({
             header: 'Recording Complete',
-            message: 'Recording stopped automatically at 2 minutes maximum.',
+            message: 'Recording stopped automatically at 60 seconds maximum.',
             buttons: ['OK']
           });
           alert.then(alert => alert.present());
@@ -447,7 +459,7 @@ export class AddFlashcardPage implements OnInit {
   private async showAudioDurationError() {
     const alert = await this.alertCtrl.create({
       header: 'Audio Too Long',
-      message: 'Audio files must be 2 minutes or less. Please select a shorter audio file.',
+      message: 'Audio files must be 60 seconds or less. Please select a shorter audio file.',
       buttons: ['OK'],
       cssClass: 'audio-duration-alert'
     });
@@ -469,8 +481,8 @@ export class AddFlashcardPage implements OnInit {
       }
     }
 
-    // Check if audio duration exceeds 2 minutes (120 seconds)
-    if (this.audioDuration > 120) {
+    // Check if audio duration exceeds 60 seconds
+    if (this.audioDuration > 60) {
       this.showAudioDurationError();
       // Remove the audio and reset duration
       this.audio = null;
@@ -685,7 +697,7 @@ export class AddFlashcardPage implements OnInit {
   /* ---------- Audio Persistence ---------- */
   private async persistAudioLocally(audioDataUrl: string): Promise<string> {
     // Store audio as data URL in Firestore for cross-device playback
-    // The audio is already compressed by the recorder (2-minute limit keeps size reasonable)
+    // The audio is already compressed by the recorder (60-second limit keeps size reasonable)
 
     // If it's already a URL (not a data URL), return as-is
     if (!audioDataUrl.startsWith('data:')) {
@@ -693,7 +705,7 @@ export class AddFlashcardPage implements OnInit {
     }
 
     // For data URLs, we store them directly
-    // The 2-minute recording limit ensures the size stays manageable
+    // The 60-second recording limit ensures the size stays manageable
     return audioDataUrl;
   }
 
@@ -765,8 +777,19 @@ export class AddFlashcardPage implements OnInit {
 
       console.log('💾 Saving to Firebase:', flashcardData);
       
-      const cardId = await this.firebaseService.createFlashcard(flashcardData);
-      console.log('✅ Flashcard saved to Firebase with ID:', cardId);
+      let cardId: string;
+      
+      if (this.isEditMode && this.editCardId) {
+        // Update existing flashcard
+        console.log('✏️ Updating existing flashcard with ID:', this.editCardId);
+        await this.firebaseService.updateStructuredFlashcard(this.editCardId, this.category, flashcardData);
+        cardId = this.editCardId;
+        console.log('✅ Flashcard updated in Firebase');
+      } else {
+        // Create new flashcard
+        cardId = await this.firebaseService.createFlashcard(flashcardData);
+        console.log('✅ Flashcard saved to Firebase with ID:', cardId);
+      }
 
       // Save to local storage as backup
       await this.saveToLocalStorage(imageSrc, audioSrc, cardId);
@@ -808,15 +831,31 @@ export class AddFlashcardPage implements OnInit {
         const storageKey = `${this.category}Cards_${uid}`;
         const existing = this.safeGetArray<BuiltinCard>(storageKey);
         
-        const newCard: BuiltinCard = {
-          id: cardId, // Add the ID field
+        const cardData: BuiltinCard = {
+          id: cardId,
           label: this.name,
           image: imageSrc,
           audio: audioSrc || null,
           duration: this.audio ? this.audioDuration : 0
         };
         
-        existing.unshift(newCard);
+        if (this.isEditMode && this.editCardId) {
+          // Update existing card
+          const index = existing.findIndex(card => card.id === this.editCardId);
+          if (index !== -1) {
+            existing[index] = cardData;
+            console.log('✏️ Updated existing card in local storage');
+          } else {
+            // If not found, add as new card
+            existing.unshift(cardData);
+            console.log('➕ Added card as new (not found in existing)');
+          }
+        } else {
+          // Add new card
+          existing.unshift(cardData);
+          console.log('➕ Added new card to local storage');
+        }
+        
         this.trySaveWithTrim(storageKey, existing, 1);
         console.log('💾 Saved to local storage:', storageKey);
       } else if (this.selectedCustomCategoryId) {
@@ -831,10 +870,26 @@ export class AddFlashcardPage implements OnInit {
           label: this.name,
           audio: audioSrc || null,
           duration: this.audio ? this.audioDuration : 0,
-          createdAt: Date.now()
+          createdAt: this.isEditMode ? existing.find(c => c.id === cardId)?.createdAt || Date.now() : Date.now()
         };
         
-        existing.unshift(customCard);
+        if (this.isEditMode && this.editCardId) {
+          // Update existing card
+          const index = existing.findIndex(card => card.id === this.editCardId);
+          if (index !== -1) {
+            existing[index] = customCard;
+            console.log('✏️ Updated existing custom card in local storage');
+          } else {
+            // If not found, add as new card
+            existing.unshift(customCard);
+            console.log('➕ Added custom card as new (not found in existing)');
+          }
+        } else {
+          // Add new card
+          existing.unshift(customCard);
+          console.log('➕ Added new custom card to local storage');
+        }
+        
         this.trySaveWithTrim(key, existing, 1);
         console.log('💾 Saved to custom category local storage:', key);
       }
@@ -878,8 +933,9 @@ export class AddFlashcardPage implements OnInit {
         }
       };
 
-      console.log('📡 Dispatching flashcard-added event:', eventData);
-      window.dispatchEvent(new CustomEvent('flashcard-added', { detail: eventData }));
+      const eventName = this.isEditMode ? 'flashcard-updated' : 'flashcard-added';
+      console.log(`📡 Dispatching ${eventName} event:`, eventData);
+      window.dispatchEvent(new CustomEvent(eventName, { detail: eventData }));
       console.log('📡 Event dispatched successfully');
     } catch (error) {
       console.warn('Failed to dispatch flashcard event:', error);

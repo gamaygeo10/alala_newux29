@@ -80,22 +80,16 @@ export class ObjectsPage implements OnInit, OnDestroy {
 
     // Listen for flashcard updates from add-flashcard page
     window.addEventListener('flashcard-added', (e: any) => {
-      console.log('📦 Objects page: Flashcard added event received', e.detail);
+      console.log('Objects page: Flashcard added event received', e.detail);
       if (e.detail?.category === 'objects') {
-        console.log('📦 Objects page: Objects flashcard added, reloading from local storage...');
-        // Load from local storage immediately (like Photo Memories does)
-        this.reloadFromLocalStorage();
-        // Don't call refreshData() here to avoid lag and infinite loops
+        this.refreshData();
       }
     });
     
     window.addEventListener('flashcard-updated', (e: any) => {
-      console.log('📦 Objects page: Flashcard updated event received', e.detail);
+      console.log('Objects page: Flashcard updated event received', e.detail);
       if (e.detail?.category === 'objects') {
-        console.log('📦 Objects page: Objects flashcard updated, reloading from local storage...');
-        // Load from local storage immediately
-        this.reloadFromLocalStorage();
-        // Don't call refreshData() here to avoid lag and infinite loops
+        this.refreshData();
       }
     });
   }
@@ -360,6 +354,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategory: 'objects',
+        editCardId: this.currentCard.id,
         editLabel: this.currentCard.label,
         editImage: this.currentCard.image,
         editAudio: this.currentCard.audio,
@@ -390,59 +385,21 @@ export class ObjectsPage implements OnInit, OnDestroy {
   private attachFlashcardsSubscription() {
     try {
       this.flashcardsUnsub?.();
-      
-      // Debug: Check user authentication
-      const user = this.firebaseService.getCurrentUser();
-      console.log('📦 Objects page: Current user:', user?.uid || 'NO USER');
-      
-      if (!user) {
-        console.warn('📦 Objects page: No authenticated user, cannot load flashcards');
-        return;
-      }
-      
-      // Use structured game flashcards subscription (merges structured + flat paths)
-      this.flashcardsUnsub = this.firebaseService.subscribeToGameFlashcards((all: any[]) => {
-        console.log('📦 Objects page: Received flashcards from Firebase:', all?.length || 0, 'total');
-        
-        // Filter for builtin Objects category
+      // Use structured game flashcards subscription which merges structured + flat collections
+      this.flashcardsUnsub = (this.firebaseService as any).subscribeToGameFlashcards?.(async (all: any[]) => {
         const objs = (all || []).filter((c: any) => (c?.category || '').toLowerCase() === 'objects');
-        console.log('📦 Objects page: Filtered objects cards:', objs.length);
-        
-        // Map to local shape and de-duplicate by label+image
         const seen = new Set<string>();
         const mapped = objs
-          .map((c: any) => ({
-            id: c.id,
-            label: c.label,
-            image: c.src || c.image,
-            audio: c.audio || undefined,
-            duration: Number(c.duration || 0)
-          }))
-          .filter((c: any) => {
-            const key = `${(c.label||'').toLowerCase()}::${c.image||''}`;
-            if (seen.has(key)) return false; seen.add(key); return true;
-          });
+          .map((c: any) => ({ id: c.id, label: c.label, image: c.src || c.image, audio: c.audio || undefined, duration: Number(c.duration || 0) }))
+          .filter((c: any) => { const key = `${(c.label||'').toLowerCase()}::${c.image||''}`; if (seen.has(key)) return false; seen.add(key); return true; });
         
-        console.log('📦 Objects page: Final mapped cards:', mapped.length);
+        // Update local storage for offline support
+        this.saveCards(mapped);
         
-        // Only update if Firebase has data, otherwise preserve local storage
-        if (mapped.length > 0) {
-          console.log('📦 Objects page: Firebase has data, updating with Firebase cards');
-          // Update local storage for offline support
-          this.saveCards(mapped);
-          
-          this.objectCards = mapped;
-          if (this.objectCards.length > 0 && !this.currentCard) this.setCard(0);
-          
-          console.log(`📦 Objects page: Loaded ${mapped.length} objects flashcards from Firebase`);
-        } else {
-          console.log('📦 Objects page: Firebase returned empty, preserving local storage data');
-          // Don't override local storage data if Firebase is empty
-          if (this.objectCards.length === 0) {
-            this.objectCards = this.getCards();
-            if (this.objectCards.length > 0 && !this.currentCard) this.setCard(0);
-          }
-        }
+        this.objectCards = mapped;
+        if (this.objectCards.length > 0 && !this.currentCard) this.setCard(0);
+        
+        console.log(`📦 Objects page: Loaded ${mapped.length} objects flashcards from Firebase`);
       });
     } catch (e) {
       console.error('Failed to attach flashcards subscription:', e);
@@ -458,27 +415,6 @@ export class ObjectsPage implements OnInit, OnDestroy {
 
   closeImageModal() {
     this.isImageModalOpen = false;
-  }
-
-  // Force reload from local storage (lightweight, no Firebase calls)
-  reloadFromLocalStorage() {
-    console.log('📦 Objects page: Force reloading from local storage...');
-    const previousCount = this.objectCards.length;
-    this.objectCards = this.getCards();
-    console.log('📦 Objects page: Reloaded cards from local storage:', this.objectCards.length);
-    
-    // Only update UI if data actually changed
-    if (previousCount !== this.objectCards.length) {
-      if (this.objectCards.length > 0 && !this.currentCard) {
-        this.setCard(0);
-      } else if (this.objectCards.length === 0) {
-        this.currentCard = null;
-        this.stopAudio();
-      }
-      
-      // Force UI update only when data changes
-      this.cdr.detectChanges();
-    }
   }
 
   // Manual refresh method

@@ -10,7 +10,7 @@
   
   .lavender-title {
     font-weight: 600;
-    font-size: 20px;
+    font-size: 16px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.1);
   }
   
@@ -24,6 +24,19 @@
     &:hover {
       --background: rgba(255,255,255,0.2);
       transform: scale(1.05);
+    }
+    
+    ion-icon {
+      font-size: 18px;
+    }
+    
+    &.trash-btn {
+      --color: #ef4444;
+      
+      &:hover {
+        --color: #dc2626;
+        --background: rgba(239, 68, 68, 0.2);
+      }
     }
   }
 }
@@ -41,7 +54,7 @@
   display: flex;
   flex-direction: column;
   height: calc(100vh - 56px);
-  padding: 20px;
+  padding: 20px 0 20px 20px; /* Remove right padding for edge-to-edge gallery */
   gap: 20px;
   overflow-y: auto;
 }
@@ -55,7 +68,7 @@
     border: 2px solid #c7d2fe;
     border-radius: 20px;
     padding: 20px;
-    display: flex;
+  display: flex;
     align-items: flex-start;
     gap: 16px;
     box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
@@ -64,12 +77,12 @@
   
   .welcome-icon {
     background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-    border-radius: 50%;
+  border-radius: 50%;
     width: 48px;
     height: 48px;
-    display: flex; 
-    align-items: center; 
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
     font-size: 24px;
     box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
   }
@@ -102,6 +115,13 @@
   min-height: 0;
 }
 
+/* ===== Swipeable Gallery ===== */
+.swipeable-gallery {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
 /* ===== Selection Header ===== */
 .selection-header {
   background: white;
@@ -111,122 +131,186 @@
   box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
   border: 2px solid rgba(139, 92, 246, 0.1);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  
+  .selection-controls {
+  display: flex;
   justify-content: space-between;
-  
-  .cancel-btn {
-    --color: #6b7280;
-    --background: rgba(107, 114, 128, 0.1);
-    --border-radius: 12px;
-    font-weight: 600;
-    
-    &:hover {
-      --background: rgba(107, 114, 128, 0.2);
-    }
-  }
-  
-  .selection-count {
-    font-size: 16px;
-    font-weight: 600;
-    color: #2d1b69;
-  }
-  
-  .selection-actions {
-    display: flex;
+  align-items: center;
     gap: 8px;
     
-    .select-all-btn {
+    .cancel-btn {
+      --color: #6b7280;
+      --background: rgba(107, 114, 128, 0.1);
+      --border-radius: 12px;
+  font-weight: 600;
+  flex: 1;
+      
+      &:hover {
+        --background: rgba(107, 114, 128, 0.2);
+      }
+}
+
+.select-all-btn {
       --color: #8b5cf6;
       --background: rgba(139, 92, 246, 0.1);
       --border-radius: 12px;
       font-weight: 600;
+      flex: 1;
       
       &:hover {
         --background: rgba(139, 92, 246, 0.2);
       }
-    }
-    
-    .delete-btn {
-      --color: white;
-      --background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.delete-btn {
+      --color: #ef4444;
+      --background: rgba(239, 68, 68, 0.1);
       --border-radius: 12px;
       font-weight: 600;
+      flex: 1;
       
       &:hover {
-        --background: linear-gradient(135deg, #dc2626, #b91c1c);
+        --background: rgba(239, 68, 68, 0.2);
       }
     }
+  }
+  
+  .selection-count {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d1b69;
   }
 }
 
 /* ===== Gallery Grid ===== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  padding: 4px;
+  grid-template-columns: repeat(4, 1fr); /* iPhone style: 4 columns */
+  gap: 2px; /* Minimal gap like iPhone Photos */
+  padding: 0; /* Edge-to-edge like iPhone */
   flex: 1;
   overflow-y: auto;
+  transition: transform 0.3s ease;
+  
+  /* Force uniform square cells */
+  grid-auto-rows: minmax(0, 1fr); /* Equal height rows */
+  align-items: stretch; /* Stretch items to fill grid cells */
+  
+  /* Calculate exact square dimensions */
+  --grid-width: calc(100vw - 40px); /* Account for container padding */
+  --cell-size: calc((var(--grid-width) - 6px) / 4); /* 4 columns with 2px gaps */
+  
+  /* Prevent any layout inconsistencies */
+  contain: layout style;
+  
+  /* Ensure consistent sizing across all devices */
+  @media (max-width: 768px) {
+    --grid-width: calc(100vw - 32px);
+    --cell-size: calc((var(--grid-width) - 4px) / 3); /* 3 columns on tablet */
+  }
+  
+  @media (max-width: 480px) {
+    --grid-width: calc(100vw - 24px);
+    --cell-size: calc((var(--grid-width) - 4px) / 3); /* 3 columns on phone */
+  }
 }
 
 /* ===== Gallery Items ===== */
 .gallery-item {
   position: relative;
-  background: white;
-  border-radius: 16px;
+  background: transparent; /* No background like iPhone */
+  border-radius: 0; /* Sharp corners like iPhone */
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
-  border: 2px solid rgba(139, 92, 246, 0.1);
-  aspect-ratio: 1;
+  box-shadow: none; /* No shadows like iPhone */
+  border: none; /* No borders like iPhone */
+  
+  /* Force perfect square dimensions */
+  aspect-ratio: 1; /* Force square aspect ratio */
+  width: 100%; /* Use full grid cell width */
+  height: 100%; /* Use full grid cell height */
+  min-height: 0; /* Prevent flex issues */
+  max-height: none; /* Allow natural sizing */
+  
+  /* Ensure consistent sizing */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Use calculated dimensions for absolute uniformity */
+  min-width: var(--cell-size, auto);
+  min-height: var(--cell-size, auto);
+  
+  /* Force exact square dimensions */
+  flex-shrink: 0; /* Prevent shrinking */
+  flex-grow: 0; /* Prevent growing beyond calculated size */
+  
+  /* Ensure all items are exactly the same size */
+  &::before {
+    content: '';
+    display: block;
+    padding-top: 100%; /* Creates 1:1 aspect ratio */
+    width: 0;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
   
   &.selected {
-    border-color: #8b5cf6;
-    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+    border: 2px solid #8b5cf6; /* Only show border when selected */
+    border-radius: 4px; /* Slight rounding when selected */
   }
 }
 
 /* ===== Gallery Image ===== */
 .gallery-image {
+  /* Fill the entire square container */
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
-/* ===== Selection Checkbox ===== */
-.selection-checkbox {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 3;
   
-  ion-checkbox {
-    --size: 20px;
-    --border-radius: 6px;
-    --border-width: 2px;
-    --border-color: white;
-    --checkmark-color: white;
-    --background-checked: linear-gradient(135deg, #8b5cf6, #a78bfa);
-    --background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* Ensure perfect square fit */
+  object-fit: cover; /* Crop to fill square without distortion */
+  object-position: center; /* Center the image within the square */
+  
+  /* Maintain square aspect ratio */
+  aspect-ratio: 1; /* Force square display */
+  
+  /* Visual styling */
+  border-radius: 0; /* Sharp corners like iPhone */
+  display: block; /* Remove any inline spacing */
+  
+  /* Position absolutely to fill the pseudo-element square */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  
+  /* Ensure consistent rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  
+  /* Loading state styling */
+  background-color: #f3f0ff; /* Light background while loading */
+  transition: opacity 0.2s ease;
+  
+  /* Ensure images load smoothly */
+  &[src=""] {
+    opacity: 0;
   }
-}
-
-/* ===== Delete Button ===== */
-.delete-button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  background: rgba(239, 68, 68, 0.9);
-  border-radius: 8px;
-  padding: 6px;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
   
-  ion-icon {
-    color: white;
-    font-size: 16px;
+  /* Prevent broken image icons */
+  &[src=""], &:not([src]) {
+    background-color: #f3f0ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px 24px;
   }
 }
 
@@ -246,9 +330,9 @@
     --color: #8b5cf6;
     --background: rgba(139, 92, 246, 0.1);
     --border-radius: 12px;
-    font-weight: 600;
-    
-    &:hover {
+  font-weight: 600;
+  
+  &:hover {
       --background: rgba(139, 92, 246, 0.2);
     }
   }
@@ -295,85 +379,250 @@
   }
 }
 
+/* ===== Floating Action Button ===== */
+.select-multiple-fab {
+  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --color: white;
+  --box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+  --border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  
+  ion-icon {
+    font-size: 24px;
+  }
+  
+  &:hover {
+    --background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    transform: scale(1.1);
+  }
+}
+
 /* ===== Detail Modal ===== */
 .detail-modal {
   .modal-content {
-    background: white;
-    border-radius: 20px 20px 0 0;
-    padding: 20px;
-    max-height: 80vh;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 100%);
+    border-radius: 0;
+    padding: 0;
+    max-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    
+    /* Center the image container vertically and horizontally */
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* ===== Navigation Arrows ===== */
+  .nav-arrows {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+    pointer-events: none;
+    
+    .nav-btn {
+      --background: rgba(0, 0, 0, 0.6);
+      --color: white;
+      --border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      pointer-events: auto;
+      backdrop-filter: blur(10px);
+      
+      ion-icon {
+        font-size: 24px;
+      }
+      
+      &:hover {
+        --background: rgba(0, 0, 0, 0.8);
+        transform: scale(1.1);
+      }
+    }
   }
   
   .modal-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 2px solid #e2e8f0;
+    padding: 20px;
+    background: transparent; /* Remove the white box background */
+    margin-bottom: 0;
+    padding-bottom: 20px;
+    
     
     .modal-title {
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       color: #2d1b69;
+      margin: 0;
     }
     
     .close-btn {
-      --color: #6b7280;
-      --background: rgba(107, 114, 128, 0.1);
-      --border-radius: 8px;
+      --color: #ffffff;
+      --background: rgba(0, 0, 0, 0.3);
+      --border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      
+      ion-icon {
+        font-size: 20px;
+      }
+      
+      &:hover {
+        --background: rgba(239, 68, 68, 0.8);
+        --color: #ffffff;
+        transform: scale(1.05);
+        border: 1px solid rgba(239, 68, 68, 0.5);
+      }
+      
+      &:hover {
+        --background: rgba(107, 114, 128, 0.2);
+        --color: #ef4444;
+        transform: scale(1.1);
+      }
     }
   }
   
-  .modal-image {
+  .image-container {
+    flex: 1; /* Take up available space for proper centering */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    
+    /* Force square container */
+    aspect-ratio: 1; /* Make container square */
+    max-width: min(80vw, 80vh); /* Reasonable size */
+    max-height: min(80vw, 80vh); /* Ensure square proportions */
     width: 100%;
-    max-height: 300px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 16px;
+    height: auto;
+    
+    /* Perfect centering */
+    position: relative;
+    margin: 0 auto;
+    
+    .modal-image {
+      /* Fill the entire square container */
+      width: 100%;
+      height: 100%;
+      
+      /* Force square aspect ratio */
+      aspect-ratio: 1;
+      
+      /* Ensure perfect square fit */
+      object-fit: cover; /* Crop to fill square without distortion */
+      object-position: center; /* Center the image within the square */
+      
+      /* Visual styling */
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+      
+      /* Ensure consistent rendering */
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      
+      /* Position absolutely to fill container */
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      
+      /* Loading state styling */
+      background-color: #f3f0ff; /* Light background while loading */
+      transition: opacity 0.2s ease;
+      
+      /* Ensure images load smoothly */
+      &[src=""] {
+        opacity: 0;
+      }
+      
+      /* Prevent broken image icons */
+      &[src=""], &:not([src]) {
+        background-color: #f3f0ff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 48px 48px;
+      }
+    }
   }
   
   .modal-info {
+    padding: 24px;
+    background: transparent; /* Remove the white box background */
+    text-align: center;
+    
     .info-label {
       font-size: 14px;
-      font-weight: 600;
       color: #6b7280;
-      margin-bottom: 4px;
+      font-weight: 500;
+      margin-bottom: 6px;
     }
     
     .info-value {
       font-size: 16px;
-      color: #2d1b69;
-      margin-bottom: 12px;
+      color: #8b5cf6;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+  }
+  
+  /* Responsive modal adjustments */
+  @media (max-width: 768px) {
+    .image-container {
+      max-width: min(90vw, 70vh); /* Larger on tablet */
+      max-height: min(90vw, 70vh);
+      padding: 16px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .image-container {
+      max-width: min(90vw, 60vh); /* Larger on mobile */
+      max-height: min(90vw, 60vh);
+      padding: 12px;
+      
+      .modal-image {
+        border-radius: 12px; /* Slightly smaller radius on mobile */
+      }
     }
   }
   
   .modal-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
+    padding: 20px;
+    background: transparent; /* Remove the white box background */
+    
     
     .action-btn {
-      flex: 1;
       --border-radius: 12px;
       font-weight: 600;
-      
-      &.play-btn {
-        --color: white;
-        --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-        
-        &:hover {
-          --background: linear-gradient(135deg, #7c3aed, #8b5cf6);
-        }
-      }
+      height: 48px;
       
       &.delete-btn {
+        --background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
         --color: white;
-        --background: linear-gradient(135deg, #ef4444, #dc2626);
-        
-        &:hover {
-          --background: linear-gradient(135deg, #dc2626, #b91c1c);
+        --box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+  
+  &:hover {
+          --background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
         }
       }
     }
@@ -383,7 +632,7 @@
 /* ===== Responsive Design ===== */
 @media (max-width: 768px) {
   .lavender-container {
-    padding: 16px;
+    padding: 16px 0 16px 16px; /* Remove right padding for edge-to-edge gallery */
     gap: 16px;
   }
   
@@ -400,15 +649,21 @@
       font-size: 18px;
     }
     
-    .welcome-text p {
-      font-size: 13px;
-    }
+  .welcome-text p {
+    font-size: 13px;
   }
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px; /* Keep minimal gap like iPhone */
+  grid-auto-rows: minmax(0, 1fr); /* Maintain equal row heights */
+  align-items: stretch; /* Ensure consistent stretching */
   
-  .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
+  /* Update calculated dimensions for tablet */
+  --grid-width: calc(100vw - 32px);
+  --cell-size: calc((var(--grid-width) - 4px) / 3);
+}
   
   .selection-header {
     padding: 12px 16px;
@@ -425,7 +680,13 @@
 @media (max-width: 480px) {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 2px; /* Keep minimal gap like iPhone */
+    grid-auto-rows: minmax(0, 1fr); /* Maintain equal row heights */
+    align-items: stretch; /* Ensure consistent stretching */
+    
+    /* Update calculated dimensions for mobile */
+    --grid-width: calc(100vw - 24px);
+    --cell-size: calc((var(--grid-width) - 4px) / 3);
   }
   
   .welcome-content {
