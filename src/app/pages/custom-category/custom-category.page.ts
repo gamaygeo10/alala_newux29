@@ -21,16 +21,16 @@ interface RawFlashcard {
   src: string;
   label?: string;
   audio?: string | null;
-  duration?: number; // seconds
+  duration?: number; 
   createdAt: number;
 }
 
 interface DisplayCard {
   id: UUID;
   label: string;
-  image: string;       // from src
+  image: string;       
   audio?: string | null;
-  duration?: number;   // seconds
+  duration?: number;   
 }
 
 const CATEGORIES_KEY = 'alala_custom_categories_v1';
@@ -49,23 +49,26 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   id = '';
   title = 'Category';
   description?: string;
-  emoji = '🗂️';
+  emoji = '️';
+  
+  get categoryName() { return this.title; }
+  get categoryDescription() { return this.description; }
 
   isPatientMode = localStorage.getItem('patientMode') === 'true';
 
-  // single-flashcard view data
+  
   displayCards: DisplayCard[] = [];
   currentCard: DisplayCard | null = null;
   currentIndex = 0;
 
-  // audio player state
+  
   currentAudio: HTMLAudioElement | null = null;
   isPlaying = false;
   currentTime = 0;
   duration = 0;
   private rafId: number | null = null;
 
-  // Skip tracking
+  
   skipCount = 0;
   skippedCardIds: string[] = [];
 
@@ -74,12 +77,12 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   };
 
   private onFlashcardUpdated = (e: any) => {
-    // Reload cards when a flashcard is updated
+    
     this.loadDisplayCards();
   };
 
   private onFlashcardAdded = (e: any) => {
-    // Reload cards when a new flashcard is added
+    
     this.loadDisplayCards();
   };
 
@@ -100,16 +103,16 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     window.addEventListener('flashcard-updated', this.onFlashcardUpdated);
     window.addEventListener('flashcard-added', this.onFlashcardAdded);
 
-    // Which category?
+    
     this.id = this.route.snapshot.paramMap.get('id') || '';
 
-    // Prefer fast name via router state
+    
     const state = this.router.getCurrentNavigation()?.extras?.state as { categoryName?: string } | undefined;
     if (state?.categoryName) {
       this.title = state.categoryName;
     }
 
-    // Ensure full info from storage
+    
     const cat = this.findCategoryById(this.id);
     if (cat) {
       this.title = cat.name || this.title;
@@ -132,7 +135,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     this.stopRaf();
   }
 
-  /* ---------- Storage helpers ---------- */
+  
   private getAllCategories(): UserCategory[] {
     try {
       const user = this.firebaseService.getCurrentUser();
@@ -150,10 +153,10 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
 
   private loadDisplayCards() {
     const raw = this.getRawCards();
-    // Only use photo cards so UI matches People page
+    
     const photos = raw.filter(c => c.type === 'photo');
     
-    // Sort by createdAt in descending order (newest first)
+    
     const sortedPhotos = photos.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     
     this.displayCards = sortedPhotos.map(c => ({
@@ -172,7 +175,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     })));
 
     if (this.displayCards.length > 0) {
-      // Always show the first card (newest) when loading
+      
       this.setCard(0);
     } else {
       this.currentCard = null;
@@ -190,7 +193,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     localStorage.setItem(this.cardsKey(), JSON.stringify(list));
   }
 
-  /* ---------- Add / Delete ---------- */
+  
 
   async onDeleteCategory() {
     if (this.isPatientMode) return;
@@ -230,12 +233,12 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
           role: 'destructive',
           handler: async () => {
             try {
-              // Delete from Firebase using the card ID and category
+              
               if (this.currentCard?.id) {
                 await this.firebaseService.deleteFlashcard(this.currentCard.id, this.id);
               }
 
-              // Update local state
+              
               const raw = this.getRawCards();
               const idxInRaw = raw.findIndex(r => r.id === this.currentCard!.id);
               if (idxInRaw >= 0) {
@@ -243,7 +246,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
                 this.saveRawCards(raw);
               }
 
-              // Refresh view
+              
               const prevIndex = this.currentIndex;
               this.loadDisplayCards();
               if (this.displayCards.length > 0) {
@@ -253,7 +256,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
                 this.stopAudio();
               }
 
-              // Notify other pages that a card was deleted
+              
               window.dispatchEvent(new CustomEvent('card-deleted', { 
                 detail: { cardId: this.currentCard?.id, category: this.id } 
               }));
@@ -277,7 +280,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   async editCurrentCard() {
     if (!this.currentCard) return;
 
-    // Navigate to add-flashcard page with edit mode
+    
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategoryId: this.id,
@@ -291,7 +294,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     this.router.navigate(['/memory-categories']);
   }
 
-  /* ---------- Card navigation ---------- */
+  
   setCard(index: number) {
     if (this.displayCards.length === 0) {
       this.currentCard = null;
@@ -307,7 +310,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   nextCard() { this.setCard(this.currentIndex + 1); }
   prevCard() { this.setCard(this.currentIndex - 1); }
 
-  // ===== Skip (recorded) =====
+  
   skipCurrent() {
     if (!this.currentCard) return;
     this.skipCount++;
@@ -315,7 +318,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     this.nextCard();
   }
 
-  /* ---------- Audio Validation ---------- */
+  
   private isValidAudioSource(src: string): boolean {
     if (!src) return false;
     if (src.startsWith('data:audio/')) return true;
@@ -327,11 +330,11 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     return false;
   }
 
-  /* ---------- Audio ---------- */
+  
   private buildPlayer(src: string | null, storedDuration?: number) {
     this.stopAudio();
 
-    console.log('🔊 Custom Category buildPlayer called with:', { src: src?.substring(0, 50), storedDuration });
+    
 
     if (!src) {
       this.duration = 0;
@@ -346,11 +349,11 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
 
     this.currentAudio = new Audio(src);
     this.currentAudio.preload = 'metadata';
-    this.currentAudio.playbackRate = 1.0; // Ensure normal playback speed
+    this.currentAudio.playbackRate = 1.0; 
     this.isPlaying = false;
     this.currentTime = 0;
 
-    // Prefer saved duration
+    
     if (storedDuration && isFinite(storedDuration) && storedDuration > 0) {
       this.duration = storedDuration;
     } else {
@@ -359,7 +362,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
 
     this.currentAudio.addEventListener('loadedmetadata', () => {
       const metaDur = Number(this.currentAudio?.duration || 0);
-      console.log('🔊 Audio metadata loaded:', {
+      console.log(' Audio metadata loaded:', {
         duration: metaDur,
         playbackRate: this.currentAudio?.playbackRate,
         src: src?.substring(0, 50)
@@ -370,7 +373,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     });
 
     this.currentAudio.addEventListener('timeupdate', () => {
-      // Round to 2 decimal places to avoid micro-updates causing change detection errors
+      
       const newTime = Math.round((this.currentAudio?.currentTime || 0) * 100) / 100;
       if (Math.abs(newTime - this.currentTime) >= 0.1) {
         this.currentTime = newTime;
@@ -391,7 +394,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   }
 
   toggleAudio() {
-    console.log('🔊 Custom Category toggleAudio called:', { 
+    console.log(' Custom Category toggleAudio called:', { 
       hasCurrentAudio: !!this.currentAudio, 
       isPlaying: this.isPlaying,
       audioSrc: this.currentAudio?.src?.substring(0, 50)
@@ -417,11 +420,11 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
   }
 
   private startRaf() {
-    // Disabled requestAnimationFrame to avoid ExpressionChangedAfterItHasBeenCheckedError
-    // The timeupdate event will handle currentTime updates
+    
+    
   }
   private stopRaf() {
-    // No longer needed since we're not using requestAnimationFrame
+    
   }
 
   stopAudio() {
@@ -453,7 +456,7 @@ export class CustomCategoryPage implements OnInit, OnDestroy {
     return `${min}:${sec < 10 ? '0' : ''}${sec}`;
   }
 
-  /* ---------- Toast ---------- */
+  
   private async presentToast(
     message: string,
     color: 'success' | 'warning' | 'danger' | 'primary' = 'primary'

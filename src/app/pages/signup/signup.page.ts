@@ -22,14 +22,14 @@ export class SignupPage {
   ) {}
 
   async signup() {
-    // Trim whitespace
+    
     const name = (this.name || '').trim();
     const email = (this.email || '').trim();
     const phoneNumber = (this.phoneNumber || '').trim();
     const password = this.password || '';
     const confirmPassword = this.confirmPassword || '';
 
-    // Validate all fields are filled 
+    
     if (!name) {
       alert('Please enter your full name');
       return;
@@ -55,14 +55,14 @@ export class SignupPage {
       return;
     }
 
-    // Validate email format
+    
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert('Please enter a valid email address');
       return;
     }
 
-    // Validate phone number (at least 10 digits)
+    
     const phoneRegex = /^\d{10,}$/;
     const phoneDigitsOnly = phoneNumber.replace(/\D/g, '');
     if (!phoneRegex.test(phoneDigitsOnly)) {
@@ -70,13 +70,13 @@ export class SignupPage {
       return;
     }
 
-    // Validate password match
+    
     if (password !== confirmPassword) {
       alert('Passwords do not match');
       return;
     }
 
-    // Validate password is not empty (any length allowed)
+    
     if (password.length === 0) {
       alert('Password cannot be empty');
       return;
@@ -87,7 +87,7 @@ export class SignupPage {
     try {
       const user = await this.firebaseService.signup(email, password, name, phoneNumber);
 
-      // Store user session
+      
       const userData = {
         name: name,
         email: email,
@@ -100,14 +100,14 @@ export class SignupPage {
       localStorage.setItem('userEmail', email);
       localStorage.setItem('userId', user.uid);
 
-      // Ensure no default data exists for new accounts
+      
       try {
-        localStorage.removeItem('patientDetails'); // Clear old patient details
+        localStorage.removeItem('patientDetails'); 
         ['peopleCards','placesCards','objectsCards'].forEach(k => localStorage.removeItem(k));
         ['peopleCards_'+user.uid,'placesCards_'+user.uid,'objectsCards_'+user.uid].forEach(k => localStorage.removeItem(k));
       } catch {}
 
-      // Redirect to patient details page to collect patient information
+      
       this.router.navigate(['/patient-details']);
 
     } catch (error: any) {

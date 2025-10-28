@@ -1,34 +1,23 @@
-<ion-header class="lavender-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
-    <ion-buttons slot="start">
-      <ion-button class="back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Title (center) -->
-    <ion-title class="lavender-title">Video Memories</ion-title>
-
-    <!-- Add button (right, hidden in Patient Mode) -->
-    <ion-buttons slot="end">
-      <ion-button
-        class="icon-btn add-btn"
-        fill="clear"
-        *ngIf="!isPatientMode"
-        (click)="openAddMenu()"
-      >
-        <ion-icon name="add-circle-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="lavender-content" [fullscreen]="true" id="video-memories-page">
   
   <div class="lavender-container">
+    
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-icon">
+          <ion-icon name="videocam-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Video Memories</h1>
+          <p>Your magical memory companion</p>
+        </div>
+        <ion-button class="add-btn" fill="clear" *ngIf="!isPatientMode" (click)="openAddMenu()" aria-label="Add Video">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
 
-    <!-- Empty state -->
+    
     <div *ngIf="videos.length === 0" class="empty-state">
       <ion-icon class="empty-icon" name="videocam-outline"></ion-icon>
       <h2 class="empty-title">No Videos yet</h2>
@@ -39,7 +28,7 @@
       </ion-button>
     </div>
 
-    <!-- Video Grid -->
+    
     <div class="gallery-container" *ngIf="videos.length > 0">
       <div class="gallery-grid">
         <div
@@ -69,16 +58,16 @@
     </div>
   </div>
 
-  <!-- Detail View Modal -->
+  
   <ion-modal [isOpen]="showDetailModal" (didDismiss)="closeDetailView()" class="detail-modal">
     <ng-template>
       <div class="modal-content">
-        <!-- Close Button -->
+        
         <ion-button class="close-btn" fill="clear" (click)="closeDetailView()">
           <ion-icon name="close"></ion-icon>
         </ion-button>
         
-        <!-- Video Player -->
+        
         <div class="video-player-container" *ngIf="selectedVideo">
           <video
             #detailVideoRef
@@ -91,19 +80,19 @@
             (click)="toggleDetailVideoPlay()">
           </video>
           
-          <!-- Play/Pause Overlay -->
+          
           <div class="play-overlay" *ngIf="!isDetailVideoPlaying" (click)="toggleDetailVideoPlay()">
             <ion-icon name="play"></ion-icon>
           </div>
         </div>
         
-        <!-- Video Info -->
+        
         <div class="video-details" *ngIf="selectedVideo">
           <h2 class="video-title">{{ selectedVideo.label || 'Video Memory' }}</h2>
           <p class="video-date">{{ selectedVideo.createdAt | date:'MMM d, y • h:mm a' }}</p>
         </div>
         
-        <!-- Navigation Controls -->
+        
         <div class="navigation-controls" *ngIf="videos.length > 1">
           <ion-button 
             class="nav-btn prev-btn" 
@@ -126,7 +115,7 @@
           </ion-button>
         </div>
         
-        <!-- Action Buttons -->
+        
         <div class="action-buttons">
           <ion-button 
             class="action-btn edit-btn" 
@@ -149,7 +138,7 @@
     </ng-template>
   </ion-modal>
 
-  <!-- Hidden inputs for camera / gallery -->
+  
   <input
     type="file"
     accept="video/*"

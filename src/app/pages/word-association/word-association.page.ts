@@ -23,37 +23,37 @@ export class WordAssociationPage implements OnInit {
     {
       word: 'Sun',
       answer: 'Moon',
-      emoji: '☀️',
+      emoji: '️',
       options: ['Moon', 'Car', 'Book', 'Chair']
     },
     {
       word: 'Hot',
       answer: 'Cold',
-      emoji: '🔥',
+      emoji: '',
       options: ['Cold', 'Green', 'Fast', 'Loud']
     },
     {
       word: 'Cat',
       answer: 'Dog',
-      emoji: '🐱',
+      emoji: '',
       options: ['Dog', 'Tree', 'Phone', 'Shoe']
     },
     {
       word: 'Day',
       answer: 'Night',
-      emoji: '🌅',
+      emoji: '',
       options: ['Night', 'Apple', 'Water', 'Music']
     },
     {
       word: 'Happy',
       answer: 'Sad',
-      emoji: '😊',
+      emoji: '',
       options: ['Sad', 'Blue', 'Heavy', 'Square']
     },
     {
       word: 'Big',
       answer: 'Small',
-      emoji: '🐘',
+      emoji: '',
       options: ['Small', 'Red', 'Sweet', 'Quiet']
     },
     {
@@ -65,7 +65,7 @@ export class WordAssociationPage implements OnInit {
     {
       word: 'Salt',
       answer: 'Pepper',
-      emoji: '🧂',
+      emoji: '',
       options: ['Pepper', 'Window', 'Clock', 'Flower']
     }
   ];
@@ -105,7 +105,7 @@ export class WordAssociationPage implements OnInit {
   }
 
   loadNextQuestion() {
-    // Get a random question that hasn't been used
+    
     let questionIndex;
     do {
       questionIndex = Math.floor(Math.random() * this.wordQuestions.length);
@@ -114,7 +114,7 @@ export class WordAssociationPage implements OnInit {
     this.usedQuestions.push(questionIndex);
     this.currentQuestion = this.wordQuestions[questionIndex];
     
-    // Shuffle the options
+    
     this.currentOptions = [...this.currentQuestion.options];
     this.shuffleArray(this.currentOptions);
     
@@ -154,24 +154,24 @@ export class WordAssociationPage implements OnInit {
   }
 
   async calculateFinalScore() {
-    // Bonus points for accuracy
+    
     const accuracyBonus = Math.round((this.correctAnswers / this.totalQuestions) * 200);
     this.score += accuracyBonus;
 
-    // Save session data to Firebase
+    
     const sessionData = {
       category: 'word-association',
       totalQuestions: this.totalQuestions,
       correctAnswers: this.correctAnswers,
-      skipped: 0, // Word association doesn't have skip functionality
-      totalTime: 0, // You may want to add time tracking
+      skipped: 0, 
+      totalTime: 0, 
       timestamp: Date.now()
     };
 
-    // Save to Firebase using the progress page helper
+    
     try {
       await ProgressPage.saveGameSession(this.firebaseService, sessionData);
-      console.log('Word Association session saved to Firebase');
+      
     } catch (error) {
       console.error('Error saving Word Association session:', error);
     }

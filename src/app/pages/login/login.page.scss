@@ -1,8 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+
 .app-header ion-toolbar {
   --background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
   --color: #1e293b;
@@ -23,7 +21,7 @@ ion-header ion-title {
   color: #1e293b;
 }
 
-/* Settings button (right side) */
+
 .settings-btn {
   --background: transparent;
   color: #1e293b;
@@ -38,9 +36,7 @@ ion-header ion-title {
 .settings-btn:hover ion-icon { transform: rotate(360deg) scale(1.15); }
 .settings-btn:active ion-icon { transform: rotate(15deg) scale(0.95); }
 
-/* =========================================================
-   LOGIN PAGE BASE
-   ========================================================= */
+
 .login-content {
   --background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
 }

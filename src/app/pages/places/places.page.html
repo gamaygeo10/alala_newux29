@@ -1,43 +1,54 @@
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
-    <ion-buttons slot="start">
-      <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Title (center) -->
-    <ion-title class="app-title">ALALA</ion-title>
-
-    <!-- Add button (right) -->
-    <ion-buttons slot="end">
-      <ion-button class="icon-btn settings-btn" fill="clear" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategory: 'places' }" *ngIf="!isPatientMode">
-        <ion-icon name="add-circle-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="game-home-screen" [fullscreen]="true">
-  <!-- Floating background -->
+
+  <div class="lavender-container">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Places</h1>
+          <p>Special Locations</p>
+        </div>
+        <ion-button class="add-btn" fill="clear" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategory: 'places' }" *ngIf="!isPatientMode" aria-label="Add Card">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+  
   <div class="floating-circles">
     <div class="floating-circle circle-1"></div>
     <div class="floating-circle circle-2"></div>
     <div class="floating-circle circle-3"></div>
   </div>
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🗺️</div>
-    <div class="floating-emoji emoji-2">🏝️</div>
-    <div class="floating-emoji emoji-3">🏠</div>
-    <div class="floating-emoji emoji-4">🌆</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="location-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="home-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="map-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="compass-outline"></ion-icon>
+    </div>
   </div>
 
   <div class="page-body" style="padding-bottom: 80px;">
-    <!-- Empty State -->
+    
     <div *ngIf="!currentCard" class="empty-state-wrapper">
       <div class="empty-state">
-        <div class="empty-icon">📍</div>
+        <div class="empty-icon">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
         <h2>No Places Yet</h2>
         <p class="empty-message">Add some favorite places to get started.</p>
         <ion-button
@@ -53,15 +64,15 @@
       </div>
     </div>
 
-    <!-- Fixed grid layout -->
+    
     <div *ngIf="currentCard" class="places-grid" aria-live="polite">
-      <!-- Name -->
+      
       <div class="area area-name">
         <div class="name-tag" [title]="currentCard.label || 'Unnamed'">
           {{ currentCard.label || 'Unnamed' }}
         </div>
         
-        <!-- Edit and Delete buttons aligned with name -->
+        
         <div class="name-actions" *ngIf="currentCard && !isPatientMode">
           <button
             type="button"
@@ -83,7 +94,7 @@
         </div>
       </div>
 
-      <!-- Image -->
+      
       <div class="area area-image">
         <div class="image-container" (click)="openImageModal()">
           <img
@@ -92,7 +103,7 @@
         </div>
       </div>
 
-      <!-- Audio Player -->
+      
       <div class="area area-controls">
         <div *ngIf="currentCard.audio" class="audio-player">
           <ion-button shape="round" size="small" fill="clear" color="primary" (click)="toggleAudio()" class="small-play-btn">
@@ -122,7 +133,7 @@
         </div>
       </div>
 
-      <!-- Navigation (above Skip; 2-per-row, same look as Category buttons) -->
+      
       <div class="area area-nav">
         <div class="nav-choices-grid">
           <button
@@ -149,7 +160,7 @@
     </div>
   </div>
 
-  <!-- Image Modal -->
+  
   <ion-modal [isOpen]="isImageModalOpen" (didDismiss)="closeImageModal()">
     <ng-template>
       <ion-header>

@@ -1,47 +1,75 @@
-/* Photo Memories - Modern Design Matching App Theme */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* ===== Header ===== */
-.lavender-header {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c4b5fd 100%);
-  --color: white;
-  --border-width: 0;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+.welcome-section {
+  flex-shrink: 0;
   
-  .lavender-title {
-    font-weight: 600;
-    font-size: 16px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  .welcome-content {
+    background: linear-gradient(135deg, #f0eaff 0%, #f7f4ff 100%);
+    border: 2px solid #e0d7ff;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
   }
   
-  ion-button {
-    --color: white;
-    --background: rgba(255,255,255,0.1);
-    --border-radius: 12px;
-    margin: 0 4px;
-    transition: none;
-    
-    &:hover {
-      --background: rgba(255,255,255,0.2);
-      transform: scale(1.05);
-    }
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
     
     ion-icon {
-      font-size: 18px;
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
     }
     
-    &.trash-btn {
-      --color: #ef4444;
-      
-      &:hover {
-        --color: #dc2626;
-        --background: rgba(239, 68, 68, 0.2);
-      }
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
+  }
+  
+  .settings-btn {
+    --color: #794494;
+    --background: rgba(121, 68, 148, 0.1);
+    --border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #794494;
     }
   }
 }
 
-/* ===== Background ===== */
+
 .lavender-content {
   --ion-background-color: #faf8ff;
   --ion-text-color: #2d1b69;
@@ -54,12 +82,12 @@
   display: flex;
   flex-direction: column;
   height: calc(100vh - 56px);
-  padding: 20px 0 20px 20px; /* Remove right padding for edge-to-edge gallery */
+  padding: 20px 0 20px 20px; 
   gap: 20px;
   overflow-y: auto;
 }
 
-/* ===== Welcome Section ===== */
+
 .welcome-section {
   flex-shrink: 0;
   
@@ -71,12 +99,12 @@
   display: flex;
     align-items: flex-start;
     gap: 16px;
-    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
     min-height: 80px;
   }
   
   .welcome-icon {
-    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    background: linear-gradient(135deg, #794494, #794494);
   border-radius: 50%;
     width: 48px;
     height: 48px;
@@ -84,7 +112,7 @@
   align-items: center;
   justify-content: center;
     font-size: 24px;
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
   }
   
   .welcome-text {
@@ -107,7 +135,7 @@
   }
 }
 
-/* ===== Gallery Container ===== */
+
 .gallery-container {
   flex: 1;
   display: flex;
@@ -115,21 +143,21 @@
   min-height: 0;
 }
 
-/* ===== Swipeable Gallery ===== */
+
 .swipeable-gallery {
   overflow: hidden;
   width: 100%;
   position: relative;
 }
 
-/* ===== Selection Header ===== */
+
 .selection-header {
   background: white;
   border-radius: 16px;
   padding: 16px 20px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  box-shadow: 0 4px 16px rgba(121, 68, 148, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -153,14 +181,14 @@
 }
 
 .select-all-btn {
-      --color: #8b5cf6;
-      --background: rgba(139, 92, 246, 0.1);
+      --color: #794494;
+      --background: rgba(121, 68, 148, 0.1);
       --border-radius: 12px;
       font-weight: 600;
       flex: 1;
       
       &:hover {
-        --background: rgba(139, 92, 246, 0.2);
+        --background: rgba(121, 68, 148, 0.2);
       }
 }
 
@@ -185,74 +213,74 @@
   }
 }
 
-/* ===== Gallery Grid ===== */
+
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* iPhone style: 4 columns */
-  gap: 2px; /* Minimal gap like iPhone Photos */
-  padding: 0; /* Edge-to-edge like iPhone */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 2px; 
+  padding: 0; 
   flex: 1;
   overflow-y: auto;
   transition: transform 0.3s ease;
   
-  /* Force uniform square cells */
-  grid-auto-rows: minmax(0, 1fr); /* Equal height rows */
-  align-items: stretch; /* Stretch items to fill grid cells */
   
-  /* Calculate exact square dimensions */
-  --grid-width: calc(100vw - 40px); /* Account for container padding */
-  --cell-size: calc((var(--grid-width) - 6px) / 4); /* 4 columns with 2px gaps */
+  grid-auto-rows: minmax(0, 1fr); 
+  align-items: stretch; 
   
-  /* Prevent any layout inconsistencies */
+  
+  --grid-width: calc(100vw - 40px); 
+  --cell-size: calc((var(--grid-width) - 6px) / 4); 
+  
+  
   contain: layout style;
   
-  /* Ensure consistent sizing across all devices */
+  
   @media (max-width: 768px) {
     --grid-width: calc(100vw - 32px);
-    --cell-size: calc((var(--grid-width) - 4px) / 3); /* 3 columns on tablet */
+    --cell-size: calc((var(--grid-width) - 4px) / 3); 
   }
   
   @media (max-width: 480px) {
     --grid-width: calc(100vw - 24px);
-    --cell-size: calc((var(--grid-width) - 4px) / 3); /* 3 columns on phone */
+    --cell-size: calc((var(--grid-width) - 4px) / 3); 
   }
 }
 
-/* ===== Gallery Items ===== */
+
 .gallery-item {
   position: relative;
-  background: transparent; /* No background like iPhone */
-  border-radius: 0; /* Sharp corners like iPhone */
+  background: transparent; 
+  border-radius: 0; 
   overflow: hidden;
   cursor: pointer;
-  box-shadow: none; /* No shadows like iPhone */
-  border: none; /* No borders like iPhone */
+  box-shadow: none; 
+  border: none; 
   
-  /* Force perfect square dimensions */
-  aspect-ratio: 1; /* Force square aspect ratio */
-  width: 100%; /* Use full grid cell width */
-  height: 100%; /* Use full grid cell height */
-  min-height: 0; /* Prevent flex issues */
-  max-height: none; /* Allow natural sizing */
   
-  /* Ensure consistent sizing */
+  aspect-ratio: 1; 
+  width: 100%; 
+  height: 100%; 
+  min-height: 0; 
+  max-height: none; 
+  
+  
   display: flex;
   align-items: center;
   justify-content: center;
   
-  /* Use calculated dimensions for absolute uniformity */
+  
   min-width: var(--cell-size, auto);
   min-height: var(--cell-size, auto);
   
-  /* Force exact square dimensions */
-  flex-shrink: 0; /* Prevent shrinking */
-  flex-grow: 0; /* Prevent growing beyond calculated size */
   
-  /* Ensure all items are exactly the same size */
+  flex-shrink: 0; 
+  flex-grow: 0; 
+  
+  
   &::before {
     content: '';
     display: block;
-    padding-top: 100%; /* Creates 1:1 aspect ratio */
+    padding-top: 100%; 
     width: 0;
     height: 0;
     position: absolute;
@@ -262,49 +290,49 @@
   }
   
   &.selected {
-    border: 2px solid #8b5cf6; /* Only show border when selected */
-    border-radius: 4px; /* Slight rounding when selected */
+    border: 2px solid #794494; 
+    border-radius: 4px; 
   }
 }
 
-/* ===== Gallery Image ===== */
+
 .gallery-image {
-  /* Fill the entire square container */
+  
   width: 100%;
   height: 100%;
   
-  /* Ensure perfect square fit */
-  object-fit: cover; /* Crop to fill square without distortion */
-  object-position: center; /* Center the image within the square */
   
-  /* Maintain square aspect ratio */
-  aspect-ratio: 1; /* Force square display */
+  object-fit: cover; 
+  object-position: center; 
   
-  /* Visual styling */
-  border-radius: 0; /* Sharp corners like iPhone */
-  display: block; /* Remove any inline spacing */
   
-  /* Position absolutely to fill the pseudo-element square */
+  aspect-ratio: 1; 
+  
+  
+  border-radius: 0; 
+  display: block; 
+  
+  
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   
-  /* Ensure consistent rendering */
+  
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   
-  /* Loading state styling */
-  background-color: #f3f0ff; /* Light background while loading */
+  
+  background-color: #f3f0ff; 
   transition: opacity 0.2s ease;
   
-  /* Ensure images load smoothly */
+  
   &[src=""] {
     opacity: 0;
   }
   
-  /* Prevent broken image icons */
+  
   &[src=""], &:not([src]) {
     background-color: #f3f0ff;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E");
@@ -314,31 +342,31 @@
   }
 }
 
-/* ===== Selection Mode Toggle ===== */
+
 .selection-toggle {
   background: white;
   border-radius: 16px;
   padding: 16px 20px;
   margin-top: 16px;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.1);
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  box-shadow: 0 4px 16px rgba(121, 68, 148, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   
   .toggle-btn {
-    --color: #8b5cf6;
-    --background: rgba(139, 92, 246, 0.1);
+    --color: #794494;
+    --background: rgba(121, 68, 148, 0.1);
     --border-radius: 12px;
   font-weight: 600;
   
   &:hover {
-      --background: rgba(139, 92, 246, 0.2);
+      --background: rgba(121, 68, 148, 0.2);
     }
   }
 }
 
-/* ===== Empty State ===== */
+
 .empty-state {
   flex: 1;
   display: flex;
@@ -369,21 +397,21 @@
   
   .empty-action {
     --color: white;
-    --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    --background: linear-gradient(135deg, #794494, #794494);
     --border-radius: 12px;
     font-weight: 600;
     
     &:hover {
-      --background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      --background: linear-gradient(135deg, #794494, #794494);
     }
   }
 }
 
-/* ===== Floating Action Button ===== */
+
 .select-multiple-fab {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --background: linear-gradient(135deg, #794494 0%, #794494 100%);
   --color: white;
-  --box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+  --box-shadow: 0 8px 24px rgba(121, 68, 148, 0.4);
   --border-radius: 50%;
   width: 56px;
   height: 56px;
@@ -393,12 +421,12 @@
   }
   
   &:hover {
-    --background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
     transform: scale(1.1);
   }
 }
 
-/* ===== Detail Modal ===== */
+
 .detail-modal {
   .modal-content {
     display: flex;
@@ -411,12 +439,12 @@
     overflow: hidden;
     position: relative;
     
-    /* Center the image container vertically and horizontally */
+    
     justify-content: center;
     align-items: center;
   }
   
-  /* ===== Navigation Arrows ===== */
+  
   .nav-arrows {
     position: absolute;
     top: 50%;
@@ -454,7 +482,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px;
-    background: transparent; /* Remove the white box background */
+    background: transparent; 
     margin-bottom: 0;
     padding-bottom: 20px;
     
@@ -499,61 +527,61 @@
   }
   
   .image-container {
-    flex: 1; /* Take up available space for proper centering */
+    flex: 1; 
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
     background: rgba(255, 255, 255, 0.5);
     
-    /* Force square container */
-    aspect-ratio: 1; /* Make container square */
-    max-width: min(80vw, 80vh); /* Reasonable size */
-    max-height: min(80vw, 80vh); /* Ensure square proportions */
+    
+    aspect-ratio: 1; 
+    max-width: min(80vw, 80vh); 
+    max-height: min(80vw, 80vh); 
     width: 100%;
     height: auto;
     
-    /* Perfect centering */
+    
     position: relative;
     margin: 0 auto;
     
     .modal-image {
-      /* Fill the entire square container */
+      
       width: 100%;
       height: 100%;
       
-      /* Force square aspect ratio */
+      
       aspect-ratio: 1;
       
-      /* Ensure perfect square fit */
-      object-fit: cover; /* Crop to fill square without distortion */
-      object-position: center; /* Center the image within the square */
       
-      /* Visual styling */
+      object-fit: cover; 
+      object-position: center; 
+      
+      
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
       
-      /* Ensure consistent rendering */
+      
       image-rendering: -webkit-optimize-contrast;
       image-rendering: crisp-edges;
       
-      /* Position absolutely to fill container */
+      
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       bottom: 0;
       
-      /* Loading state styling */
-      background-color: #f3f0ff; /* Light background while loading */
+      
+      background-color: #f3f0ff; 
       transition: opacity 0.2s ease;
       
-      /* Ensure images load smoothly */
+      
       &[src=""] {
         opacity: 0;
       }
       
-      /* Prevent broken image icons */
+      
       &[src=""], &:not([src]) {
         background-color: #f3f0ff;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21,15 16,10 5,21'/%3E%3C/svg%3E");
@@ -566,7 +594,7 @@
   
   .modal-info {
     padding: 24px;
-    background: transparent; /* Remove the white box background */
+    background: transparent; 
     text-align: center;
     
     .info-label {
@@ -578,16 +606,16 @@
     
     .info-value {
       font-size: 16px;
-      color: #8b5cf6;
+      color: #794494;
       font-weight: 700;
       margin-bottom: 0;
     }
   }
   
-  /* Responsive modal adjustments */
+  
   @media (max-width: 768px) {
     .image-container {
-      max-width: min(90vw, 70vh); /* Larger on tablet */
+      max-width: min(90vw, 70vh); 
       max-height: min(90vw, 70vh);
       padding: 16px;
     }
@@ -595,19 +623,19 @@
   
   @media (max-width: 480px) {
     .image-container {
-      max-width: min(90vw, 60vh); /* Larger on mobile */
+      max-width: min(90vw, 60vh); 
       max-height: min(90vw, 60vh);
       padding: 12px;
       
       .modal-image {
-        border-radius: 12px; /* Slightly smaller radius on mobile */
+        border-radius: 12px; 
       }
     }
   }
   
   .modal-actions {
     padding: 20px;
-    background: transparent; /* Remove the white box background */
+    background: transparent; 
     
     
     .action-btn {
@@ -629,10 +657,10 @@
   }
 }
 
-/* ===== Responsive Design ===== */
+
 @media (max-width: 768px) {
   .lavender-container {
-    padding: 16px 0 16px 16px; /* Remove right padding for edge-to-edge gallery */
+    padding: 16px 0 16px 16px; 
     gap: 16px;
   }
   
@@ -656,11 +684,11 @@
 
 .gallery-grid {
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px; /* Keep minimal gap like iPhone */
-  grid-auto-rows: minmax(0, 1fr); /* Maintain equal row heights */
-  align-items: stretch; /* Ensure consistent stretching */
+  gap: 2px; 
+  grid-auto-rows: minmax(0, 1fr); 
+  align-items: stretch; 
   
-  /* Update calculated dimensions for tablet */
+  
   --grid-width: calc(100vw - 32px);
   --cell-size: calc((var(--grid-width) - 4px) / 3);
 }
@@ -680,11 +708,11 @@
 @media (max-width: 480px) {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px; /* Keep minimal gap like iPhone */
-    grid-auto-rows: minmax(0, 1fr); /* Maintain equal row heights */
-    align-items: stretch; /* Ensure consistent stretching */
+    gap: 2px; 
+    grid-auto-rows: minmax(0, 1fr); 
+    align-items: stretch; 
     
-    /* Update calculated dimensions for mobile */
+    
     --grid-width: calc(100vw - 24px);
     --cell-size: calc((var(--grid-width) - 4px) / 3);
   }
@@ -702,21 +730,21 @@
   }
 }
 
-/* ===== Scrollbar Styling ===== */
+
 .gallery-grid::-webkit-scrollbar {
   width: 6px;
 }
 
 .gallery-grid::-webkit-scrollbar-track {
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(121, 68, 148, 0.1);
   border-radius: 3px;
 }
 
 .gallery-grid::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  background: linear-gradient(135deg, #794494, #794494);
   border-radius: 3px;
 }
 
 .gallery-grid::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  background: linear-gradient(135deg, #794494, #794494);
 }

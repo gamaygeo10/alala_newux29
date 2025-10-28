@@ -21,7 +21,7 @@
 <ion-content class="lavender-content" [scrollY]="true">
   <div class="lavender-form">
     
-    <!-- Category Badge -->
+    
     <div class="category-badge" *ngIf="activeTarget === 'builtin'">
       <div class="badge-content">
         <div class="badge-icon">
@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <!-- Custom Categories -->
+    
     <div class="custom-categories-lavender" *ngIf="activeTarget === 'custom'">
       <div class="categories-title">Choose Category</div>
       <div class="categories-grid">
@@ -43,13 +43,13 @@
           [class.selected]="selectedCustomCategoryId === c.id"
           (click)="selectCustomCategory(c.id)"
           class="category-card">
-          <div class="card-icon">{{ c.emoji || '📁' }}</div>
+          <div class="card-icon">{{ c.emoji || '' }}</div>
           <div class="card-name">{{ c.name }}</div>
         </div>
       </div>
     </div>
 
-    <!-- Name Input Card -->
+    
     <div class="input-card">
       <div class="card-header">
         <ion-icon name="person-outline"></ion-icon>
@@ -60,7 +60,7 @@
       </ion-item>
     </div>
 
-    <!-- Photo Card -->
+    
     <div class="photo-card">
       <div class="card-header">
         <ion-icon name="camera-outline"></ion-icon>
@@ -108,7 +108,7 @@
       </div>
     </div>
 
-    <!-- Audio Card -->
+    
     <div class="audio-card">
       <div class="card-header">
         <ion-icon name="mic-outline"></ion-icon>
@@ -146,7 +146,7 @@
         </div>
       </div>
 
-      <!-- Audio Player -->
+      
       <div class="audio-player-lavender" *ngIf="audio && !isRecording">
         <div class="player-header-lavender">
           <div class="player-info">
@@ -184,7 +184,7 @@
       </div>
     </div>
 
-    <!-- Hidden audio element -->
+    
     <audio
       #audioPlayer
       [src]="audio"

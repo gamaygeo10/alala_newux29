@@ -12,13 +12,13 @@
 <ion-content class="mini-games-screen" fullscreen>
   <div class="header-spacer"></div>
   
-  <div class="section-label">🎮 Choose your brain exercise</div>
+  <div class="section-label"> Choose your brain exercise</div>
   
   <div class="games-grid">
-    <!-- Memory Matching Game -->
+    
     <div class="game-card matching-game" routerLink="/memory-matching">
       <div class="card-glow"></div>
-      <div class="game-icon">🃏</div>
+      <div class="game-icon"></div>
       <h3>Memory Matching</h3>
       <p>Match pairs of cards</p>
       <div class="difficulty-badge easy">Easy</div>
@@ -28,10 +28,10 @@
       </button>
     </div>
 
-    <!-- Color Sequence Game -->
+    
     <div class="game-card sequence-game" routerLink="/color-sequence">
       <div class="card-glow"></div>
-      <div class="game-icon">🌈</div>
+      <div class="game-icon"></div>
       <h3>Color Sequence</h3>
       <p>Remember the pattern</p>
       <div class="difficulty-badge medium">Medium</div>
@@ -41,10 +41,10 @@
       </button>
     </div>
 
-    <!-- Word Association Game -->
+    
     <div class="game-card word-game" routerLink="/word-association">
       <div class="card-glow"></div>
-      <div class="game-icon">💭</div>
+      <div class="game-icon"></div>
       <h3>Word Association</h3>
       <p>Connect related words</p>
       <div class="difficulty-badge easy">Easy</div>
@@ -55,11 +55,19 @@
     </div>
   </div>
 
-  <!-- Floating decorative elements -->
+  
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🎯</div>
-    <div class="floating-emoji emoji-2">🧩</div>
-    <div class="floating-emoji emoji-3">⭐</div>
-    <div class="floating-emoji emoji-4">🎈</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="game-controller-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="puzzle-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="trophy-outline"></ion-icon>
+    </div>
   </div>
 </ion-content>

@@ -15,10 +15,9 @@ export class MediaService {
 
   constructor() {}
 
-  /* -------------------- IMAGE -------------------- */
+  
   async takePhoto(): Promise<string> {
     try {
-      console.log('📸 Taking photo with camera...');
       
       const image = await Camera.getPhoto({
         quality: 80,
@@ -26,23 +25,21 @@ export class MediaService {
         source: CameraSource.Camera,
         allowEditing: false,
         correctOrientation: true,
-        saveToGallery: true // Save to device gallery
+        saveToGallery: true 
       });
       
-      console.log('📸 Camera photo result:', image.dataUrl ? 'Success' : 'Failed');
       return image.dataUrl!;
       
     } catch (error) {
-      console.error('📸 Camera photo failed:', error);
+      console.error('Camera photo failed:', error);
       throw new Error('Failed to take photo');
     }
   }
 
   async chooseFromGallery(): Promise<string> {
     try {
-      console.log('📷 Choosing image from gallery...');
       
-      // Try using FilePicker first for better Android compatibility
+      
       if (Capacitor.isNativePlatform()) {
         try {
           const result = await FilePicker.pickFiles({ 
@@ -51,39 +48,35 @@ export class MediaService {
           
           if (result.files?.length) {
             const file = result.files[0];
-            console.log('📷 FilePicker selected file:', file);
             
-            // Handle different file formats
+            
             if ((file as any).data) {
-              // Base64 data provided
+              
               const dataUrl = (file as any).data.startsWith('data:')
                 ? (file as any).data
                 : `data:${file.mimeType || 'image/jpeg'};base64,${(file as any).data}`;
-              console.log('📷 Using base64 data from FilePicker');
               return dataUrl;
             }
             
             if ((file as any).blob) {
-              // Blob provided - convert to data URL
+              
               const blob: Blob = (file as any).blob;
               const dataUrl = await this.blobToDataUrl(blob);
-              console.log('📷 Using blob data from FilePicker');
               return dataUrl;
             }
             
             if (file.path) {
-              // Native path - convert for WebView
+              
               const webviewUrl = Capacitor.convertFileSrc(file.path);
-              console.log('📷 Using native path from FilePicker:', webviewUrl);
               return webviewUrl;
             }
           }
         } catch (filePickerError) {
-          console.warn('📷 FilePicker failed, falling back to Camera plugin:', filePickerError);
+          console.warn('FilePicker failed, falling back to Camera plugin:', filePickerError);
         }
       }
       
-      // Fallback to Camera plugin
+      
       const image = await Camera.getPhoto({
         quality: 80,
         resultType: CameraResultType.DataUrl,
@@ -92,52 +85,49 @@ export class MediaService {
         correctOrientation: true
       });
       
-      console.log('📷 Camera plugin result:', image.dataUrl ? 'Success' : 'Failed');
       return image.dataUrl!;
       
     } catch (error) {
-      console.error('📷 Gallery selection failed:', error);
+      console.error('Gallery selection failed:', error);
       throw new Error('Failed to select image from gallery');
     }
   }
 
-  /* -------------------- AUDIO RECORD -------------------- */
+  
   async recordAudio(): Promise<void> {
   if (this.isRecording) throw new Error('Already recording');
 
   if (Capacitor.isNativePlatform()) {
     const perm = await VoiceRecorder.requestAudioRecordingPermission();
     if (!perm.value) throw new Error('Microphone permission denied');
-    await VoiceRecorder.startRecording();       // starts immediately on native
+    await VoiceRecorder.startRecording();       
     this.isRecording = true;
-    return;                                     // resolves when recording has started
+    return;                                     
   }
 
-  // Web - Enhanced audio constraints for better echo cancellation
+  
   const constraints: any = {
     audio: { 
-      echoCancellation: { exact: true }, // Force echo cancellation
-      noiseSuppression: { exact: true }, // Force noise suppression
-      autoGainControl: { exact: true }, // Force auto gain control
-      sampleRate: { ideal: 44100 }, // Use standard sample rate to avoid timing issues
-      channelCount: { exact: 1 }, // Force mono to reduce echo
-      // Google-specific constraints
-      googEchoCancellation: true, // Google-specific echo cancellation
-      googAutoGainControl: true, // Google-specific auto gain
-      googNoiseSuppression: true, // Google-specific noise suppression
-      googHighpassFilter: true, // Google-specific high-pass filter
-      googTypingNoiseDetection: true, // Google-specific typing noise detection
-      googAudioMirroring: false // Disable audio mirroring
+      echoCancellation: { exact: true }, 
+      noiseSuppression: { exact: true }, 
+      autoGainControl: { exact: true }, 
+      sampleRate: { ideal: 44100 }, 
+      channelCount: { exact: 1 }, 
+      
+      googEchoCancellation: true, 
+      googAutoGainControl: true, 
+      googNoiseSuppression: true, 
+      googHighpassFilter: true, 
+      googTypingNoiseDetection: true, 
+      googAudioMirroring: false 
     },
   };
   
-  console.log('🎤 Requesting audio stream with enhanced echo cancellation...');
   this.stream = await navigator.mediaDevices.getUserMedia(constraints);
   
-  // Log the actual constraints that were applied
+  
   const audioTrack = this.stream.getAudioTracks()[0];
   const settings = audioTrack.getSettings();
-  console.log('🎤 Actual audio settings:', settings);
 
   const candidates = [
     'audio/webm;codecs=opus',
@@ -150,11 +140,11 @@ export class MediaService {
 
   this.mediaRecorder = new MediaRecorder(this.stream, { 
     mimeType: this.webMime,
-    audioBitsPerSecond: 128000 // Standard bitrate to avoid artifacts
+    audioBitsPerSecond: 128000 
   });
   this.audioChunks = [];
 
-  // Resolve only when the recorder actually starts
+  
   await new Promise<void>((resolve, reject) => {
     const onStart = () => {
       this.mediaRecorder!.removeEventListener('start', onStart);
@@ -176,7 +166,7 @@ export class MediaService {
     };
 
     try {
-      this.mediaRecorder!.start(); // no timeslice → capture from the exact start
+      this.mediaRecorder!.start(); 
     } catch (err) {
       onError(err);
     }
@@ -195,10 +185,10 @@ export class MediaService {
       const mime = result?.value?.mimeType || 'audio/aac';
       if (!b64) throw new Error('No audio captured');
 
-      // Return data URL directly (not blob URL) so it persists across sessions
+      
       const dataUrl = `data:${mime};base64,${b64}`;
 
-      // Optional: persist to filesystem
+      
       try {
         const ext = mime.includes('mp4') || mime.includes('m4a') ? 'm4a' : 'aac';
         await Filesystem.writeFile({
@@ -206,12 +196,12 @@ export class MediaService {
           data: b64,
           directory: Directory.Data,
         });
-      } catch { /* ignore */ }
+      } catch {  }
 
       return dataUrl;
     }
 
-    // Web - convert blob to data URL for persistent storage
+    
     const dataUrl = await new Promise<string>((resolve, reject) => {
       if (!this.mediaRecorder) {
         this.cleanup();
@@ -224,7 +214,7 @@ export class MediaService {
           const mime = this.webMime.includes('ogg') ? 'audio/ogg' : 'audio/webm';
           const blob = new Blob(this.audioChunks, { type: mime });
 
-          // Convert blob to data URL for persistent storage
+          
           const reader = new FileReader();
           reader.onload = () => {
             const result = reader.result as string;
@@ -252,29 +242,24 @@ export class MediaService {
     return this.isRecording;
   }
 
-  /* -------------------- PICK AUDIO FILE -------------------- */
+  
   async pickAudioFile(): Promise<{ url: string; base64?: string; mimeType: string; fileName?: string }> {
     try {
-      console.log('🎵 Starting audio file picker...');
       const result = await FilePicker.pickFiles({ 
         types: ['audio/*']
       });
-      console.log('🎵 File picker result:', result);
       
       if (!result.files?.length) {
-        console.log('🎵 No audio files selected');
         throw new Error('No audio selected');
       }
       
       const f = result.files[0];
-      console.log('🎵 Selected audio file:', f);
 
-      // Web: Blob available - convert to data URL for persistent storage
+      
       if ((f as any).blob) {
-        console.log('🎵 Processing blob audio file');
         const blob: Blob = (f as any).blob;
         const base64 = await this.blobToDataUrl(blob);
-        // Return data URL as both url and base64 for persistent storage
+        
         return { 
           url: base64, 
           base64, 
@@ -283,9 +268,8 @@ export class MediaService {
         };
       }
 
-      // Base64 provided by plugin - already in data URL format
+      
       if ((f as any).data) {
-        console.log('🎵 Processing base64 audio data');
         const dataUrl = (f as any).data.startsWith('data:')
           ? (f as any).data
           : `data:${f.mimeType || 'audio/mpeg'};base64,${(f as any).data}`;
@@ -297,9 +281,8 @@ export class MediaService {
         };
       }
 
-      // Native path → convert for WebView playback
+      
       if (f.path) {
-        console.log('🎵 Processing native audio path');
         const webviewUrl = Capacitor.convertFileSrc(f.path);
         return { 
           url: webviewUrl, 
@@ -308,37 +291,32 @@ export class MediaService {
         };
       }
 
-      console.error('🎵 Unsupported audio file payload:', f);
+      console.error('Unsupported audio file payload:', f);
       throw new Error('Unsupported audio file payload from picker');
     } catch (error) {
-      console.error('🎵 Audio file picker error:', error);
+      console.error('Audio file picker error:', error);
       throw error;
     }
   }
 
-  /* -------------------- PICK VIDEO FILE -------------------- */
+  
   async pickVideoFile(): Promise<{ url: string; base64?: string; mimeType: string; fileName?: string }> {
     try {
-      console.log('🎬 Starting video file picker...');
       const result = await FilePicker.pickFiles({ 
         types: ['video/*']
       });
-      console.log('🎬 File picker result:', result);
       
       if (!result.files?.length) {
-        console.log('🎬 No video files selected');
         throw new Error('No video selected');
       }
       
       const f = result.files[0];
-      console.log('🎬 Selected video file:', f);
 
-      // Web: Blob available - convert to data URL for persistent storage
+      
       if ((f as any).blob) {
-        console.log('🎬 Processing blob video file');
         const blob: Blob = (f as any).blob;
         const base64 = await this.blobToDataUrl(blob);
-        // Return data URL as both url and base64 for persistent storage
+        
         return { 
           url: base64, 
           base64, 
@@ -347,9 +325,8 @@ export class MediaService {
         };
       }
 
-      // Base64 provided by plugin - already in data URL format
+      
       if ((f as any).data) {
-        console.log('🎬 Processing base64 video data');
         const dataUrl = (f as any).data.startsWith('data:')
           ? (f as any).data
           : `data:${f.mimeType || 'video/mp4'};base64,${(f as any).data}`;
@@ -361,9 +338,8 @@ export class MediaService {
         };
       }
 
-      // Native path → convert for WebView playback
+      
       if (f.path) {
-        console.log('🎬 Processing native video path');
         const webviewUrl = Capacitor.convertFileSrc(f.path);
         return { 
           url: webviewUrl, 
@@ -372,15 +348,15 @@ export class MediaService {
         };
       }
 
-      console.error('🎬 Unsupported video file payload:', f);
+      console.error('Unsupported video file payload:', f);
       throw new Error('Unsupported video file payload from picker');
     } catch (error) {
-      console.error('🎬 Video file picker error:', error);
+      console.error('Video file picker error:', error);
       throw error;
     }
   }
 
-  /* -------------------- INTERNAL -------------------- */
+  
   private cleanup() {
     this.isRecording = false;
     this.audioChunks = [];

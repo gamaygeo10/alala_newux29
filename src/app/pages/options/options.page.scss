@@ -109,7 +109,7 @@ ion-button.back-btn:hover ion-icon[slot="icon-only"] {
   font-family: 'Nunito', cursive, sans-serif;
 
   &::after {
-    content: '✨';
+    content: '';
     display: block;
     font-size: 20px;
     margin-top: 8px;

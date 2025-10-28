@@ -1,70 +1,53 @@
-<ion-header>
-  <ion-toolbar class="lavender-toolbar">
-    <!-- Left side: Back button -->
-    <ion-buttons slot="start">
-      <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Center: Page title -->
-    <ion-title class="cute-title">Brain Games</ion-title>
-
-    <!-- Right side: Settings -->
-    <ion-buttons slot="end">
-      <ion-button routerLink="/settings" class="icon-btn" fill="clear" *ngIf="!isPatientMode">
-        <ion-icon name="settings-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="lavender-content" [scrollY]="false">
+<ion-content class="lavender-content" [scrollY]="true" fullscreen>
 
   <div class="lavender-container">
     
-    <!-- Welcome Card -->
-    <div class="cute-card welcome-card">
-      <div class="card-content">
-        <div class="welcome-avatar">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
           <ion-icon name="game-controller-outline"></ion-icon>
         </div>
         <div class="welcome-text">
           <h1>Brain Games</h1>
           <p>Fun cognitive exercises to boost your memory</p>
         </div>
+        
       </div>
     </div>
 
-    <!-- Games Grid -->
-    <div class="games-grid">
-      <div class="game-card" routerLink="/name-that-memory">
+    
+    <div class="main-actions">
+      <div class="action-card name-memory-action" routerLink="/name-that-memory">
         <div class="card-glow"></div>
-        <div class="game-icon">🎯</div>
-        <h3>Name That Memory</h3>
-        <p>Identify people and places</p>
-        <div class="play-button">
-          <ion-icon name="play"></ion-icon>
-          Play
+        <div class="action-icon">
+          <ion-icon name="bulb-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <h2>Name That Memory</h2>
+          <p>Identify people and places</p>
         </div>
       </div>
 
-      <div class="game-card" routerLink="/category-match">
+      <div class="action-card category-action" routerLink="/category-match">
         <div class="card-glow"></div>
-        <div class="game-icon">🧩</div>
-        <h3>Category Match</h3>
-        <p>Sort items by category</p>
-        <div class="play-button">
-          <ion-icon name="play"></ion-icon>
-          Play
+        <div class="action-icon">
+          <ion-icon name="swap-horizontal-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <h2>Category Match</h2>
+          <p>Sort items by category</p>
         </div>
       </div>
     </div>
 
-  </div>
-</ion-content>
+  
 
-<!-- Caregiver Bottom Navigation -->
+
 <div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
   <div class="nav-container">
     
@@ -106,7 +89,7 @@
   </div>
 </div>
 
-<!-- Patient Mode Bottom Navigation -->
+
 <div class="patient-bottom-nav" *ngIf="isPatientMode">
   <div class="nav-container">
     <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">

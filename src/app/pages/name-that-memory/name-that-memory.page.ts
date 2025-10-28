@@ -1,4 +1,4 @@
-// src/app/pages/name-that-memory/name-that-memory.page.ts
+
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FirebaseService } from '../../services/firebase.service';
@@ -25,7 +25,7 @@ interface GameCard {
   category: Category;
 }
 
-/* ===== Custom categories storage keys ===== */
+
 const CATEGORIES_KEY = 'alala_custom_categories_v1';
 const CARDS_PREFIX   = 'alala_cards_';
 
@@ -58,15 +58,15 @@ type Selection =
   standalone: false,
 })
 export class NameThatMemoryPage implements OnInit, OnDestroy {
-  /* Header */
+  
   isPatientMode = false;
 
-  /* Category picker */
+  
   isCategoryPickerOpen = false;
   userCategories: CustomCategory[] = [];
-  selectedFilter: Selection | null = null; // MUST choose a category
+  selectedFilter: Selection | null = null; 
 
-  /* Counts for picker */
+  
   counts: {
     people: number;
     places: number;
@@ -74,32 +74,32 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     custom: Record<string, number>;
   } = { people: 0, places: 0, objects: 0, custom: {} };
 
-  /* Data pools */
+  
   allCards: GameCard[] = [];
   gameCards: GameCard[] = [];
 
-  /* Round state */
+  
   currentCard: GameCard | null = null;
   options: string[] = [];
   currentQuestion = 0;
   totalQuestions = 10;
   correctAnswers = 0;
 
-  /* UI state */
+  
   showResult = false;
   isCorrect = false;
   showGameComplete = false;
 
-  /* Control */
+  
   private shouldCompleteAfterResult = false;
 
-  /* Tracking */
+  
   skipCount = 0;
   skippedCardIds: string[] = [];
   private askedLabels = new Set<string>();
   private gameStartTime = 0;
 
-  /* Live watcher for categories while modal is open */
+  
   private categoriesWatchTimer: any = null;
   private lastCategoriesHash = '';
 
@@ -114,16 +114,16 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
 
   constructor(private router: Router, private firebaseService: FirebaseService) {}
 
-  /* ===== Lifecycle ===== */
+  
   ngOnInit() {
     this.loadPatientModeFromStorage();
     this.userCategories = this.getAllUserCategories();
     this.computeCounts();
     this.attachFirebaseFlashcards();
     this.primeFromFirebaseOnce();
-    this.openCategoryPicker(); // force a category choice before playing
+    this.openCategoryPicker(); 
     
-    // Listen for card deletions from other pages to refresh counts
+    
     window.addEventListener('card-deleted', () => {
       this.computeCounts();
     });
@@ -138,11 +138,11 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.stopCategoriesWatcher();
     try { this.flashcardsUnsub?.(); } catch {}
-    // Clean up event listener
+    
     window.removeEventListener('card-deleted', () => {});
   }
 
-  /* ===== Header helpers ===== */
+  
   togglePatientMode() {
     this.isPatientMode = !this.isPatientMode;
     try { localStorage.setItem('patientMode', JSON.stringify(this.isPatientMode)); } catch {}
@@ -154,9 +154,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     } catch { this.isPatientMode = false; }
   }
 
-  /* =========================
-   * Category Picker Controls
-   * ========================= */
+  
   openCategoryPicker() {
     this.isCategoryPickerOpen = true;
     this.startCategoriesWatcher();
@@ -181,10 +179,10 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     this.setupNewRun();
   }
 
-  /* ---- live refresh while modal open ---- */
+  
   private startCategoriesWatcher() {
     this.lastCategoriesHash = this.readCategoriesHash();
-    this.stopCategoriesWatcher(); // safety
+    this.stopCategoriesWatcher(); 
     this.categoriesWatchTimer = setInterval(() => {
       const h = this.readCategoriesHash();
       if (h !== this.lastCategoriesHash) {
@@ -209,18 +207,18 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     } catch { return '0'; }
   }
 
-  /* ============== Game setup (category-only) ============== */
+  
   private setupNewRun() {
-    // Require a category
+    
     if (!this.selectedFilter) {
       this.openCategoryPicker();
       return;
     }
 
-    // Build pool according to selected category ONLY
+    
     this.allCards = this.loadCardsByFilter(this.selectedFilter);
 
-    // De-duplicate by (label,image,category)
+    
     const seen = new Set<string>();
     this.gameCards = this.allCards.filter(c => {
       const key = `${c.category}::${(c.label || '').toLowerCase()}::${c.image}`;
@@ -232,7 +230,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     const uniqueCount = new Set(this.gameCards.map(c => c.label.toLowerCase())).size;
     this.totalQuestions = Math.min(10, Math.max(uniqueCount, 0));
 
-    // reset runtime state
+    
     this.currentCard = null;
     this.options = [];
     this.currentQuestion = 0;
@@ -252,7 +250,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
   }
 
   private loadCardsByFilter(filter: Selection): GameCard[] {
-    // Prefer Firebase cards, fallback to legacy local keys
+    
     const byCat = (cat: 'people' | 'places' | 'objects') => this.firebaseCards.filter(c => c.category === cat);
     const people = byCat('people').length > 0 ? byCat('people') : this.readCardsWithFallbacks('people');
     const places = byCat('places').length > 0 ? byCat('places') : this.readCardsWithFallbacks('places');
@@ -266,7 +264,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
       return map[cat].map(c => ({ ...c, category: cat }));
     }
 
-    // custom single category id
+    
     if (filter.type === 'custom') {
       const id = filter.value;
       const cats = this.getAllUserCategories();
@@ -291,9 +289,9 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
   private attachFirebaseFlashcards() {
     try {
       this.flashcardsUnsub?.();
-      // Use the structured game flashcards (People/Places/Objects) for immediate game availability
+      
       this.flashcardsUnsub = (this.firebaseService as any).subscribeToGameFlashcards?.((cards: any[]) => {
-        console.log('NameThatMemory subscribeToGameFlashcards received:', (cards || []).length);
+        
         const seen = new Set<string>();
         this.firebaseCards = (cards || [])
           .map((c: any) => ({
@@ -307,13 +305,13 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
           .filter(c => !!c.label && !!c.image)
           .filter(c => { const k = `${c.category}::${c.label.toLowerCase()}::${c.image}`; if (seen.has(k)) return false; seen.add(k); return true; });
 
-        // Cache locally for offline support
+        
         this.cacheGameCardsLocally(this.firebaseCards);
 
-        // Update counts to reflect new Firebase data
+        
         this.computeCounts();
 
-        // Always refresh the run to include cards immediately (fallback logic handles empty)
+        
         if (this.selectedFilter) this.setupNewRun();
       });
     } catch (e) {
@@ -325,7 +323,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     try {
       const initial = await (this.firebaseService as any).getGameFlashcardsOnce?.();
       if (Array.isArray(initial) && initial.length > 0) {
-        console.log('NameThatMemory initial fetch:', initial.length);
+        
         this.firebaseCards = (initial as any).map((c: any) => ({
           id: c.id,
           label: c.label,
@@ -333,17 +331,17 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
           category: (c.category || '').toString().trim().toLowerCase() as Category
         }));
       } else {
-        // offline/cached fallback
+        
         const cached = (this.firebaseService as any).getCachedGameFlashcards?.() || [];
         if (cached.length > 0) {
-          console.log('NameThatMemory cached fetch:', cached.length);
+          
           this.firebaseCards = cached.map((c: any) => ({ id: c.id, label: c.label, image: c.image, category: (c.category || '').toString().trim().toLowerCase() as Category }));
         }
       }
     } catch {}
   }
 
-  /* --------- Data loading & normalization --------- */
+  
   private readCardsWithFallbacks(category: Category): GameCard[] {
     const keys = this.buildKeyCandidates(category);
     const result: GameCard[] = [];
@@ -386,7 +384,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     return { id: r.id, label, image, audio, duration, category };
   }
 
-  /* ======== Custom category helpers ======== */
+  
   private getAllUserCategories(): CustomCategory[] {
     try {
       const user = this.firebaseService.getCurrentUser();
@@ -404,7 +402,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     } catch { return []; }
   }
 
-  /** Convert all custom photo cards into GameCard[] using each category's name */
+  
   private loadCustomGameCards(): GameCard[] {
     const cats = this.getAllUserCategories();
     if (cats.length === 0) return [];
@@ -428,7 +426,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     return list;
   }
 
-  /* --------- Game flow --------- */
+  
   private startNewQuestion() {
     if (this.currentQuestion >= this.totalQuestions || this.gameCards.length === 0) {
       this.endGame();
@@ -437,24 +435,24 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
 
     this.currentQuestion += 1;
 
-    // pick a card we haven’t asked yet (by label) if possible
+    
     const pool = this.gameCards.filter(c => !this.askedLabels.has(c.label));
     const base = pool.length ? pool : this.gameCards;
     const card = base[Math.floor(Math.random() * base.length)];
     this.askedLabels.add(card.label);
     this.currentCard = card;
 
-    // Build options: correct + 3 distractors (from the SAME category pool)
+    
     const correct = card.label;
     const allOtherLabels = this.gameCards
       .filter(c => c.label !== correct)
       .map(c => c.label);
 
-    // Filter near-duplicates
+    
     const filtered = allOtherLabels.filter(l => !this.isSimilar(l, correct));
     const poolNames = this.shuffle([...filtered]);
 
-    // Fill to 3 distractors; if too few names in user data, add DEFAULT_NAMES (dedup/similarity checked)
+    
     const userAllLabels = new Set(this.gameCards.map(c => this.normalizeToken(c.label)));
     const defaultFillers = this.DEFAULT_NAMES
       .filter(n => !this.isSimilarToAny(n, userAllLabels))
@@ -476,7 +474,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     this.isCorrect = this.isSimilar(choice, correct) || choice === correct;
     if (this.isCorrect) this.correctAnswers++;
 
-    // Always show result (even on last question).
+    
     this.shouldCompleteAfterResult = (this.currentQuestion >= this.totalQuestions);
     this.showResult = true;
   }
@@ -509,17 +507,17 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     if (this.selectedFilter.type === 'builtin') {
       return this.selectedFilter.value;
     } else {
-      // For custom categories, find the name
+      
       const customCategory = this.userCategories.find(c => c.id === this.selectedFilter!.value);
       return customCategory ? customCategory.name.toLowerCase() : 'custom';
     }
   }
 
   async endGame() {
-    // Calculate total time in seconds
+    
     const totalTimeSeconds = this.gameStartTime > 0 ? Math.round((Date.now() - this.gameStartTime) / 1000) : 0;
 
-    // Save session data to Firebase and localStorage
+    
     const sessionData = {
       category: this.getCategoryName(),
       totalQuestions: this.totalQuestions,
@@ -529,15 +527,15 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
       timestamp: Date.now()
     };
 
-    // Save to Firebase using the progress page helper
+    
     try {
       await ProgressPage.saveGameSession(this.firebaseService, sessionData, (window as any).progressPageInstance);
-      console.log('Name That Memory session saved to Firebase');
+      
     } catch (error) {
       console.error('Error saving Name That Memory session:', error);
     }
 
-    // Keep the old localStorage format for backward compatibility
+    
     try {
       const key = 'nameThatMemoryHistory';
       const history: any[] = JSON.parse(localStorage.getItem(key) || '[]');
@@ -564,7 +562,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
   }
 
   playAgain() {
-    // Keep the same category and restart
+    
     this.setupNewRun();
   }
 
@@ -572,7 +570,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     this.router.navigate(['/home']);
   }
 
-  /* --------- Progress helpers --------- */
+  
   private getAnsweredCount(): number {
     if (this.totalQuestions <= 0) return 0;
     if (this.showGameComplete) return this.totalQuestions;
@@ -586,13 +584,13 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     return Math.min(100, Math.max(0, Math.round(pct)));
   }
 
-  /* --------- Template helpers --------- */
+  
   imgSrc(card: GameCard | null): string {
     if (!card) return '';
     return card.image;
   }
 
-  /* --------- Utils --------- */
+  
   private shuffle<T>(arr: T[]): T[] {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -655,9 +653,9 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     return dp[m][n];
   }
 
-  /* --------- Counts for picker --------- */
+  
   private computeCounts() {
-    // Include both Firebase cards and localStorage fallback
+    
     const firebasePeople = this.firebaseCards.filter(c => c.category === 'people');
     const firebasePlaces = this.firebaseCards.filter(c => c.category === 'places');
     const firebaseObjects = this.firebaseCards.filter(c => c.category === 'objects');
@@ -666,7 +664,7 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     const localPlaces = this.readCardsWithFallbacks('places');
     const localObjects = this.readCardsWithFallbacks('objects');
 
-    // Merge and deduplicate
+    
     const mergeCounts = (firebase: GameCard[], local: GameCard[]) => {
       const seen = new Set<string>();
       const all = [...firebase, ...local];
@@ -702,5 +700,39 @@ export class NameThatMemoryPage implements OnInit, OnDestroy {
     } catch (e) {
       console.warn('Failed to cache game cards locally:', e);
     }
+  }
+
+  getCategoryIcon(category: CustomCategory): string {
+    const iconMap: { [key: string]: string } = {
+      'people': 'people-outline',
+      'places': 'location-outline', 
+      'objects': 'cube-outline',
+      'default': 'grid-outline'
+    };
+    
+    if (category.emoji) {
+      const emojiToIcon: { [key: string]: string } = {
+        '👥': 'people-outline',
+        '🏠': 'home-outline',
+        '📍': 'location-outline',
+        '📦': 'cube-outline',
+        '⭐': 'star-outline',
+        '❤️': 'heart-outline',
+        '🎯': 'target-outline',
+        '🎨': 'color-palette-outline',
+        '🎵': 'musical-notes-outline',
+        '🍎': 'nutrition-outline',
+        '🚗': 'car-outline',
+        '📚': 'library-outline',
+        '🎮': 'game-controller-outline',
+        '🏆': 'trophy-outline',
+        '💎': 'diamond-outline',
+        '🎪': 'color-wand-outline'
+      };
+      
+      return emojiToIcon[category.emoji] || iconMap[category.name?.toLowerCase()] || iconMap['default'];
+    }
+    
+    return iconMap[category.name?.toLowerCase()] || iconMap['default'];
   }
 }

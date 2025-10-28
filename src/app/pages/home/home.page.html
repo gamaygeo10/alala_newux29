@@ -1,43 +1,22 @@
-<ion-header>
-  <ion-toolbar class="lavender-toolbar">
-    <!-- Left side: App title -->
-    <ion-title class="cute-title">ALALA</ion-title>
-
-    <!-- Right side: Refresh & Settings -->
-    <ion-buttons slot="end">
-      <!-- Refresh button -->
-      <ion-button class="cute-icon-btn" (click)="refreshData()" *ngIf="!isPatientMode">
-        <ion-icon name="refresh-outline"></ion-icon>
-      </ion-button>
-      
-      <ion-button *ngIf="isPatientMode" class="cute-icon-btn" (click)="promptExitPatientMode()">
-        <ion-icon name="log-out-outline"></ion-icon>
-      </ion-button>
-      <ion-button routerLink="/settings" class="cute-icon-btn" *ngIf="!isPatientMode">
-        <ion-icon name="settings-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="lavender-content" [scrollY]="false">
+<ion-content class="lavender-content" [scrollY]="true" fullscreen>
 
   <div class="lavender-container">
     
-    <!-- Welcome Card -->
-    <div class="cute-card welcome-card">
-      <div class="card-content">
-        <div class="welcome-avatar">
+    
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-icon">
           <ion-icon name="brain-outline"></ion-icon>
         </div>
         <div class="welcome-text">
           <h1>Welcome to ALALA!</h1>
           <p>Your magical memory companion</p>
         </div>
+        <ion-button routerLink="/settings" class="settings-btn" fill="clear" *ngIf="!isPatientMode" aria-label="Settings">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
       </div>
     </div>
-
-    <!-- Progress Card (hidden in Patient Mode) -->
     <div class="cute-card progress-card" *ngIf="!isPatientMode">
       <div class="card-header">
         <div class="header-content">
@@ -89,67 +68,52 @@
         class="cute-button"
         routerLink="/progress">
         <ion-icon slot="start" name="analytics-outline"></ion-icon>
-        View Full Report 📈
+        View Full Report 
       </ion-button>
     </div>
+    
+    <div class="main-actions">
+      <div class="action-card primary-action" routerLink="/brain-games">
+        <div class="card-glow"></div>
+        <div class="action-icon">
+          <ion-icon name="game-controller-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <h2>Play Brain Games</h2>
+          <p>Train your memory with fun exercises</p>
+        </div>
+      </div>
 
-    <!-- Features Grid -->
-    <div class="features-container">
-      
-        <!-- Memory Categories Card -->
-        <div class="cute-card feature-card memory-card" routerLink="/memory-categories">
-          <div class="card-content">
-            <div class="feature-icon">
-              <ion-icon name="albums-outline"></ion-icon>
-            </div>
-            <div class="feature-content">
-              <h3>Memory Categories</h3>
-              <p>People, Places, Objects</p>
-            </div>
-            <div class="feature-action">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
+      <div class="action-grid">
+        <div class="action-card memory-action" routerLink="/memory-categories">
+          <div class="action-icon">
+            <ion-icon name="albums-outline"></ion-icon>
+          </div>
+          <div class="action-text">
+            <h3>Memory Cards</h3>
+            <p>People, Places, Objects</p>
           </div>
         </div>
 
-        <!-- Media Albums Card -->
-        <div class="cute-card feature-card media-card" routerLink="/media-albums">
-          <div class="card-content">
-            <div class="feature-icon">
-              <ion-icon name="images-outline"></ion-icon>
-            </div>
-            <div class="feature-content">
-              <h3>Media Albums</h3>
-              <p>Photos & Videos Collection</p>
-            </div>
-            <div class="feature-action">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
+        <div class="action-card media-action" routerLink="/media-albums">
+          <div class="action-icon">
+            <ion-icon name="images-outline"></ion-icon>
+          </div>
+          <div class="action-text">
+            <h3>Media Albums</h3>
+            <p>Photos & Videos</p>
           </div>
         </div>
-
-        <!-- Brain Games Card -->
-        <div class="cute-card feature-card games-card" routerLink="/brain-games">
-          <div class="card-content">
-            <div class="feature-icon">
-              <ion-icon name="game-controller-outline"></ion-icon>
-            </div>
-            <div class="feature-content">
-              <h3>Brain Games</h3>
-              <p>Fun Cognitive Exercises</p>
-            </div>
-            <div class="feature-action">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </div>
-        </div>
-
+      </div>
     </div>
+
+    
+    
 
   </div>
 </ion-content>
 
-<!-- Caregiver Bottom Navigation -->
+
 <div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
   <div class="nav-container">
     
@@ -191,7 +155,7 @@
   </div>
 </div>
 
-<!-- Patient Mode Bottom Navigation -->
+
 <div class="patient-bottom-nav" *ngIf="isPatientMode">
   <div class="nav-container">
     <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">

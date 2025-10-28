@@ -5,7 +5,7 @@
         <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title color="light" class="header-title">💭 Word Association</ion-title>
+    <ion-title color="light" class="header-title"> Word Association</ion-title>
     <ion-buttons slot="end">
       <div class="score-display">
         <span class="score-number">{{score}}</span>
@@ -18,10 +18,10 @@
 <ion-content class="word-game-screen" fullscreen>
   <div class="header-spacer"></div>
   
-  <!-- Game Instructions -->
+  
   <div class="instructions" *ngIf="!gameStarted">
     <div class="instruction-card">
-      <h2>🎯 How to Play</h2>
+      <h2> How to Play</h2>
       <p>Match words that go together! Find the connections between related words.</p>
       <button class="start-button" (click)="startGame()">
         <ion-icon name="play"></ion-icon>
@@ -30,9 +30,9 @@
     </div>
   </div>
 
-  <!-- Game Board -->
+  
   <div class="game-board" *ngIf="gameStarted && !gameCompleted">
-    <!-- Current Question -->
+    
     <div class="question-section">
       <div class="question-card">
         <h3>What goes with:</h3>
@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <!-- Answer Options -->
+    
     <div class="options-grid">
       <div 
         *ngFor="let option of currentOptions; let i = index"
@@ -55,10 +55,10 @@
       </div>
     </div>
 
-    <!-- Result Feedback -->
+    
     <div class="result-section" *ngIf="showResult">
       <div class="result-card" [class.correct]="isCorrect" [class.wrong]="!isCorrect">
-        <div class="result-icon">{{isCorrect ? '🎉' : '💭'}}</div>
+        <div class="result-icon">{{isCorrect ? '' : ''}}</div>
         <h4>{{isCorrect ? 'Excellent!' : 'Good try!'}}</h4>
         <p *ngIf="isCorrect">{{currentQuestion.word}} and {{currentQuestion.answer}} go together!</p>
         <p *ngIf="!isCorrect">{{currentQuestion.word}} goes with {{currentQuestion.answer}}.</p>
@@ -69,7 +69,7 @@
       </div>
     </div>
 
-    <!-- Progress -->
+    
     <div class="progress-section">
       <div class="progress-bar">
         <div class="progress-fill" [style.width.%]="(currentQuestionNumber / totalQuestions) * 100"></div>
@@ -80,10 +80,10 @@
     </div>
   </div>
 
-  <!-- Game Completed -->
+  
   <div class="game-completed" *ngIf="gameCompleted">
     <div class="completion-card">
-      <div class="celebration">🌟</div>
+      <div class="celebration"></div>
       <h2>Wonderful!</h2>
       <p>You completed all the word associations!</p>
       

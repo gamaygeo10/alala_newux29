@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* ===== Lavender Theme Profile Page ===== */
+
 .lavender-content {
   --background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 50%, #ede8ff 100%);
   font-family: 'Poppins', sans-serif;
@@ -10,18 +10,95 @@
 .lavender-container {
   padding: 16px;
   background: transparent;
-  min-height: calc(100vh - 56px - 80px); /* Account for header and bottom nav */
+  min-height: calc(100vh - 56px - 80px); 
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* ===== Lavender Header ===== */
+.welcome-section {
+  flex-shrink: 0;
+  
+  .welcome-content {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
+  }
+  
+  .settings-btn {
+    --color: #794494;
+    --background: rgba(121, 68, 148, 0.1);
+    --border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #794494;
+    }
+  }
+}
+
+.cute-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
+  overflow: hidden;
+  border: 2px solid rgba(121, 68, 148, 0.1);
+  position: relative;
+}
+
+
 .lavender-toolbar {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c4b5fd 100%);
+  --background: linear-gradient(135deg, #794494 0%, #794494 50%, #794494 100%);
   --color: white;
   --border-width: 0;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 20px rgba(121, 68, 148, 0.3);
 }
 
 .lavender-title {
@@ -47,13 +124,13 @@
   }
 }
 
-/* ===== Patient Header ===== */
+
 .patient-header {
   background: white;
   padding: 20px;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -63,11 +140,11 @@
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  background: linear-gradient(135deg, #794494, #794494);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid rgba(139, 92, 246, 0.2);
+  border: 3px solid rgba(121, 68, 148, 0.2);
   
   ion-icon {
     font-size: 35px;
@@ -88,7 +165,7 @@
   
   .patient-id {
     font-size: 0.9rem;
-    color: #8b5cf6;
+    color: #794494;
     margin: 0 0 8px 0;
     font-weight: 500;
   }
@@ -112,19 +189,19 @@
   }
 }
 
-/* ===== Cute Cards ===== */
+
 .cute-card {
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
   overflow: hidden;
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   position: relative;
 }
 
 .card-header {
   padding: 20px 20px 16px 20px;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  border-bottom: 1px solid rgba(121, 68, 148, 0.1);
   
   .header-content {
     display: flex;
@@ -135,7 +212,7 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(135deg, #794494, #794494);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -159,7 +236,7 @@
       
       p {
         font-size: 0.85rem;
-        color: #8b5cf6;
+        color: #794494;
         margin: 0;
         font-weight: 500;
       }
@@ -167,7 +244,7 @@
   }
 }
 
-/* ===== Patient Details ===== */
+
 .patient-details {
   padding: 20px;
   display: flex;
@@ -192,7 +269,7 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(45deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(45deg, #794494, #794494);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,7 +302,7 @@
   }
 }
 
-/* ===== Caregiver Details ===== */
+
 .caregiver-details {
   padding: 20px;
   display: flex;
@@ -283,13 +360,13 @@
   }
 }
 
-/* ===== Lavender Bottom Navigation ===== */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -329,7 +406,7 @@
           animation: glow 2s ease-in-out infinite alternate;
           
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }
@@ -375,7 +452,7 @@
   }
 }
 
-/* ===== Android Responsive Design ===== */
+
 @media (max-width: 768px) {
   .lavender-container {
     padding: 12px;
@@ -555,7 +632,7 @@
   }
 }
 
-/* ===== Glow Animation ===== */
+
 @keyframes glow {
   0% {
     box-shadow: 0 0 20px rgba(255,255,255,0.8);
@@ -565,13 +642,13 @@
   }
 }
 
-/* Caregiver Bottom Navigation */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -611,7 +688,7 @@
           animation: glow 2s ease-in-out infinite alternate;
           
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }
@@ -713,13 +790,13 @@
   }
 }
 
-/* Patient Mode Bottom Navigation */
+
 .patient-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;

@@ -17,13 +17,13 @@ export class AuthGuard implements CanActivate {
     const storedUserId = localStorage.getItem('userId');
     const currentUser = this.firebaseService.getCurrentUser();
     
-    // For security code login, we allow access if localStorage indicates login
-    // even if Firebase auth doesn't match (getCurrentUser returns null)
+    
+    
     if (isLoggedIn && storedUserId) {
       return true;
     }
     
-    // For regular Firebase auth login, require both localStorage and Firebase auth
+    
     if (!isLoggedIn || !currentUser) {
       this.router.navigate(['/login']);
       return false;

@@ -1,44 +1,54 @@
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
-    <ion-buttons slot="start">
-      <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Title (center) -->
-    <ion-title class="app-title">ALALA</ion-title>
-
-    <!-- Settings + Add button (right) -->
-    <ion-buttons slot="end">
-      <ion-button class="icon-btn settings-btn" fill="clear" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategoryId: id }" *ngIf="!isPatientMode">
-        <ion-icon name="add-circle-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-
 <ion-content class="game-home-screen" [fullscreen]="true">
-  <!-- Floating background -->
+
+  <div class="lavender-container">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="apps-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>{{ categoryName || 'Custom Category' }}</h1>
+          <p>{{ categoryDescription || 'Your memories' }}</p>
+        </div>
+        <ion-button class="add-btn" fill="clear" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategoryId: id }" *ngIf="!isPatientMode" aria-label="Add Card">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+  
   <div class="floating-circles">
     <div class="floating-circle circle-1"></div>
     <div class="floating-circle circle-2"></div>
     <div class="floating-circle circle-3"></div>
   </div>
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🧠</div>
-    <div class="floating-emoji emoji-2">💭</div>
-    <div class="floating-emoji emoji-3">❤️</div>
-    <div class="floating-emoji emoji-4">🌟</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="grid-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="sparkles-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="flower-outline"></ion-icon>
+    </div>
   </div>
 
   <div class="page-body">
-    <!-- Empty State -->
+    
     <div *ngIf="!currentCard" class="empty-state-wrapper">
       <div class="empty-state">
-        <div class="empty-icon">🗂️</div>
+        <div class="empty-icon">
+          <ion-icon name="grid-outline"></ion-icon>
+        </div>
         <h2>No Items Yet</h2>
         <p class="empty-message">Add an item to this category to get started.</p>
         <ion-button color="primary" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategoryId: id }" expand="block" class="btn-grad-purple big-btn" *ngIf="!isPatientMode">
@@ -48,12 +58,12 @@
       </div>
     </div>
 
-    <!-- Flashcard Layout (like People page) -->
+    
     <div *ngIf="currentCard" class="people-grid" aria-live="polite">
-      <!-- Name -->
+      
       <div class="area area-name">
         <div class="name-container">
-          <!-- Edit button (top-left) -->
+          
           <button
             type="button"
             class="edit-chip"
@@ -64,12 +74,12 @@
             <ion-icon name="create-outline"></ion-icon>
           </button>
 
-          <!-- Name tag (center) -->
+          
           <div class="name-tag" [title]="currentCard.label || 'Untitled'">
             {{ currentCard.label || 'Untitled' }}
           </div>
 
-          <!-- Delete button (top-right) -->
+          
           <button
             type="button"
             class="delete-chip"
@@ -82,7 +92,7 @@
         </div>
       </div>
 
-      <!-- Image -->
+      
       <div class="area area-image">
         <div class="image-container">
           <img
@@ -92,7 +102,7 @@
         </div>
       </div>
 
-      <!-- Play / Pause -->
+      
       <div class="area area-controls">
         <ion-button
           shape="round"
@@ -106,7 +116,7 @@
         </ion-button>
       </div>
 
-      <!-- Slider + Duration -->
+      
       <div class="area area-timeline">
         <div class="audio-timeline" [class.disabled]="!currentCard.audio">
           <ion-range
@@ -125,7 +135,7 @@
         </div>
       </div>
 
-      <!-- Navigation (2-per-row, like your People page) -->
+      
       <div class="area area-nav">
         <div class="nav-choices-grid">
           <button

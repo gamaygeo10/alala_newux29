@@ -48,13 +48,12 @@ export class ProfilePage implements OnInit {
 
   onPatientModeToggle() {
     this.isPatientMode = !this.isPatientMode;
-    // You can add logic here to handle patient mode toggle
-    console.log('Patient mode toggled:', this.isPatientMode);
+    
   }
 
   private async loadProfileData() {
     try {
-      // Get current user info
+      
       const user = await this.firebaseService.getCurrentUser();
       if (user) {
         this.caregiverInfo = {
@@ -63,35 +62,34 @@ export class ProfilePage implements OnInit {
           phone: user.phoneNumber || undefined
         };
         
-        // Generate patient ID from user UID
+        
         this.patientId = user.uid.substring(0, 8).toUpperCase();
         
-        // Get account creation date
+        
         if (user.metadata?.creationTime) {
           this.accountCreated = new Date(user.metadata.creationTime);
         }
       }
     } catch (error) {
-      console.error('Error loading profile data:', error);
     }
   }
 
   private async loadPatientInfo() {
     try {
-      // Try to get patient info from local storage first
+      
       const storedPatientInfo = localStorage.getItem('patientDetails');
       if (storedPatientInfo) {
         const parsed = JSON.parse(storedPatientInfo);
         this.patientInfo = {
           name: parsed.name,
           age: parsed.age,
-          gender: parsed.sex, // Map 'sex' to 'gender'
+          gender: parsed.sex, 
           username: parsed.username || undefined
         };
         return;
       }
 
-      // If not in local storage, try to get from Firebase subcollection
+      
       const user = await this.firebaseService.getCurrentUser();
       if (user) {
         const patientDocRef = doc(this.firestore, 'users', user.uid, 'patientInfo', user.uid);
@@ -102,10 +100,10 @@ export class ProfilePage implements OnInit {
           this.patientInfo = {
             name: patientData['name'],
             age: patientData['age'],
-            gender: patientData['sex'], // Map 'sex' to 'gender'
+            gender: patientData['sex'], 
             username: patientData['username'] || undefined
           };
-          // Store in local storage for future use
+          
           localStorage.setItem('patientDetails', JSON.stringify(this.patientInfo));
         }
       }
@@ -115,7 +113,7 @@ export class ProfilePage implements OnInit {
   }
 
   private checkPatientMode() {
-    // Check if we're in patient mode
+    
     const patientMode = localStorage.getItem('patientMode');
     this.isPatientMode = patientMode === 'true';
   }

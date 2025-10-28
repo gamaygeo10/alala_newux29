@@ -32,19 +32,19 @@ export class LoginPage {
     try {
       const user = await this.firebaseService.login(this.email, this.password);
       
-      // Get user data from Firestore
+      
       const userData = await this.firebaseService.getUserData(user.uid);
       
-      // Clear any previous user's cached progress and per-user caches BEFORE storing new session
+      
       try {
         const lastUid = localStorage.getItem('userId');
         localStorage.removeItem('gameSessions');
         if (lastUid) localStorage.removeItem(`gameSessions:${lastUid}`);
-        localStorage.removeItem('patientDetails'); // Clear old patient details
+        localStorage.removeItem('patientDetails'); 
         ['peopleCards','placesCards','objectsCards'].forEach(k => localStorage.removeItem(k));
       } catch {}
 
-      // Store user session
+      
       localStorage.setItem('userLoggedIn', 'true');
       localStorage.setItem('userEmail', this.email);
       localStorage.setItem('userId', user.uid);
@@ -52,13 +52,12 @@ export class LoginPage {
         localStorage.setItem('userData', JSON.stringify(userData));
       }
 
-      // Ensure the user's progress doc exists with zeros
+      
       try { await this.firebaseService.ensureProgressInitialized(); } catch {}
 
       this.router.navigate(['/home']);
       
     } catch (error: any) {
-      console.error('Login error:', error);
       alert(error.message || 'Login failed. Please try again.');
     } finally {
       this.isLoading = false;
@@ -72,7 +71,6 @@ export class LoginPage {
       await this.firebaseService.sendPasswordReset(email);
       alert('Password reset email sent. Check your inbox.');
     } catch (e: any) {
-      console.error('Password reset failed', e);
       alert(e?.message || 'Could not send reset email.');
     }
   }
@@ -87,7 +85,6 @@ export class LoginPage {
     try {
       await this.loginWithCode(this.securityCode);
     } catch (e) {
-      console.error(e);
       alert('Failed to sign in with security code.');
     } finally {
       this.isLoading = false;
@@ -124,28 +121,28 @@ export class LoginPage {
         return;
       }
       
-      // First, sign out any existing Firebase user to clear authentication state
+      
       try {
         await this.firebaseService.logout();
       } catch (error) {
         console.warn('Logout failed (may not be signed in):', error);
       }
       
-      // Clear any existing session data
+      
       localStorage.removeItem('userLoggedIn');
       localStorage.removeItem('userId');
       localStorage.removeItem('userEmail');
       localStorage.removeItem('userData');
-      localStorage.removeItem('caregiverPin'); // Clear old caregiver password
-      localStorage.removeItem('patientDetails'); // Clear old patient details
+      localStorage.removeItem('caregiverPin'); 
+      localStorage.removeItem('patientDetails'); 
       
-      // Set up session for the correct user account
+      
       localStorage.setItem('userLoggedIn', 'true');
       localStorage.setItem('userId', found.uid);
       if (found.email) localStorage.setItem('userEmail', found.email);
       
-      // For hardcoded users, we already have the user data from the security code lookup
-      // No need to fetch additional data from Firebase
+      
+      
       const userData = {
         email: found.email || '',
         name: found.name || '',
@@ -153,11 +150,11 @@ export class LoginPage {
       };
       localStorage.setItem('userData', JSON.stringify(userData));
       
-      // For hardcoded users, skip Firebase progress initialization
-      // Progress will be initialized when needed through localStorage
-      console.log('✅ Hardcoded user login - skipping Firebase progress initialization');
       
-      // Navigate to home with correct user context
+      
+      
+      
+      
       this.router.navigate(['/home']);
       
     } catch (error) {

@@ -17,12 +17,12 @@ interface ColorButton {
 })
 export class ColorSequencePage implements OnInit {
   colors: ColorButton[] = [
-    { color: '#ff6b6b', isActive: false }, // Red
-    { color: '#4ecdc4', isActive: false }, // Teal
-    { color: '#45b7d1', isActive: false }, // Blue
-    { color: '#96ceb4', isActive: false }, // Green
-    { color: '#feca57', isActive: false }, // Yellow
-    { color: '#ff9ff3', isActive: false }  // Pink
+    { color: '#ff6b6b', isActive: false }, 
+    { color: '#4ecdc4', isActive: false }, 
+    { color: '#45b7d1', isActive: false }, 
+    { color: '#96ceb4', isActive: false }, 
+    { color: '#feca57', isActive: false }, 
+    { color: '#ff9ff3', isActive: false }  
   ];
 
   gameSequence: number[] = [];
@@ -76,7 +76,7 @@ export class ColorSequencePage implements OnInit {
     this.playerTurn = false;
     this.sequenceIndex = 0;
 
-    // Wait a moment before starting
+    
     await this.delay(1000);
 
     for (let i = 0; i < this.gameSequence.length; i++) {
@@ -100,25 +100,25 @@ export class ColorSequencePage implements OnInit {
     this.playerSequence.push(colorIndex);
     this.highlightColor(colorIndex);
 
-    // Check if the player's choice is correct
+    
     const currentStep = this.playerSequence.length - 1;
     if (this.playerSequence[currentStep] !== this.gameSequence[currentStep]) {
-      // Wrong choice - game over
+      
       this.endGame(false);
       return;
     }
 
-    // Check if sequence is complete
+    
     if (this.playerSequence.length === this.gameSequence.length) {
-      // Level completed!
+      
       this.score += this.currentLevel * 100;
       this.playerTurn = false;
 
       if (this.currentLevel >= 10) {
-        // Game won!
+        
         this.endGame(true);
       } else {
-        // Next level
+        
         setTimeout(() => {
           this.nextLevel();
         }, 1000);
@@ -132,20 +132,20 @@ export class ColorSequencePage implements OnInit {
     this.playerTurn = false;
     this.showingSequence = false;
 
-    // Save session data to Firebase
+    
     const sessionData = {
       category: 'color-sequence',
       totalQuestions: this.currentLevel,
       correctAnswers: won ? this.currentLevel : this.currentLevel - 1,
-      skipped: 0, // Color sequence doesn't have skip functionality
-      totalTime: 0, // You may want to add time tracking
+      skipped: 0, 
+      totalTime: 0, 
       timestamp: Date.now()
     };
 
-    // Save to Firebase using the progress page helper
+    
     try {
       await ProgressPage.saveGameSession(this.firebaseService, sessionData);
-      console.log('Color Sequence session saved to Firebase');
+      
     } catch (error) {
       console.error('Error saving Color Sequence session:', error);
     }

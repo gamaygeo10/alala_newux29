@@ -20,7 +20,7 @@ export class ProgressPage implements OnInit {
   chartLoaded = false;
   isLoading = true;
 
-  // Add Firebase connection status properties
+  
   isFirebaseConnected: boolean = false;
   dataSource: string = 'Loading...';
 
@@ -32,20 +32,20 @@ export class ProgressPage implements OnInit {
   };
 
   categoryStats: any[] = [
-    { name: 'People',        icon: '👤', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Places',        icon: '📍', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Objects',       icon: '📦', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Category Match',icon: '🧩', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
+    { name: 'People',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Places',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Objects',       icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Category Match',icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
   ];
 
   recentSessions: any[] = [];
   insights: any[] = [];
   hasDataForPeriod: boolean = false;
 
-  // Date range picker state
+  
   isDateRangePickerOpen = false;
 
-  // iOS wheel picker properties
+  
   startMonth: string = '';
   startDay: string = '';
   startYear: string = '';
@@ -70,16 +70,16 @@ export class ProgressPage implements OnInit {
       await this.createChart();
     }
 
-    // Initialize compact date picker
+    
     this.initializeDatePicker();
     this.updateDateRangeText();
 
-    // Subscribe to real-time game sessions for live updates
+    
     this.subscribeToGameSessions();
 
-    // Listen for user login events to refresh data
+    
     window.addEventListener('user-logged-in', (e: any) => {
-      console.log('Progress page: User logged in event received', e.detail);
+      
       this.loadProgressData();
       this.generateInsights();
       if (this.chartLoaded) {
@@ -97,14 +97,14 @@ export class ProgressPage implements OnInit {
   onPatientModeToggle() {
     this.isPatientMode = !this.isPatientMode;
     localStorage.setItem('patientMode', this.isPatientMode.toString());
-    console.log('Patient mode toggled:', this.isPatientMode);
+    
   }
 
   async loadChartJS() {
     try {
       if ((window as any).Chart) {
         this.chartLoaded = true;
-        console.log('📈 Chart.js already loaded');
+        
         return;
       }
 
@@ -112,7 +112,7 @@ export class ProgressPage implements OnInit {
       script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
       script.onload = () => {
         this.chartLoaded = true;
-        console.log('📈 Chart.js loaded successfully');
+        
       };
       script.onerror = () => {
         console.error('Failed to load Chart.js');
@@ -125,30 +125,27 @@ export class ProgressPage implements OnInit {
     }
   }
 
-  /**
-   * Load progress data (attempt Firebase first, but always set
-   * connection flag based on whether Firebase read succeeded).
-   */
+  
   async loadProgressData() {
     try {
-      console.log(' Loading progress data...');
+      
       this.isLoading = true;
 
-      // Prefer Firebase. Try to get sessions; if call succeeds we treat Firebase as connected,
-      // even if it returns zero sessions (that means user has no sessions yet).
+      
+      
       let sessions: any[] = [];
       try {
         sessions = await this.firebaseService.getUserGameSessions();
         this.isFirebaseConnected = true;
         this.dataSource = 'Firebase';
-        console.log(`Fetched ${sessions.length} sessions from Firebase`);
+        
       } catch (fbErr) {
         console.warn(' Firebase fetch failed, falling back to cached/local data', fbErr);
         this.isFirebaseConnected = false;
-        // fallback to cached data
+        
         sessions = this.firebaseService.getCachedData('gameSessions', []);
         if (!sessions || sessions.length === 0) {
-          // last fallback: user-scoped localStorage key
+          
           const uid = localStorage.getItem('userId');
           const localKey = uid ? `gameSessions:${uid}` : 'gameSessions';
           const raw = localStorage.getItem(localKey) || localStorage.getItem('gameSessions') || '[]';
@@ -157,10 +154,10 @@ export class ProgressPage implements OnInit {
         } else {
           this.dataSource = 'Cached Data';
         }
-        console.log(`Using ${this.dataSource} (${sessions.length})`);
+        
       }
 
-      // compute stats & chart (respect current selectedPeriod for the cards/stats)
+      
       const filtered = this.filterSessionsByPeriod(sessions || []);
       if (filtered && filtered.length > 0) {
         this.calculateOverallStats(filtered);
@@ -168,23 +165,23 @@ export class ProgressPage implements OnInit {
         this.loadRecentSessions(filtered);
         this.firebaseService.cacheData('gameSessions', sessions);
         
-        // Update Firebase stats with comprehensive data
+        
         try {
           await this.updateFirebaseStats(sessions || []);
-          console.log('Firebase stats update completed successfully');
+          
         } catch (error) {
           console.error(' Firebase stats update failed:', error);
         }
       } else {
-        // zeroed out if empty
+        
         this.overallStats = { accuracy: 0, avgTimePerCard: 0, totalCards: 0, skippedCards: 0 };
         this.categoryStats.forEach(c => { c.accuracy = 0; c.cardsPlayed = 0; c.avgTime = 0; });
         this.recentSessions = [];
         
-        // Still update Firebase with zero stats
+        
         try {
           await this.updateFirebaseStats([]);
-          console.log('Firebase stats update completed (zero stats)');
+          
         } catch (error) {
           console.error('Firebase stats update failed (zero stats):', error);
         }
@@ -198,7 +195,7 @@ export class ProgressPage implements OnInit {
     }
   }
 
-  /** Calculate accuracy over different time periods */
+  
   calculateAccuracyOverTime(sessions: any[]) {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -235,12 +232,12 @@ export class ProgressPage implements OnInit {
     };
   }
 
-  /** Manual method to force update Firebase stats (for debugging) */
+  
   async forceUpdateFirebaseStats() {
     try {
-      console.log('🔄 Force updating Firebase stats...');
+      
       const sessions = await this.firebaseService.getUserGameSessions();
-      console.log('🔄 Retrieved sessions for force update:', sessions.length);
+      
       
       if (sessions.length > 0) {
         this.calculateOverallStats(sessions);
@@ -248,19 +245,19 @@ export class ProgressPage implements OnInit {
         this.loadRecentSessions(sessions);
         
         await this.updateFirebaseStats(sessions);
-        console.log('🔄 Force update completed');
+        
       } else {
-        console.log('🔄 No sessions found for force update');
+        
       }
     } catch (error) {
       console.error('Force update failed:', error);
     }
   }
 
-  /** Update Firebase stats document with calculated statistics */
+  
   async updateFirebaseStats(sessions: any[]) {
     try {
-      console.log('📊 updateFirebaseStats called with:', {
+      console.log(' updateFirebaseStats called with:', {
         isFirebaseConnected: this.isFirebaseConnected,
         sessionsCount: sessions.length,
         overallStats: this.overallStats,
@@ -269,12 +266,12 @@ export class ProgressPage implements OnInit {
       });
 
       if (!this.isFirebaseConnected) {
-        console.log('📊 Firebase not connected, skipping stats update');
+        
         return;
       }
 
       const accuracyOverTime = this.calculateAccuracyOverTime(sessions);
-      console.log('📊 Calculated accuracy over time:', accuracyOverTime);
+      
       
       const statsData = {
         overallStats: this.overallStats,
@@ -283,11 +280,11 @@ export class ProgressPage implements OnInit {
         accuracyOverTime: accuracyOverTime
       };
 
-      console.log('📊 Sending stats data to Firebase:', statsData);
+      
       
       await this.firebaseService.updateUserStats(statsData);
 
-      console.log('📊 Successfully updated Firebase stats');
+      
     } catch (error) {
       console.error('Failed to update Firebase stats:', error);
     }
@@ -316,16 +313,16 @@ export class ProgressPage implements OnInit {
       skippedCards: totalSkipped
     };
 
-    console.log(`📊 Overall Stats: ${totalCorrect}/${totalQuestions} = ${this.overallStats.accuracy}%`);
+    
   }
 
   calculateCategoryStats(sessions: any[]) {
-    // Reset baseline
+    
     this.categoryStats = [
-      { name: 'People',        icon: '👤', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Places',        icon: '📍', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Objects',       icon: '📦', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Category Match',icon: '🧩', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
+      { name: 'People',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Places',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Objects',       icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Category Match',icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
     ];
 
     const byName = (name: string) => this.categoryStats.find(c => c.name === name)!;
@@ -350,7 +347,7 @@ export class ProgressPage implements OnInit {
     const objectsSessions = sessions.filter(s => norm(s) === 'objects' || norm(s) === 'name-that-memory-objects');
     const cmSessions      = sessions.filter(s => norm(s) === 'category-match' || norm(s) === 'categorymatch');
 
-    console.log(`📊 Category stats: people=${peopleSessions.length}, places=${placesSessions.length}, objects=${objectsSessions.length}, cm=${cmSessions.length}`);
+    
 
     accumulate('People', peopleSessions);
     accumulate('Places', placesSessions);
@@ -365,7 +362,7 @@ export class ProgressPage implements OnInit {
     }
 
     this.recentSessions = sessions
-      .slice() // copy
+      .slice() 
       .sort((a, b) => new Date(b.timestamp || b.createdAt || 0).getTime() - new Date(a.timestamp || a.createdAt || 0).getTime())
       .slice(0, 5)
       .map(session => ({
@@ -385,118 +382,121 @@ export class ProgressPage implements OnInit {
     return category.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   }
 
-  /** Create the Chart.js chart using computed chart data */
-  async createChart() {
-    if (!this.accuracyChart || !this.chartLoaded || !(window as any).Chart) {
-      console.log('Chart creation skipped - missing requirements');
-      return;
-    }
+   
+   async createChart() {
+     if (!this.accuracyChart || !this.chartLoaded || !(window as any).Chart) {
+       
+       return;
+     }
 
-    try {
-      const ctx = this.accuracyChart.nativeElement.getContext('2d');
-      if (!ctx) {
-        console.error('Failed to get canvas context');
-        return;
-      }
+     try {
+       const ctx = this.accuracyChart.nativeElement.getContext('2d');
+       if (!ctx) {
+         console.error('Failed to get canvas context');
+         return;
+       }
 
-      const chartData = await this.getChartData();
+       const chartData = await this.getChartData();
 
-      if (this.chart) {
-        this.chart.destroy();
-      }
+       if (this.chart) {
+         this.chart.destroy();
+       }
 
-      console.log('📈 Creating chart with', chartData.datasets.length, 'datasets');
+       
+       const chartType = this.selectedPeriod === 'today' ? 'bar' : 'line';
 
-      this.chart = new (window as any).Chart(ctx, {
-        type: 'line',
-        data: chartData,
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: true,
-              position: 'bottom',
-              labels: {
-                usePointStyle: true,
-                pointStyle: 'rect',
-                padding: 15,
-                font: {
-                  size: 12,
-                  family: 'Poppins'
-                },
-                generateLabels: function(chart: any) {
-                  const original = (window as any).Chart.defaults.plugins.legend.labels.generateLabels;
-                  const labels = original.call(this, chart);
-                  
-                  // Make legend boxes smaller
-                  labels.forEach((label: any) => {
-                    label.pointStyle = 'rect';
-                    label.pointStyleWidth = 8;  // Smaller width
-                    label.pointStyleHeight = 8; // Smaller height
-                  });
-                  
-                  return labels;
-                }
-              }
-            },
-            tooltip: {
-              mode: 'index',
-              intersect: false
-            }
-          },
-          interaction: {
-            mode: 'index',
-            intersect: false
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              max: 100,
-              ticks: {
-                callback: function(value: any) {
-                  return value + '%';
-                }
-              }
-            }
-          },
-          elements: {
-            line: {
-              tension: 0.3,
-              borderWidth: 2
-            },
-            point: {
-              radius: 3,
-              borderWidth: 2
-            }
-          }
-        }
-      });
+       this.chart = new (window as any).Chart(ctx, {
+         type: chartType,
+         data: chartData,
+         options: {
+           responsive: true,
+           maintainAspectRatio: false,
+           plugins: {
+             legend: {
+               display: true,
+               position: 'bottom',
+               labels: {
+                 usePointStyle: true,
+                 pointStyle: 'rect',
+                 padding: 15,
+                 font: {
+                   size: 12,
+                   family: 'Poppins'
+                 },
+                 generateLabels: function(chart: any) {
+                   const original = (window as any).Chart.defaults.plugins.legend.labels.generateLabels;
+                   const labels = original.call(this, chart);
+                   
+                   
+                   labels.forEach((label: any) => {
+                     label.pointStyle = 'rect';
+                     label.pointStyleWidth = 8;  
+                     label.pointStyleHeight = 8; 
+                   });
+                   
+                   return labels;
+                 }
+               }
+             },
+             tooltip: {
+               mode: 'index',
+               intersect: false
+             }
+           },
+           interaction: {
+             mode: 'index',
+             intersect: false
+           },
+           scales: {
+             y: {
+               beginAtZero: true,
+               max: 100,
+               ticks: {
+                 callback: function(value: any) {
+                   return value + '%';
+                 }
+               }
+             }
+           },
+           elements: chartType === 'bar' ? {
+             bar: {
+               borderWidth: 1,
+               borderRadius: 4
+             }
+           } : {
+             line: {
+               tension: 0.3,
+               borderWidth: 2
+             },
+             point: {
+               radius: 3,
+               borderWidth: 2
+             }
+           }
+         }
+       });
 
-      console.log('📈 Chart created successfully with', this.chart.data.datasets.length, 'datasets');
-      this.chart.data.datasets.forEach((ds: any, idx: number) => {
-        console.log(`   Chart dataset ${idx}: ${ds.label} - ${ds.data.length} points, color=${ds.borderColor}, borderWidth=${ds.borderWidth}`);
-      });
-    } catch (error) {
-      console.error('Error creating chart:', error);
-    }
-  }
+       
+       this.chart.data.datasets.forEach((ds: any, idx: number) => {
+         
+       });
+     } catch (error) {
+       console.error('Error creating chart:', error);
+     }
+   }
 
-  /**
-   * Get chart data for current period using Firebase (preferred) or cached/local fallback.
-   * Produces labels array and 4 datasets (people, places, objects, category-match).
-   */
+  
   async getChartData() {
-    console.log(`📈 Getting chart data for period: ${this.selectedPeriod}`);
+    
     try {
-      // Fetch sessions (prefer Firebase)
+      
       let sessions: any[] = [];
       try {
         sessions = await this.firebaseService.getUserGameSessions();
         this.isFirebaseConnected = true;
         this.dataSource = 'Firebase';
       } catch (fbErr) {
-        console.warn('📈 Firebase sessions fetch failed; using cached/local sessions', fbErr);
+        console.warn(' Firebase sessions fetch failed; using cached/local sessions', fbErr);
         this.isFirebaseConnected = false;
         sessions = this.firebaseService.getCachedData('gameSessions', []);
         if ((!sessions || sessions.length === 0)) {
@@ -508,20 +508,20 @@ export class ProgressPage implements OnInit {
       }
 
       if (!sessions || sessions.length === 0) {
-        console.log('📈 No sessions available for chart');
+        
         this.hasDataForPeriod = false;
         
-        // Generate labels based on selected period/date range
+        
         let labels: string[] = [];
         
         if (this.selectedPeriod === 'custom' && this.customStartDate && this.customEndDate) {
-          // Show custom date range
+          
           const startDate = new Date(this.customStartDate);
           const endDate = new Date(this.customEndDate);
           const daysDiff = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
           
           if (daysDiff <= 7) {
-            // Show individual days
+            
             labels = [];
             for (let i = 0; i <= daysDiff; i++) {
               const date = new Date(startDate);
@@ -529,11 +529,11 @@ export class ProgressPage implements OnInit {
               labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
             }
           } else {
-            // Show month/year
+            
             labels = [startDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })];
           }
         } else {
-          // Show period-based labels
+          
           switch (this.selectedPeriod) {
             case 'today':
               labels = ['Today'];
@@ -572,22 +572,22 @@ export class ProgressPage implements OnInit {
         } as any;
       }
 
-      // Build labels (date buckets) based on selectedPeriod and available session dates
+      
       const dateRange = this.getChartDateRangeFromSessions(sessions);
       const labels = dateRange.map(d => d.label);
 
-      console.log(`📈 Date range: ${labels.join(', ')}`);
-      console.log(`📈 Total sessions to group: ${sessions.length}`);
+      
+      
 
-      // Group sessions into the same bucket keys
+      
       const grouped = this.groupSessionsIntoBuckets(sessions, dateRange);
 
-      // Log grouped sessions
+      
       for (const [key, sArr] of Object.entries(grouped)) {
-        console.log(`📈 Bucket ${key}: ${(sArr as any[]).length} sessions`);
+        
       }
 
-      // Category definitions for datasets
+      
       const cats = [
         { key: 'people', label: 'Name That Memory - People', color: '#3b82f6' },
         { key: 'places', label: 'Name That Memory - Places', color: '#10b981' },
@@ -595,24 +595,59 @@ export class ProgressPage implements OnInit {
         { key: 'category-match', label: 'Category Match', color: '#ef4444' }
       ];
 
-      // For each category, build an array of accuracy values aligned with labels
+      
+      if (this.selectedPeriod === 'today') {
+        const datasets = cats.map(cat => {
+          
+          const todaySessions = sessions.filter(s => {
+            const sessionDate = new Date(s.timestamp || s.createdAt || 0);
+            const today = new Date();
+            const isToday = sessionDate.toDateString() === today.toDateString();
+            return isToday && this.isSessionInCategory(s, cat.key);
+          });
+
+          let accuracy = 0;
+          if (todaySessions.length > 0) {
+            const totalCorrect = todaySessions.reduce((sum, s) => sum + (s.correctAnswers || 0), 0);
+            const totalQuestions = todaySessions.reduce((sum, s) => sum + (s.totalQuestions || 0), 0);
+            accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+          }
+
+          return {
+            label: cat.label,
+            data: [accuracy],
+            borderColor: cat.color,
+            backgroundColor: cat.color + '80',
+            borderWidth: 1,
+            borderRadius: 4
+          } as any;
+        });
+
+        this.hasDataForPeriod = true;
+        return { 
+          labels: ['Today'], 
+          datasets 
+        } as any;
+      }
+
+      
       const datasets = cats.map(cat => {
         const data = dateRange.map((dr, drIdx) => {
           const bucketKey = dr.key;
           const allBucketSessions = grouped[bucketKey] || [];
           const bucketSessions: any[] = allBucketSessions.filter((s: any) => this.isSessionInCategory(s, cat.key));
 
-          console.log(`📈 ${cat.label} - Bucket ${drIdx} (${dr.label}): ${bucketSessions.length} sessions out of ${allBucketSessions.length} total`);
+          
 
           if (!bucketSessions || bucketSessions.length === 0) return 0;
           const totalCorrect = bucketSessions.reduce((sum, s) => sum + (s.correctAnswers || 0), 0);
           const totalQuestions = bucketSessions.reduce((sum, s) => sum + (s.totalQuestions || 0), 0);
           const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-          console.log(`   → ${totalCorrect}/${totalQuestions} = ${accuracy}%`);
+          
           return accuracy;
         });
 
-        console.log(`📈 Chart dataset for ${cat.label}: [${data.join(', ')}]`);
+        
 
         return {
           label: cat.label,
@@ -631,9 +666,9 @@ export class ProgressPage implements OnInit {
 
       this.hasDataForPeriod = true;
       const chartData = { labels, datasets };
-      console.log('📈 Chart data generated with', datasets.length, 'datasets');
+      
       datasets.forEach((ds, idx) => {
-        console.log(`   Dataset ${idx}: ${ds.label} - data=[${ds.data.join(', ')}], color=${ds.borderColor}`);
+        
       });
       return chartData;
     } catch (error) {
@@ -642,9 +677,9 @@ export class ProgressPage implements OnInit {
     }
   }
 
-  // Decide whether a session belongs to a category key
+  
   private isSessionInCategory(session: any, catKey: string): boolean {
-  const c = (session.category || '').toString().toLowerCase().replace(/\s+/g, '-'); // normalize spaces to dash
+  const c = (session.category || '').toString().toLowerCase().replace(/\s+/g, '-'); 
   if (catKey === 'category-match') {
     return c === 'category-match' || c === 'categorymatch' || c === 'category match';
   } else {
@@ -654,108 +689,102 @@ export class ProgressPage implements OnInit {
 
 
 
-  /**
-   * Build date range buckets based on the selectedPeriod and available sessions.
-   * Returns array of { key, label, dateStart, dateEnd }.
-   * - key: internal string used to group sessions
-   * - label: display label for chart x-axis
-   *
-   * CHANGED: Removed 'all' handling. Implemented:
-   *  - 'today' => last 7 days (labels: Mon, Oct 6)
-   *  - 'week'  => last 4 weekly buckets (labels: Week 1..4)
-   *  - 'month' => last 4 monthly buckets (labels: Month 1..4)
-   */
-  private getChartDateRangeFromSessions(sessions: any[]) {
-    const now = new Date();
-    const buckets: Array<{ key: string; label: string; start: Date; end: Date }> = [];
+   
+   private getChartDateRangeFromSessions(sessions: any[]) {
+     const buckets: Array<{ key: string; label: string; start: Date; end: Date }> = [];
 
-    // TODAY — show only today's data
-if (this.selectedPeriod === 'today') {
-  const today = new Date();
-  const startDate = new Date(today);
-  startDate.setHours(0, 0, 0, 0);
+     
+     if (this.selectedPeriod === 'today') {
+       const today = new Date();
+       const startDate = new Date(today);
+       startDate.setHours(0, 0, 0, 0);
+       
+       const endDate = new Date(today);
+       endDate.setHours(23, 59, 59, 999);
+
+       const key = today.toISOString().split('T')[0];
+       const label = today.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+       
+       buckets.push({ key, label, start: startDate, end: endDate });
+       return buckets;
+     }
+
+     
+     let earliestDate: Date | null = null;
+     if (sessions && sessions.length > 0) {
+       const sessionDates = sessions
+         .map(s => new Date(s.timestamp || s.createdAt || 0))
+         .filter(d => !isNaN(d.getTime()));
+       
+       if (sessionDates.length > 0) {
+         earliestDate = new Date(Math.min(...sessionDates.map(d => d.getTime())));
+       }
+     }
+
+     
+     if (!earliestDate || isNaN(earliestDate.getTime())) {
+       earliestDate = new Date();
+     }
+
+     
+     const startDate = new Date(earliestDate);
+     startDate.setHours(0, 0, 0, 0);
+
+     
+     let endDate: Date;
+     if (this.selectedPeriod === 'week') {
+       
+       endDate = new Date(startDate);
+       endDate.setDate(endDate.getDate() + 7);
+     } else if (this.selectedPeriod === 'month') {
+       
+       endDate = new Date(startDate);
+       endDate.setMonth(endDate.getMonth() + 5);
+     } else {
+       
+       endDate = new Date(startDate);
+       endDate.setDate(endDate.getDate() + 7);
+     }
+     endDate.setHours(23, 59, 59, 999);
+
+     
+     if (this.selectedPeriod === 'month') {
+       
+       const current = new Date(startDate);
+       while (current <= endDate) {
+         const monthStart = new Date(current.getFullYear(), current.getMonth(), 1, 0, 0, 0, 0);
+         const monthEnd = new Date(current.getFullYear(), current.getMonth() + 1, 0, 23, 59, 59, 999);
+         
+         const key = `${monthStart.getFullYear()}-${String(monthStart.getMonth() + 1).padStart(2, '0')}`;
+         const label = monthStart.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+         
+         buckets.push({ key, label, start: monthStart, end: monthEnd });
+         
+         
+         current.setMonth(current.getMonth() + 1);
+       }
+     } else {
+       
+       const current = new Date(startDate);
+       while (current <= endDate) {
+         const dayStart = new Date(current);
+         dayStart.setHours(0, 0, 0, 0);
+         
+         const dayEnd = new Date(current);
+         dayEnd.setHours(23, 59, 59, 999);
+
+         const key = current.toISOString().split('T')[0];
+         const label = current.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+         
+         buckets.push({ key, label, start: dayStart, end: dayEnd });
+         current.setDate(current.getDate() + 1);
+       }
+     }
+
+     return buckets;
+   }
+
   
-  const endDate = new Date(today);
-  endDate.setHours(23, 59, 59, 999);
-
-  const key = today.toISOString().split('T')[0];
-  const label = today.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); // e.g., "Sat, Oct 5"
-  
-  buckets.push({ key, label, start: startDate, end: endDate });
-  return buckets;
-}
-
-
-    // WEEK — 4 weekly buckets with only first day as label
-if (this.selectedPeriod === 'week') {
-  for (let i = 3; i >= 0; i--) {
-    const weekEnd = new Date();
-    weekEnd.setDate(now.getDate() - (i * 7));
-    weekEnd.setHours(23,59,59,999);
-    const weekStart = new Date(weekEnd.getTime() - (7 * 24 * 3600 * 1000) + 1);
-
-    const key = `${weekStart.toISOString().split('T')[0]}_${weekEnd.toISOString().split('T')[0]}`;
-    const label = weekStart.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); // e.g., "Mon, Oct 6"
-    buckets.push({ key, label, start: weekStart, end: weekEnd });
-  }
-  return buckets;
-}
-
-// MONTH — 4 monthly buckets with month name only
-if (this.selectedPeriod === 'month') {
-  for (let i = 3; i >= 0; i--) {
-    const monthCursor = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const year = monthCursor.getFullYear();
-    const month = monthCursor.getMonth();
-    const monthStart = new Date(year, month, 1, 0,0,0,0);
-    const monthEnd = new Date(year, month + 1, 0, 23,59,59,999); // last day of month
-
-    const key = `${monthStart.getFullYear()}-${String(monthStart.getMonth()+1).padStart(2,'0')}`;
-    const label = monthStart.toLocaleDateString('en-US', { month: 'short' }); // e.g., "Aug"
-    buckets.push({ key, label, start: monthStart, end: monthEnd });
-  }
-  return buckets;
-}
-
-
-
-
-    // CUSTOM — fallback to day-by-day between selected custom dates
-    if (this.selectedPeriod === 'custom') {
-      const start = this.customStartDate ? new Date(this.customStartDate) : new Date();
-      const end = this.customEndDate ? new Date(this.customEndDate) : new Date();
-      // normalize
-      start.setHours(0,0,0,0);
-      end.setHours(23,59,59,999);
-      const cur = new Date(start);
-      while (cur <= end) {
-        const key = cur.toISOString().split('T')[0];
-        const label = cur.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        buckets.push({ key, label, start: new Date(cur), end: new Date(cur.getTime() + 24*3600*1000 - 1) });
-        cur.setDate(cur.getDate() + 1);
-      }
-      return buckets;
-    }
-
-    // Default (fallback): produce last 7 days
-    {
-      for (let i = 6; i >= 0; i--) {
-        const dStart = new Date();
-        dStart.setDate(dStart.getDate() - i);
-        dStart.setHours(0,0,0,0);
-        const dEnd = new Date(dStart.getTime() + 24*3600*1000 - 1);
-        const key = dStart.toISOString().split('T')[0];
-        const label = dStart.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-        buckets.push({ key, label, start: dStart, end: dEnd });
-      }
-      return buckets;
-    }
-  }
-
-  /**
-   * Group sessions into the date/month buckets described by dateRange.
-   * Returns a map: { bucketKey: [sessions] }
-   */
   private groupSessionsIntoBuckets(sessions: any[], dateRange: Array<{ key: string; label: string; start: Date; end: Date }>) {
     const map: Record<string, any[]> = {};
     for (const dr of dateRange) map[dr.key] = [];
@@ -772,9 +801,7 @@ if (this.selectedPeriod === 'month') {
     return map;
   }
 
-  /**
-   * Update the existing chart (replace labels + datasets)
-   */
+  
   async updateChart() {
     if (!this.chart) {
       await this.createChart();
@@ -783,38 +810,38 @@ if (this.selectedPeriod === 'month') {
     try {
       const chartData = await this.getChartData();
 
-      console.log('📈 Chart updating with', chartData.datasets.length, 'datasets');
+      
       chartData.datasets.forEach((ds: any, idx: number) => {
-        console.log(`   Dataset ${idx}: ${ds.label} - [${ds.data.join(', ')}]`);
+        
       });
 
-      // Destroy and recreate the chart to ensure all datasets render properly
+      
       this.chart.destroy();
       await this.createChart();
 
-      console.log('📈 Chart recreated for period:', this.selectedPeriod);
+      
     } catch (error) {
       console.error('Error updating chart:', error);
     }
   }
 
-  getXAxisTitle(): string {
-  switch (this.selectedPeriod) {
-    case 'today':
-      return 'Days';
-    case 'week':
-      return 'Weeks';
-    case 'month':
-      return 'Months';
-    default:
-      return '';
-  }
-}
+   getXAxisTitle(): string {
+     switch (this.selectedPeriod) {
+       case 'today':
+         return 'Today';
+       case 'week':
+         return 'Days';
+       case 'month':
+         return 'Months';
+       default:
+         return 'Days';
+     }
+   }
 
   async forceRefresh() {
-    console.log('🔄 Force refreshing progress data...');
+    
     try {
-      // Clear local cache and reload
+      
       localStorage.removeItem('gameSessions');
       await this.loadProgressData();
       this.generateInsights();
@@ -823,7 +850,7 @@ if (this.selectedPeriod === 'month') {
       } else if (this.chartLoaded) {
         await this.createChart();
       }
-      console.log('Progress data refreshed');
+      
     } catch (error) {
       console.error('Error refreshing progress data:', error);
     }
@@ -834,19 +861,19 @@ if (this.selectedPeriod === 'month') {
 
     if (this.overallStats.accuracy >= 80) {
       this.insights.push({
-        icon: '🎯',
+        icon: '',
         title: 'Excellent Accuracy',
         message: `Great job! Your accuracy of ${this.overallStats.accuracy}% shows strong memory retention.`
       });
     } else if (this.overallStats.accuracy >= 60) {
       this.insights.push({
-        icon: '👍',
+        icon: '',
         title: 'Good Progress',
         message: `You're doing well with ${this.overallStats.accuracy}% accuracy. Keep practicing!`
       });
     } else if (this.overallStats.accuracy > 0) {
       this.insights.push({
-        icon: '💪',
+        icon: '',
         title: 'Keep Practicing',
         message: 'Practice makes perfect! Try focusing on accuracy over speed.'
       });
@@ -864,7 +891,7 @@ if (this.selectedPeriod === 'month') {
       const bestCategory = this.categoryStats.reduce((best, current) => current.accuracy > best.accuracy ? current : best);
       if (bestCategory.accuracy > 0) {
         this.insights.push({
-          icon: '🌟',
+          icon: '',
           title: 'Strongest Category',
           message: `You excel at ${bestCategory.name} with ${bestCategory.accuracy}% accuracy!`
         });
@@ -899,7 +926,7 @@ if (this.selectedPeriod === 'month') {
     }
   }
 
-  // Static method for other pages to save game sessions
+  
   static async saveGameSession(firebaseService: FirebaseService, sessionData: {
   category: string;
   totalQuestions: number;
@@ -911,19 +938,19 @@ if (this.selectedPeriod === 'month') {
   try {
     const sessionWithTimestamp = { ...sessionData, timestamp: sessionData.timestamp || Date.now() };
 
-    // Save to Firebase
+    
     await firebaseService.saveGameSession(sessionWithTimestamp);
 
-    // Save to localStorage as backup
+    
     const uid = localStorage.getItem('userId');
     const key = uid ? `gameSessions:${uid}` : 'gameSessions';
     const sessions = JSON.parse(localStorage.getItem(key) || '[]');
     sessions.push(sessionWithTimestamp);
     localStorage.setItem(key, JSON.stringify(sessions));
 
-    console.log('Game session saved (Firebase + Local Storage)', sessionWithTimestamp);
+    
 
-    // Auto-refresh progress if instance is passed
+    
     if (progressPageInstance) {
       await progressPageInstance.recalculateForCurrentFilter();
     }
@@ -937,7 +964,7 @@ if (this.selectedPeriod === 'month') {
   const now = new Date();
   const buckets: Array<{ key: string; label: string; start: Date; end: Date }> = [];
 
-  // TODAY - only today
+  
   if (this.selectedPeriod === 'today') {
     const start = new Date();
     start.setHours(0, 0, 0, 0);
@@ -948,7 +975,7 @@ if (this.selectedPeriod === 'month') {
     return buckets;
   }
 
-  // WEEK - each week label = first day of that week with sessions
+  
   if (this.selectedPeriod === 'week') {
     const firstSession = sessions
       .map(s => new Date(s.timestamp || s.createdAt || 0))
@@ -968,7 +995,7 @@ if (this.selectedPeriod === 'month') {
     return buckets;
   }
 
-  // MONTH - label = month name of sessions
+  
   if (this.selectedPeriod === 'month') {
     const monthsMap: Record<string, { start: Date; end: Date }> = {};
     sessions.forEach(s => {
@@ -988,7 +1015,7 @@ if (this.selectedPeriod === 'month') {
     return buckets.sort((a, b) => a.start.getTime() - b.start.getTime());
   }
 
-  // CUSTOM/YEAR - use selected dates
+  
   if (this.selectedPeriod === 'custom' || this.selectedPeriod === 'year') {
     const start = this.customStartDate ? new Date(this.customStartDate) : new Date(now.getFullYear(), 0, 1);
     const end = this.customEndDate ? new Date(this.customEndDate) : now;
@@ -1000,10 +1027,7 @@ if (this.selectedPeriod === 'month') {
 }
 
 
-  /**
-   * getGameSessionData: tries Firebase first, fallback to cached/local.
-   * Returns sessions filtered to current selected period.
-   */
+  
   async getGameSessionData() {
     try {
       let allSessions: any[] = [];
@@ -1030,11 +1054,11 @@ if (this.selectedPeriod === 'month') {
   }
 
   filterSessionsByPeriod(sessions: any[]) {
-  // All Time: include all sessions
+  
   if (this.selectedPeriod === 'all') {
     return sessions.slice();
   }
-  const dateBuckets = this.getDateRangeFromSessions(sessions); // pass sessions!
+  const dateBuckets = this.getDateRangeFromSessions(sessions); 
   if (!dateBuckets || dateBuckets.length === 0) return [];
 
   const start = dateBuckets[0].start;
@@ -1049,7 +1073,7 @@ if (this.selectedPeriod === 'month') {
 
 
   onPeriodChange() {
-    // Recalculate stats and chart for new period
+    
     this.recalculateForCurrentFilter();
   }
 
@@ -1061,13 +1085,13 @@ if (this.selectedPeriod === 'month') {
 
   togglePatientMode() {
     this.isPatientMode = !this.isPatientMode;
-    console.log('Patient mode toggled:', this.isPatientMode);
+    
   }
 
   private subscribeToGameSessions() {
     try {
       this.firebaseService.subscribeToGameSessions((sessions) => {
-        console.log('📊 Progress page: Received real-time game sessions:', sessions.length);
+        
         const filtered = this.filterSessionsByPeriod(sessions);
         this.calculateOverallStats(filtered);
         this.calculateCategoryStats(filtered);
@@ -1079,7 +1103,7 @@ if (this.selectedPeriod === 'month') {
     }
   }
 
-  /** Recompute stats and chart for the currently selected period */
+  
   private async recalculateForCurrentFilter() {
     const sessions = await this.getGameSessionData();
     this.calculateOverallStats(sessions);
@@ -1088,7 +1112,7 @@ if (this.selectedPeriod === 'month') {
     await this.updateChart();
   }
 
-  // Date range picker methods
+  
   toggleDateRangePicker() {
     if (!this.isDateRangePickerOpen) {
       this.openDateRangePicker();
@@ -1102,12 +1126,12 @@ if (this.selectedPeriod === 'month') {
     this.removeScrollListeners();
   }
 
-  // Remove scroll event listeners to prevent memory leaks
+  
   removeScrollListeners() {
     const wheelScrolls = document.querySelectorAll('.wheel-scroll');
     wheelScrolls.forEach((scrollElement: any) => {
       if (scrollElement) {
-        // Clone the element to remove all event listeners
+        
         const newElement = scrollElement.cloneNode(true);
         scrollElement.parentNode.replaceChild(newElement, scrollElement);
       }
@@ -1126,7 +1150,7 @@ if (this.selectedPeriod === 'month') {
       customEndDate: this.customEndDate
     });
     
-    // Ensure dates are updated before applying
+    
     this.updateCustomDates();
     
     console.log('After updateCustomDates:', {
@@ -1134,26 +1158,26 @@ if (this.selectedPeriod === 'month') {
       customEndDate: this.customEndDate
     });
     
-    // Set period to custom so the period selector shows "Custom" as selected
+    
     this.selectedPeriod = 'custom';
     
-    // Close the picker
+    
     this.isDateRangePickerOpen = false;
     
-    // Trigger recalculation
+    
     this.onCustomDateChange();
     
-    // Force UI update
+    
     this.cdr.detectChanges();
     
-    // Force refresh date range text
+    
     setTimeout(() => {
       this.updateDateRangeText();
       this.cdr.detectChanges();
-      console.log('Date range text after timeout:', this.dateRangeText);
+      
     }, 100);
     
-    // Show confirmation toast
+    
     await this.showConfirmationToast();
   }
 
@@ -1166,10 +1190,10 @@ if (this.selectedPeriod === 'month') {
       cssClass: 'custom-toast',
       buttons: [
         {
-          text: '✓',
+          text: '',
           role: 'cancel',
           handler: () => {
-            console.log('Toast dismissed');
+            
           }
         }
       ]
@@ -1185,25 +1209,25 @@ if (this.selectedPeriod === 'month') {
     });
     
     if (!this.customStartDate || !this.customEndDate) {
-      console.log('No custom dates set, returning default text');
+      
       return 'Select date range';
     }
     
     try {
-      // Ensure proper date format (YYYY-MM-DD)
+      
       const startDateStr = this.customStartDate.includes('-') ? this.customStartDate : 
         `${this.customStartDate.slice(0,4)}-${this.customStartDate.slice(4,6)}-${this.customStartDate.slice(6,8)}`;
       const endDateStr = this.customEndDate.includes('-') ? this.customEndDate : 
         `${this.customEndDate.slice(0,4)}-${this.customEndDate.slice(4,6)}-${this.customEndDate.slice(6,8)}`;
       
-      console.log('Formatted date strings:', { startDateStr, endDateStr });
+      
       
       const startDate = new Date(startDateStr);
       const endDate = new Date(endDateStr);
       
-      // Check if dates are valid
+      
       if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-        console.log('Invalid dates detected:', { startDate, endDate });
+        
         return 'Select date range';
       }
       
@@ -1216,7 +1240,7 @@ if (this.selectedPeriod === 'month') {
       };
       
       const formattedText = `${formatDate(startDate)} - ${formatDate(endDate)}`;
-      console.log('Formatted date range text:', formattedText);
+      
       
       return formattedText;
     } catch (error) {
@@ -1225,7 +1249,7 @@ if (this.selectedPeriod === 'month') {
     }
   }
 
-  // Update date range text property
+  
   updateDateRangeText() {
     console.log('updateDateRangeText called with:', {
       customStartDate: this.customStartDate,
@@ -1234,7 +1258,7 @@ if (this.selectedPeriod === 'month') {
     
     if (!this.customStartDate || !this.customEndDate) {
       this.dateRangeText = 'Select date range';
-      console.log('No custom dates, setting default text');
+      
       return;
     }
     
@@ -1242,9 +1266,9 @@ if (this.selectedPeriod === 'month') {
     const startDate = new Date(this.customStartDate);
     const endDate = new Date(this.customEndDate);
       
-      // Check if dates are valid
+      
       if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-        console.log('Invalid dates detected:', { startDate, endDate });
+        
         this.dateRangeText = 'Select date range';
         return;
       }
@@ -1258,7 +1282,7 @@ if (this.selectedPeriod === 'month') {
     };
     
       this.dateRangeText = `${formatDate(startDate)} - ${formatDate(endDate)}`;
-      console.log('Updated dateRangeText to:', this.dateRangeText);
+      
       
     } catch (error) {
       console.error('Error formatting date range:', error);
@@ -1266,16 +1290,16 @@ if (this.selectedPeriod === 'month') {
     }
   }
 
-  // iOS wheel picker methods
+  
   initializeDatePicker() {
-    // Generate available years (current year ± 5 years)
+    
     const currentYear = new Date().getFullYear();
     this.availableYears = [];
     for (let i = currentYear - 5; i <= currentYear + 5; i++) {
       this.availableYears.push(i);
     }
 
-    // Set month options
+    
     this.monthOptions = [
       {name: 'January', value: '01'},
       {name: 'February', value: '02'},
@@ -1291,7 +1315,7 @@ if (this.selectedPeriod === 'month') {
       {name: 'December', value: '12'}
     ];
 
-    // Only set default values if they're not already set
+    
     if (!this.startMonth || !this.startDay || !this.startYear) {
       const now = new Date();
       this.startMonth = String(now.getMonth() + 1).padStart(2, '0');
@@ -1302,15 +1326,15 @@ if (this.selectedPeriod === 'month') {
       this.endYear = String(now.getFullYear());
     }
 
-    // Update custom dates
+    
     this.updateCustomDates();
   }
 
-  // Method to open date picker with current date
+  
   openDateRangePicker() {
-    // Force set current date
+    
     const now = new Date();
-    console.log('Setting current date:', now); // Debug log
+     
     
     this.startMonth = String(now.getMonth() + 1).padStart(2, '0');
     this.startDay = String(now.getDate()).padStart(2, '0');
@@ -1319,29 +1343,29 @@ if (this.selectedPeriod === 'month') {
     this.endDay = String(now.getDate()).padStart(2, '0');
     this.endYear = String(now.getFullYear());
     
-    console.log('Start date set to:', this.startMonth, this.startDay, this.startYear); // Debug log
-    console.log('End date set to:', this.endMonth, this.endDay, this.endYear); // Debug log
+     
+     
     
     this.initializeDatePicker();
     this.isDateRangePickerOpen = true;
     
-    // Scroll to middle of duplicated content after a short delay
+    
     setTimeout(() => {
       this.scrollToMiddle();
     }, 100);
   }
 
-  // Method to scroll to middle of duplicated content for infinite loop effect
+  
   scrollToMiddle() {
     const wheelScrolls = document.querySelectorAll('.wheel-scroll');
     wheelScrolls.forEach((scrollElement: any, index: number) => {
       if (scrollElement) {
-        // Calculate the height of one set of items
-        const itemHeight = 24; // Height of each wheel-item
-        const itemsPerSet = scrollElement.children.length / 3; // Items in one copy
+        
+        const itemHeight = 24; 
+        const itemsPerSet = scrollElement.children.length / 3; 
         const oneSetHeight = itemsPerSet * itemHeight;
         
-        // Scroll to the middle set (second copy)
+        
         const middlePosition = oneSetHeight;
         scrollElement.scrollTop = middlePosition;
         
@@ -1352,13 +1376,13 @@ if (this.selectedPeriod === 'month') {
           middlePosition
         });
         
-        // Add scroll event listener for infinite loop
+        
         this.addInfiniteScrollListener(scrollElement, oneSetHeight);
       }
     });
   }
 
-  // Add infinite scroll behavior to wheel elements
+  
   addInfiniteScrollListener(scrollElement: any, oneSetHeight: number) {
     let isScrolling = false;
     
@@ -1379,56 +1403,56 @@ if (this.selectedPeriod === 'month') {
         bottomThreshold: oneSetHeight * 2.5
       });
       
-      // If scrolled to the top (first copy), jump to middle of second copy
+      
       if (scrollTop <= oneSetHeight * 0.5) {
         isScrolling = true;
-        console.log('Jumping to middle from top:', oneSetHeight);
+        
         scrollElement.scrollTop = oneSetHeight;
         setTimeout(() => { isScrolling = false; }, 100);
       }
-      // If scrolled to the bottom (third copy), jump to middle of second copy
+      
       else if (scrollTop >= oneSetHeight * 2.5) {
         isScrolling = true;
-        console.log('Jumping to middle from bottom:', oneSetHeight);
+        
         scrollElement.scrollTop = oneSetHeight;
         setTimeout(() => { isScrolling = false; }, 100);
       }
     });
   }
 
-  // Wheel picker selection methods
+  
   selectStartMonth(month: string) {
-    console.log('selectStartMonth called with:', month);
+    
     this.startMonth = month;
     this.updateCustomDates();
   }
 
   selectStartDay(day: number) {
-    console.log('selectStartDay called with:', day);
+    
     this.startDay = String(day).padStart(2, '0');
     this.updateCustomDates();
   }
 
   selectStartYear(year: number) {
-    console.log('selectStartYear called with:', year);
+    
     this.startYear = String(year);
     this.updateCustomDates();
   }
 
   selectEndMonth(month: string) {
-    console.log('selectEndMonth called with:', month);
+    
     this.endMonth = month;
     this.updateCustomDates();
   }
 
   selectEndDay(day: number) {
-    console.log('selectEndDay called with:', day);
+    
     this.endDay = String(day).padStart(2, '0');
     this.updateCustomDates();
   }
 
   selectEndYear(year: number) {
-    console.log('selectEndYear called with:', year);
+    
     this.endYear = String(year);
     this.updateCustomDates();
   }
@@ -1486,7 +1510,7 @@ if (this.selectedPeriod === 'month') {
     
     if (this.startMonth && this.startDay && this.startYear) {
       this.customStartDate = `${this.startYear}-${this.startMonth}-${this.startDay}`;
-      console.log('Updated customStartDate to:', this.customStartDate);
+      
     } else {
       console.log('Start date not complete:', {
         startMonth: this.startMonth,
@@ -1497,7 +1521,7 @@ if (this.selectedPeriod === 'month') {
     
     if (this.endMonth && this.endDay && this.endYear) {
       this.customEndDate = `${this.endYear}-${this.endMonth}-${this.endDay}`;
-      console.log('Updated customEndDate to:', this.customEndDate);
+      
     } else {
       console.log('End date not complete:', {
         endMonth: this.endMonth,
@@ -1511,7 +1535,7 @@ if (this.selectedPeriod === 'month') {
       customEndDate: this.customEndDate
     });
     
-    // Update the date range text
+    
     this.updateDateRangeText();
   }
 }

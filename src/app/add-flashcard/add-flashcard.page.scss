@@ -1,4 +1,4 @@
-/* Lavender Theme - Sophisticated Design */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 .lavender-content {
@@ -59,10 +59,10 @@
   min-height: calc(100vh - 56px);
   padding: 16px;
   gap: 12px;
-  padding-bottom: 80px; /* Extra space for save button */
+  padding-bottom: 80px; 
 }
 
-/* Category Badge */
+
 .category-badge {
   display: flex;
   justify-content: center;
@@ -120,7 +120,7 @@
   }
 }
 
-/* Custom Categories */
+
 .custom-categories-lavender {
   .categories-title {
     font-size: 16px;
@@ -172,7 +172,7 @@
   }
 }
 
-/* Card Components */
+
 .input-card, .photo-card, .audio-card {
   background: white;
   border-radius: 16px;
@@ -207,7 +207,7 @@
   }
 }
 
-/* Input Card */
+
 .lavender-item {
   --background: #faf8ff;
   --border-radius: 12px;
@@ -238,7 +238,7 @@
   }
 }
 
-/* Photo Card */
+
 .photo-container-lavender {
   display: flex;
   justify-content: center;
@@ -387,7 +387,7 @@
   }
 }
 
-/* Audio Card */
+
 .audio-controls-lavender {
   display: flex;
   gap: 8px;
@@ -557,7 +557,7 @@
   }
 }
 
-/* Animations */
+
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -569,7 +569,7 @@
   }
 }
 
-/* Responsive Design */
+
 @media (max-height: 700px) {
   .lavender-form {
     padding: 12px;
@@ -703,7 +703,7 @@
   }
 }
 
-/* Lavender Color Palette */
+
 :root {
   --lavender-primary: #8b5cf6;
   --lavender-secondary: #a78bfa;

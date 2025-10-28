@@ -1,15 +1,15 @@
-/* Cute Lavender Theme - Video Memories Page */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* ===== Header ===== */
+
 .lavender-header {
-  --background: #8b5cf6 !important;
+  --background: #794494 !important;
   --color: white !important;
   --border-width: 0;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 20px rgba(121, 68, 148, 0.3);
   
   ion-toolbar {
-    --background: #8b5cf6 !important;
+    --background: #794494 !important;
     --color: white !important;
   }
   
@@ -35,7 +35,7 @@
   }
 }
 
-/* ===== Main Page Header ===== */
+
 .lavender-container {
   display: flex;
   flex-direction: column;
@@ -45,6 +45,74 @@
   position: relative;
   z-index: 2;
   overflow-y: auto;
+}
+
+.welcome-section {
+  flex-shrink: 0;
+  
+  .welcome-content {
+    background: linear-gradient(135deg, #e9e1ff 0%, #f4f0ff 100%);
+    border: 2px solid #d7ccff;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
+  }
+  
+  .add-btn, .settings-btn {
+    --color: #794494;
+    --background: rgba(121, 68, 148, 0.1);
+    --border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #794494;
+    }
+  }
 }
 
 .main-header {
@@ -66,12 +134,12 @@
 
 .title-icon {
   font-size: 24px;
-  color: #8b5cf6;
+  color: #794494;
 }
 
 .title-sparkle {
   font-size: 20px;
-  color: #a78bfa;
+  color: #794494;
 }
 
 .main-subtitle {
@@ -81,13 +149,13 @@
   font-weight: 500;
 }
 
-/* ===== Cute Cards ===== */
+
 .cute-card {
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
   overflow: hidden;
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   position: relative;
   margin-bottom: 16px;
 }
@@ -102,20 +170,20 @@
 .video-item {
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
   overflow: hidden;
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   position: relative;
   margin-bottom: 16px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.2);
+    box-shadow: 0 12px 40px rgba(121, 68, 148, 0.2);
   }
 }
 
-/* ===== Video Grid ===== */
+
 .gallery-container {
   padding: 0;
   max-width: 100%;
@@ -124,18 +192,18 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* iPhone style: 4 columns */
-  gap: 2px; /* Minimal gap like iPhone Photos */
-  padding: 0; /* Edge-to-edge like iPhone */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 2px; 
+  padding: 0; 
   width: 100%;
   
-  /* Force uniform square cells */
-  grid-auto-rows: minmax(0, 1fr); /* Equal height rows */
-  align-items: stretch; /* Stretch items to fill grid cells */
   
-  /* Calculate exact square dimensions */
-  --grid-width: calc(100vw - 40px); /* Account for container padding */
-  --cell-size: calc((var(--grid-width) - 6px) / 4); /* 4 columns with 2px gaps */
+  grid-auto-rows: minmax(0, 1fr); 
+  align-items: stretch; 
+  
+  
+  --grid-width: calc(100vw - 40px); 
+  --cell-size: calc((var(--grid-width) - 6px) / 4); 
 }
 
 .gallery-item {
@@ -149,7 +217,7 @@
   position: relative;
   transition: transform 0.2s ease;
   
-  /* Use calculated cell size for consistency */
+  
   width: var(--cell-size);
   height: var(--cell-size);
   flex-shrink: 0;
@@ -193,27 +261,27 @@
   }
 }
 
-/* ===== Buttons ===== */
+
 .cute-btn {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --background: linear-gradient(135deg, #794494 0%, #794494 100%);
   --color: white;
   --border-radius: 16px;
-  --box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+  --box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
   font-weight: 600;
   height: 48px;
   margin: 8px 0;
   transition: all 0.2s ease;
   
   &:hover {
-    --background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
     transform: translateY(-2px);
-    --box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    --box-shadow: 0 6px 20px rgba(121, 68, 148, 0.4);
   }
 }
 
 .icon-btn {
-  --background: rgba(139, 92, 246, 0.1);
-  --color: #8b5cf6;
+  --background: rgba(121, 68, 148, 0.1);
+  --color: #794494;
   --border-radius: 50%;
   width: 44px;
   height: 44px;
@@ -225,12 +293,12 @@
   }
   
   &:hover {
-    --background: rgba(139, 92, 246, 0.2);
+    --background: rgba(121, 68, 148, 0.2);
     transform: scale(1.05);
   }
 }
 
-/* ===== Header Add Button ===== */
+
 .lavender-header .icon-btn {
   --background: rgba(255,255,255,0.15) !important;
   --color: white !important;
@@ -245,7 +313,7 @@
   }
 }
 
-/* ===== Empty State ===== */
+
 .empty-state {
   flex: 1;
   display: flex;
@@ -257,7 +325,7 @@
   
   .empty-icon {
     font-size: 64px;
-    color: #c4b5fd;
+    color: #794494;
     margin-bottom: 16px;
   }
   
@@ -275,21 +343,21 @@
   }
   
   .empty-btn {
-    --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+    --background: linear-gradient(135deg, #794494 0%, #794494 100%);
     --color: white;
     --border-radius: 16px;
-    --box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+    --box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
     font-weight: 600;
     height: 48px;
     
     &:hover {
-      --background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
       transform: translateY(-2px);
     }
   }
 }
 
-/* ===== Detail Modal ===== */
+
 .detail-modal {
   .modal-content {
     display: flex;
@@ -302,7 +370,7 @@
     overflow: hidden;
     position: relative;
     
-    /* Center the image container vertically and horizontally */
+    
     justify-content: center;
     align-items: center;
   }
@@ -333,29 +401,29 @@
   }
   
   .video-player-container {
-    flex: 1; /* Take up available space for proper centering */
+    flex: 1; 
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
     background: rgba(255, 255, 255, 0.5);
     
-    /* Force square container */
-    aspect-ratio: 1; /* Make container square */
-    max-width: min(80vw, 80vh); /* Reasonable size */
-    max-height: min(80vw, 80vh); /* Ensure square proportions */
+    
+    aspect-ratio: 1; 
+    max-width: min(80vw, 80vh); 
+    max-height: min(80vw, 80vh); 
     width: 100%;
     height: auto;
     
-    /* Perfect centering */
+    
     position: relative;
     margin: 0 auto;
     
     .detail-video {
-      /* Fill the entire square container */
-      aspect-ratio: 1; /* Force square aspect ratio */
-      object-fit: cover; /* Cover the entire square area */
-      object-position: center; /* Center the video content */
+      
+      aspect-ratio: 1; 
+      object-fit: cover; 
+      object-position: center; 
       width: 100%;
       height: 100%;
       border-radius: 16px;
@@ -390,8 +458,8 @@
   
   .video-details {
     padding: 24px;
-    background: transparent; /* Remove white background box */
-    backdrop-filter: none; /* Remove blur effect */
+    background: transparent; 
+    backdrop-filter: none; 
     text-align: center;
     
     .video-title {
@@ -414,12 +482,12 @@
     justify-content: center;
     gap: 20px;
     padding: 20px;
-    background: transparent; /* Remove white background box */
-    backdrop-filter: none; /* Remove blur effect */
+    background: transparent; 
+    backdrop-filter: none; 
     
     .nav-btn {
-      --background: rgba(139, 92, 246, 0.1);
-      --color: #8b5cf6;
+      --background: rgba(121, 68, 148, 0.1);
+      --color: #794494;
       --border-radius: 50%;
       width: 48px;
       height: 48px;
@@ -429,7 +497,7 @@
       }
       
       &:hover {
-        --background: rgba(139, 92, 246, 0.2);
+        --background: rgba(121, 68, 148, 0.2);
         transform: scale(1.05);
       }
     }
@@ -445,8 +513,8 @@
     display: flex;
     gap: 12px;
     padding: 20px;
-    background: transparent; /* Remove white background box */
-    backdrop-filter: none; /* Remove blur effect */
+    background: transparent; 
+    backdrop-filter: none; 
     
     .action-btn {
       flex: 1;
@@ -455,12 +523,12 @@
       height: 48px;
       
       &.edit-btn {
-        --background: rgba(139, 92, 246, 0.1);
-        --color: #8b5cf6;
-        --border-color: #8b5cf6;
+        --background: rgba(121, 68, 148, 0.1);
+        --color: #794494;
+        --border-color: #794494;
         
         &:hover {
-          --background: rgba(139, 92, 246, 0.2);
+          --background: rgba(121, 68, 148, 0.2);
           transform: translateY(-2px);
         }
       }
@@ -479,7 +547,7 @@
   }
 }
 
-/* ===== Background ===== */
+
 .lavender-content {
   --ion-background-color: #faf8ff;
   --ion-text-color: #2d1b69;
@@ -490,7 +558,7 @@
   position: relative;
 }
 
-/* ===== Gallery Grid Layout ===== */
+
 .gallery-container {
   padding: 0 !important;
   max-width: 100% !important;
@@ -525,13 +593,13 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* Prevent any layout shifts */
+  
   contain: layout style paint;
-  /* Force stable rendering */
+  
   will-change: transform;
 }
 
-/* Static Poster - NEVER changes, NEVER blinks, NEVER flashes */
+
 .gallery-poster-static {
   position: absolute;
   top: 0;
@@ -543,18 +611,18 @@
   z-index: 1;
   opacity: 1;
   transition: none;
-  /* Force hardware acceleration */
+  
   transform: translateZ(0);
   backface-visibility: hidden;
-  /* Prevent any visual artifacts */
+  
   image-rendering: optimizeSpeed;
-  /* Prevent any changes */
+  
   will-change: auto;
-  /* Lock the element */
+  
   contain: layout style paint;
 }
 
-/* Hidden Video - NEVER visible, loads in background */
+
 .gallery-video-hidden {
   position: absolute;
   top: 0;
@@ -567,14 +635,14 @@
   opacity: 0;
   transition: none;
   background: #000;
-  /* Force hardware acceleration */
+  
   transform: translateZ(0);
   backface-visibility: hidden;
-  /* Prevent any visual artifacts */
+  
   image-rendering: optimizeSpeed;
-  /* Prevent user interaction */
+  
   pointer-events: none;
-  /* Lock the element */
+  
   contain: layout style paint;
 }
 
@@ -608,45 +676,45 @@
   transform: scale(0.98);
 }
 
-/* ULTRA STABLE - Prevent ANY blinking or flashing */
+
 .game-home-screen {
-  /* Prevent any layout shifts */
+  
   contain: layout style paint;
-  /* Force stable rendering */
+  
   transform: translateZ(0);
   backface-visibility: hidden;
-  /* Prevent any visual artifacts */
+  
   image-rendering: optimizeSpeed;
-  /* Lock the page */
+  
   will-change: auto;
 }
 
 .gallery-container {
-  /* Prevent any layout shifts */
+  
   contain: layout style paint;
-  /* Force stable rendering */
+  
   transform: translateZ(0);
   backface-visibility: hidden;
-  /* Prevent any visual artifacts */
+  
   image-rendering: optimizeSpeed;
-  /* Lock the container */
+  
   will-change: auto;
 }
 
 .gallery-grid {
-  /* Prevent any layout shifts */
+  
   contain: layout style paint;
-  /* Force stable rendering */
+  
   transform: translateZ(0);
   backface-visibility: hidden;
-  /* Prevent any visual artifacts */
+  
   image-rendering: optimizeSpeed;
-  /* Lock the grid */
+  
   will-change: auto;
 }
 
 .gallery-item {
-  /* Lock each item */
+  
   contain: layout style paint;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -700,7 +768,7 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
-/* ===== Detail Modal ===== */
+
 .detail-container {
   padding: 20px;
   max-width: 600px;
@@ -828,7 +896,7 @@
   }
 }
 
-/* ===== Empty state ===== */
+
 .empty-state-wrapper {
   display: flex; align-items: center; justify-content: center;
   height: calc(100vh - 64px); padding: 16px;
@@ -843,7 +911,7 @@
 .empty-state h2 { margin: 0 0 10px; color: #000; font-weight: 900; }
 .empty-message { margin: 6px 0 18px; color: #666; }
 
-/* ===== Reels (vertical) ===== */
+
 .reels-container {
   position: relative;
   height: calc(100vh - 64px);
@@ -870,7 +938,7 @@
   cursor: pointer;
 }
 
-/* ===== Delete “×” overlay ===== */
+
 .delete-chip {
   position: absolute;
   top: 8px; right: 10px;
@@ -884,29 +952,29 @@
 }
 .delete-chip:active { transform: scale(0.96); }
 
-/* ===== Overlay for title/time ===== */
+
 .reel-overlay {
-  position: absolute; left: 0; right: 0; bottom: 64px; /* keep space for slider */
+  position: absolute; left: 0; right: 0; bottom: 64px; 
   padding: 18px 14px 26px;
   background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 85%);
-  pointer-events: none; /* allow clicks to pass through */
+  pointer-events: none; 
 }
 .reel-meta {
   color: #fff;
   text-shadow: 0 2px 8px rgba(0,0,0,.6);
-  pointer-events: auto; /* inner items clickable */
+  pointer-events: auto; 
 }
 
-/* ===== Title row (icon flush with title) ===== */
+
 .reel-title-row {
   display: flex;
   align-items: flex-start;
   flex-wrap: nowrap;
-  gap: 0;                 /* absolutely no space between title and icon */
+  gap: 0;                 
   letter-spacing: 0;
 }
 
-/* Title: truncates to 1 line by default; expands vertically on tap */
+
 .reel-title {
   flex: 1 1 auto;
   min-width: 0;
@@ -914,22 +982,22 @@
   font-size: 18px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;      /* 1 line by default */
+  -webkit-line-clamp: 1;      
   line-clamp: 1;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: normal;         /* allow wrapping when expanded */
+  white-space: normal;         
   line-height: 1.25;
-  max-height: 1.25em;          /* 1 line tall */
+  max-height: 1.25em;          
   transition: max-height 180ms ease;
   cursor: pointer;
 }
 .reel-title.expanded {
   -webkit-line-clamp: unset;
   line-clamp: unset;
-  max-height: calc(1.25em * 6); /* show up to 6 lines */
+  max-height: calc(1.25em * 6); 
 }
-/* Responsive Grid Layout */
+
 @media (max-width: 768px) {
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr) !important;
@@ -937,7 +1005,7 @@
     grid-auto-rows: minmax(0, 1fr) !important;
     align-items: stretch !important;
     
-    /* Update calculated dimensions for tablet */
+    
     --grid-width: calc(100vw - 32px);
     --cell-size: calc((var(--grid-width) - 4px) / 3);
   }
@@ -950,7 +1018,7 @@
     grid-auto-rows: minmax(0, 1fr) !important;
     align-items: stretch !important;
     
-    /* Update calculated dimensions for mobile */
+    
     --grid-width: calc(100vw - 24px);
     --cell-size: calc((var(--grid-width) - 4px) / 3);
   }
@@ -960,7 +1028,7 @@
   .reel-title { transition: none; }
 }
 
-/* Edit button: zero spacing, sits flush with title */
+
 .edit-title-btn {
   flex: 0 0 auto;
   align-self: flex-start;
@@ -981,15 +1049,15 @@
 
 .reel-time  { font-weight: 700; font-size: 12px; opacity: .9; }
 
-/* Make sure overlays can grow if needed */
+
 .reel-overlay, .reel-meta { overflow: visible; }
 
-/* ===== Bottom controls ===== */
+
 .reel-controls {
   position: absolute; left: 0; right: 0; bottom: 12px;
   padding: 0 12px;
   display: grid;
-  grid-template-columns: auto 1fr auto; /* button | slider | time */
+  grid-template-columns: auto 1fr auto; 
   align-items: center;
   gap: 8px;
   z-index: 3;
@@ -1011,7 +1079,7 @@
 
 .reel-range {
   --bar-background: rgba(255,255,255,0.35);
-  --bar-background-active: linear-gradient(90deg, #a855f7, #7c3aed);
+  --bar-background-active: linear-gradient(90deg, #794494, #794494);
   --knob-background: #ffffff;
   --knob-size: 18px;
   --bar-height: 6px;
@@ -1029,14 +1097,14 @@
   text-align: right;
 }
 
-/* Hidden inputs */
+
 .hidden-file { display: none; }
 
-/* ===== Animations removed ===== */
 
-/* ===== Force BACK + SETTINGS icons white ===== */
 
-/* Built-in back button */
+
+
+
 ion-back-button,
 ion-back-button::part(icon) {
   --color: #fff !important;
@@ -1045,7 +1113,7 @@ ion-back-button::part(icon) {
   stroke: #fff !important;
 }
 
-/* Custom back button with .icon-btn */
+
 .icon-btn.back-btn,
 .icon-btn.back-btn ion-icon {
   --color: #fff !important;
@@ -1054,7 +1122,7 @@ ion-back-button::part(icon) {
   stroke: #fff !important;
 }
 
-/* Settings button */
+
 .icon-btn.settings-btn,
 .icon-btn.settings-btn ion-icon {
   --color: #fff !important;
@@ -1063,7 +1131,7 @@ ion-back-button::part(icon) {
   stroke: #fff !important;
 }
 
-/* Keep them white when hovered/pressed */
+
 ion-back-button:hover,
 ion-back-button:active,
 .icon-btn.back-btn:hover ion-icon,
@@ -1075,13 +1143,13 @@ ion-back-button:active,
   stroke: #fff !important;
 }
 
-/* ===== Lavender Bottom Navigation ===== */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -1121,7 +1189,7 @@ ion-back-button:active,
           animation: glow 2s ease-in-out infinite alternate;
           
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }
@@ -1182,7 +1250,7 @@ ion-back-button:active,
   }
 }
 
-/* ===== Glow Animation ===== */
+
 @keyframes glow {
   0% {
     box-shadow: 0 0 20px rgba(255,255,255,0.8);
@@ -1192,13 +1260,13 @@ ion-back-button:active,
   }
 }
 
-/* Patient Mode Bottom Navigation */
+
 .patient-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;

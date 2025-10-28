@@ -1,43 +1,58 @@
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
-    <ion-buttons slot="start">
-      <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Title (center) -->
-    <ion-title class="app-title">Name that Memory</ion-title>
-
-  </ion-toolbar>
-</ion-header>
-<!-- Scrollable page -->
 <ion-content class="game-home-screen" [fullscreen]="true" [scrollY]="true">
-  <!-- Background (same as Home) -->
+  
+  <div class="lavender-container">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="bulb-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Name That Memory</h1>
+          <p>Test your memory recognition skills</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
   <div class="floating-circles">
     <div class="floating-circle circle-1"></div>
     <div class="floating-circle circle-2"></div>
     <div class="floating-circle circle-3"></div>
   </div>
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🧠</div>
-    <div class="floating-emoji emoji-2">💭</div>
-    <div class="floating-emoji emoji-3">❤️</div>
-    <div class="floating-emoji emoji-4">🌟</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="bulb-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="search-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="trophy-outline"></ion-icon>
+    </div>
   </div>
 
-  <!-- Progress -->
+  
   <div class="progress-container" *ngIf="totalQuestions > 0 && !isCategoryPickerOpen">
     <div class="progress-bar" role="progressbar" [attr.aria-valuenow]="progressPct" aria-valuemin="0" aria-valuemax="100">
       <div class="progress-fill" [style.width.%]="progressPct"></div>
     </div>
   </div>
 
-  <!-- Empty -->
+  
   <div *ngIf="gameCards.length === 0 && !isCategoryPickerOpen" class="empty-state-wrapper">
     <div class="empty-state">
-      <div class="empty-icon">🧠</div>
+      <div class="empty-icon">
+        <ion-icon name="bulb-outline"></ion-icon>
+      </div>
       <h2>No Cards Yet</h2>
       <p class="empty-message">Add People, Places, or Objects to start.</p>
       <ion-button color="primary" routerLink="/home" expand="block" class="glow-button">
@@ -47,7 +62,7 @@
     </div>
   </div>
 
-  <!-- Game -->
+  
   <div *ngIf="gameCards.length > 0 && !isCategoryPickerOpen" class="game-container">
     <div class="focus-banner" aria-hidden="true">
       Tap the correct name
@@ -67,7 +82,7 @@
       </div>
     </div>
 
-    <!-- Options + Skip -->
+    
     <div class="options-container" *ngIf="!showResult && currentCard && !showGameComplete">
       <div class="options-grid">
         <button
@@ -97,17 +112,17 @@
   </div>
 </ion-content>
 
-<!-- ========= CATEGORY PICKER OVERLAY (scrollable, category-only) ========= -->
+
 <div *ngIf="isCategoryPickerOpen" class="picker-overlay" role="dialog" aria-modal="true">
   <div class="picker-card" tabindex="-1">
-    <!-- Top bar with BACK icon on LEFT -->
+    
     <div class="picker-topbar">
       <button class="icon-round" aria-label="Back" (click)="closePickerToHome()">
         <ion-icon name="chevron-back-outline"></ion-icon>
       </button>
 
       <div class="picker-title">
-        <span class="emoji">🧠</span>
+        <span class="emoji"></span>
         <div class="txt">
           <h2>Choose a Category</h2>
           <p>Select what you want to play</p>
@@ -115,13 +130,15 @@
       </div>
     </div>
 
-    <!-- Grid -->
+    
     <div class="picker-grid">
-      <!-- Built-ins -->
+      
       <div class="game-card people-game" (click)="chooseBuiltin('people')">
         <div class="ribbon">Built‑in</div>
         <div class="card-glow"></div>
-        <div class="game-icon">👨‍👩‍👧‍👦</div>
+        <div class="game-icon">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
         <h3>People</h3>
         <p>Family & Friends</p>
         <div class="stats">
@@ -133,7 +150,7 @@
       <div class="game-card places-game" (click)="chooseBuiltin('places')">
         <div class="ribbon">Built‑in</div>
         <div class="card-glow"></div>
-        <div class="game-icon">🏡</div>
+        <div class="game-icon"></div>
         <h3>Places</h3>
         <p>Special Locations</p>
         <div class="stats">
@@ -145,7 +162,7 @@
       <div class="game-card objects-game" (click)="chooseBuiltin('objects')">
         <div class="ribbon">Built‑in</div>
         <div class="card-glow"></div>
-        <div class="game-icon">🧸</div>
+        <div class="game-icon"></div>
         <h3>Objects</h3>
         <p>Meaningful Items</p>
         <div class="stats">
@@ -154,7 +171,7 @@
         </div>
       </div>
 
-      <!-- Custom categories -->
+      
       <div
         class="game-card custom-game"
         *ngFor="let c of userCategories"
@@ -162,7 +179,9 @@
         [attr.data-id]="c.id">
         <div class="ribbon alt">Custom</div>
         <div class="card-glow"></div>
-        <div class="game-icon">{{ c.emoji || '🗂️' }}</div>
+        <div class="game-icon">
+          <ion-icon [name]="getCategoryIcon(c)"></ion-icon>
+        </div>
         <h3>{{ c.name }}</h3>
         <p>{{ c.description || 'Custom category' }}</p>
         <div class="stats">
@@ -178,12 +197,12 @@
   </div>
 </div>
 
-<!-- Result (light modal) -->
+
 <div *ngIf="showResult" class="result-overlay" role="dialog" aria-modal="true">
   <div class="result-modal result-modal--light">
     <div class="result-icon" [class.correct]="isCorrect">
-      <span *ngIf="isCorrect">✅</span>
-      <span *ngIf="!isCorrect">💙</span>
+      <span *ngIf="isCorrect"></span>
+      <span *ngIf="!isCorrect"></span>
     </div>
 
     <h2 *ngIf="isCorrect" class="result-title">You recognized that perfectly!</h2>
@@ -199,7 +218,7 @@
   </div>
 </div>
 
-<!-- Complete (light modal) -->
+
 <div *ngIf="showGameComplete" class="result-overlay" role="dialog" aria-modal="true">
   <div class="result-modal result-modal--light">
     <div class="result-medallion result-medallion--light">

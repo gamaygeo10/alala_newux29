@@ -41,10 +41,10 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Cleanup if needed
+    
   }
 
-  /* ---------------- Categories: add / persist ---------------- */
+  
   async onAddCategory() {
     const alert = await this.alertCtrl.create({
       header: 'New Category',
@@ -80,12 +80,12 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
             this.userCategories.push(category);
             this.saveCategories();
 
-            // Let other pages react live
+            
             window.dispatchEvent(new CustomEvent('categories-updated', { detail: this.userCategories }));
 
             this.presentToast('Category added', 'success');
 
-            // Navigate to the dedicated empty page for this category
+            
             this.router.navigate(['/category', category.id], {
               state: { categoryName: category.name }
             });
@@ -99,7 +99,7 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
   }
 
   async onEditCategory(cat: UserCategory, ev?: Event) {
-    // prevent the card click from navigating
+    
     ev?.stopPropagation();
     ev?.preventDefault();
 
@@ -137,7 +137,7 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
               return false;
             }
 
-            // Update the category
+            
             const categoryIndex = this.userCategories.findIndex(c => c.id === cat.id);
             if (categoryIndex >= 0) {
               this.userCategories[categoryIndex] = {
@@ -147,7 +147,7 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
               };
               this.saveCategories();
 
-              // Let other pages react live
+              
               window.dispatchEvent(new CustomEvent('categories-updated', { detail: this.userCategories }));
 
               this.presentToast('Category updated successfully!', 'success');
@@ -162,7 +162,7 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
   }
 
   async onRemoveCategory(cat: UserCategory, ev?: Event) {
-    // prevent the card click from navigating
+    
     ev?.stopPropagation();
     ev?.preventDefault();
 
@@ -176,20 +176,20 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
           role: 'destructive',
           handler: async () => {
             try {
-              // Delete all flashcards from this category in Firebase
+              
               await this.firebaseService.deleteFlashcardsByCategory(cat.name);
-              console.log('Flashcards deleted from Firebase for category:', cat.name);
+              
 
-              // Remove category from local storage
+              
               this.userCategories = this.userCategories.filter(c => c.id !== cat.id);
               this.saveCategories();
 
-              // Clean up local flashcard storage for this category
+              
               const user = this.firebaseService.getCurrentUser();
               const uid = user ? user.uid : 'anon';
               const cardsKey = `alala_cards_${cat.id}_${uid}`;
               localStorage.removeItem(cardsKey);
-              console.log('Local flashcard storage cleaned for category:', cat.id);
+              
 
               this.presentToast('Category and flashcards removed', 'success');
             } catch (err) {
@@ -249,12 +249,12 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
     this.isPatientMode = !this.isPatientMode;
     localStorage.setItem('patientMode', this.isPatientMode.toString());
     
-    // Navigate to home page when switching to patient mode
+    
     if (this.isPatientMode) {
       this.router.navigate(['/home']);
     }
     
-    // Dispatch event to notify other components
+    
     window.dispatchEvent(new CustomEvent('patientModeChanged', { 
       detail: { isPatientMode: this.isPatientMode } 
     }));

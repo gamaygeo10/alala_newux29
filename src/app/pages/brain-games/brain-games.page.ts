@@ -31,12 +31,12 @@ export class BrainGamesPage implements OnInit {
     this.isPatientMode = !this.isPatientMode;
     localStorage.setItem('patientMode', this.isPatientMode.toString());
     
-    // Navigate to home page when switching to patient mode
+    
     if (this.isPatientMode) {
       this.router.navigate(['/home']);
     }
     
-    // Dispatch event to notify other components
+    
     window.dispatchEvent(new CustomEvent('patientModeChanged', { 
       detail: { isPatientMode: this.isPatientMode } 
     }));

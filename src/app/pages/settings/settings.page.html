@@ -12,7 +12,7 @@
 <ion-content class="lavender-content">
   <div class="lavender-container">
     
-    <!-- Account Security Card -->
+    
     <div class="cute-card security-card">
       <div class="card-header" (click)="toggleSection('security')">
         <div class="header-content">
@@ -67,7 +67,7 @@
       </div>
     </div>
 
-    <!-- Caregiver Password Card -->
+    
     <div class="cute-card password-card">
       <div class="card-header" (click)="toggleSection('password')">
         <div class="header-content">
@@ -89,7 +89,7 @@
       
       <div class="section-content" *ngIf="expandedSections['password']">
         <div class="password-section">
-          <!-- Current Password Display (only if password exists) -->
+          
           <div class="current-password-display" *ngIf="hasPin">
             <div class="password-info">
               <span class="password-label">Current Password:</span>
@@ -100,7 +100,7 @@
             </div>
           </div>
           
-          <!-- Action Buttons (when not editing) -->
+          
           <div class="password-actions" *ngIf="!isEditingPassword">
             <ion-button expand="block" (click)="startPasswordEdit()" class="primary-btn">
               <ion-icon name="create-outline" slot="start"></ion-icon>
@@ -119,7 +119,7 @@
             </ion-button>
           </div>
           
-          <!-- Password Form (only when editing) -->
+          
           <form (ngSubmit)="savePin()" #pinForm="ngForm" class="password-form" *ngIf="isEditingPassword">
             <div class="form-field" *ngIf="hasPin">
               <ion-label>Current Password</ion-label>
@@ -200,7 +200,7 @@
       </div>
     </div>
 
-    <!-- QR Code Card -->
+    
     <div class="cute-card qr-card">
       <div class="card-header" (click)="toggleSection('qr')">
         <div class="header-content">
@@ -252,7 +252,7 @@
       </div>
     </div>
 
-    <!-- Trusted Contacts Card -->
+    
     <div class="cute-card contacts-card">
       <div class="card-header" (click)="toggleSection('contacts')">
         <div class="header-content">
@@ -299,7 +299,7 @@
             </form>
           </div>
           
-          <!-- Trusted Contacts List -->
+          
           <div class="contacts-list" *ngIf="trustedContacts.length > 0">
             <h4>Trusted Contacts</h4>
             <div class="contact-item" *ngFor="let contact of trustedContacts">
@@ -320,7 +320,7 @@
       </div>
     </div>
 
-    <!-- More Options Section (No Card) -->
+    
     <div class="options-section">
       <div class="option-item" (click)="clearAllData()">
         <div class="option-icon warning">
@@ -348,7 +348,7 @@
   </div>
 </ion-content>
 
-<!-- Lavender Bottom Navigation -->
+
 <div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
   <div class="nav-container">
     

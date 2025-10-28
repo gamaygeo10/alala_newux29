@@ -9,6 +9,78 @@
   position: relative;
   overflow-x: hidden;
 
+  .lavender-container {
+    padding: 16px;
+  }
+
+  .welcome-section {
+    flex-shrink: 0;
+    
+    .welcome-content {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+    }
+    
+    .welcome-icon {
+      background: linear-gradient(135deg, #794494, #794494);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+      
+      ion-icon {
+        color: white;
+        font-size: 24px;
+      }
+    }
+    
+    .welcome-text {
+      flex: 1;
+      min-width: 0;
+      
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2d1b69;
+        margin: 0 0 4px 0;
+        line-height: 1.2;
+      }
+      
+      p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0; 
+        font-weight: 500;
+      }
+    }
+    
+    .settings-btn {
+      --color: #794494;
+      --background: rgba(121, 68, 148, 0.1);
+      --border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      flex-shrink: 0;
+      margin: 0;
+      
+      ion-icon {
+        font-size: 24px;
+        color: #794494;
+      }
+    }
+  }
+
   .header-title {
     font-family: 'Inter', sans-serif;
     font-weight: 700;
@@ -18,7 +90,6 @@
     z-index: 10;
   }
 
-  // Enhanced period selector - nicer and mobile responsive
   .period-selector {
     padding: 16px 20px;
     margin-bottom: 20px;
@@ -27,9 +98,9 @@
 
     ion-segment {
       --background: white;
-      border: 2px solid rgba(139, 92, 246, 0.1);
+      border: 2px solid rgba(121, 68, 148, 0.1);
       border-radius: 20px;
-      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+      box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
       padding: 4px;
       overflow: hidden;
 
@@ -50,22 +121,20 @@
         min-width: 0;
 
         &.segment-button-checked {
-          background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+          background: linear-gradient(135deg, #794494, #794494);
           color: white !important;
           transform: scale(1.02);
-          box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+          box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
           
           ion-label {
             color: white !important;
             font-weight: 700;
           }
           
-          // Force white text color with higher specificity
           &, * {
             color: white !important;
           }
           
-          // Override any inherited colors
           ion-label, span, div {
             color: white !important;
           }
@@ -83,11 +152,11 @@
         }
 
         &:hover:not(.segment-button-checked) {
-          background: rgba(139, 92, 246, 0.05);
-          color: #8b5cf6;
+          background: rgba(121, 68, 148, 0.05);
+          color: #794494;
           
           ion-label {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
 
@@ -111,11 +180,10 @@
     }
   }
 
-  // Custom date range styling
   .custom-range {
     padding: 0 20px 20px;
     position: relative;
-    z-index: 100; // Increased z-index to appear above stats
+    z-index: 100;
 
     .custom-range-header {
       text-align: center;
@@ -134,7 +202,7 @@
         
         ion-icon {
           font-size: 18px;
-          color: #8b5cf6;
+          color: #794494;
         }
       }
 
@@ -148,18 +216,18 @@
     // Date range dropdown
     .date-range-dropdown {
       background: white;
-      border: 2px solid rgba(139, 92, 246, 0.1);
+      border: 2px solid rgba(121, 68, 148, 0.1);
       border-radius: 16px;
       padding: 0;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+      box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
       position: relative;
       z-index: 101; // Higher z-index for dropdown
 
       &:hover {
-        border-color: #8b5cf6;
-        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+        border-color: #794494;
+        box-shadow: 0 8px 24px rgba(121, 68, 148, 0.2);
       }
 
       .dropdown-content {
@@ -202,7 +270,7 @@
       transform: translate(-50%, -50%);
       background: white;
       border-radius: 16px;
-      box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2);
+      box-shadow: 0 15px 30px rgba(121, 68, 148, 0.2);
       z-index: 1000;
       max-width: 350px;
       width: 85%;
@@ -220,8 +288,8 @@
         justify-content: space-between;
         align-items: center;
         padding: 16px 20px 12px;
-        background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
-        border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        background: linear-gradient(135deg, #794494 0%, #794494 100%);
+        border-bottom: 1px solid rgba(121, 68, 148, 0.1);
 
         .header-content {
           h3 {
@@ -321,11 +389,11 @@
             left: 8px;
             right: 8px;
             height: 20px;
-            background: rgba(139, 92, 246, 0.08);
+            background: rgba(121, 68, 148, 0.08);
             border-radius: 4px;
             transform: translateY(-50%);
             pointer-events: none;
-            border: 1px solid rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(121, 68, 148, 0.15);
             z-index: 1;
           }
 
@@ -387,16 +455,16 @@
             margin: 1px 0;
 
             &:hover {
-              background: rgba(139, 92, 246, 0.05);
-              color: #8b5cf6;
+              background: rgba(121, 68, 148, 0.05);
+              color: #794494;
             }
 
             &.selected {
-              color: #8b5cf6;
+              color: #794494;
               font-weight: 600;
-              background: rgba(139, 92, 246, 0.08);
+              background: rgba(121, 68, 148, 0.08);
               transform: scale(1.01);
-              border: 1px solid rgba(139, 92, 246, 0.2);
+              border: 1px solid rgba(121, 68, 148, 0.2);
             }
 
             @media (max-width: 480px) {
@@ -448,11 +516,11 @@
 
         ion-icon {
           font-size: 16px;
-          color: #8b5cf6;
+          color: #794494;
           background: #f8fafc;
           border-radius: 50%;
           padding: 6px;
-          box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+          box-shadow: 0 2px 8px rgba(121, 68, 148, 0.2);
         }
 
         @media (max-width: 480px) {
@@ -471,7 +539,7 @@
         gap: 12px;
         padding: 12px 16px 16px;
         background: #f8fafc;
-        border-top: 1px solid rgba(139, 92, 246, 0.1);
+        border-top: 1px solid rgba(121, 68, 148, 0.1);
 
         .cancel-btn {
           --color: #6b7280;
@@ -489,14 +557,14 @@
           transition: all 0.2s ease;
 
           &:hover {
-            --color: #8b5cf6;
-            --border-color: #8b5cf6;
-            --background: rgba(139, 92, 246, 0.05);
+            --color: #794494;
+            --border-color: #794494;
+            --background: rgba(121, 68, 148, 0.05);
           }
         }
 
         .apply-btn {
-          --background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+          --background: linear-gradient(135deg, #794494 0%, #794494 100%);
           --color: white;
           --border-radius: 8px;
           --padding-start: 16px;
@@ -507,13 +575,13 @@
           font-weight: 700;
           font-size: 13px;
           min-width: 90px;
-          box-shadow: 0 3px 8px rgba(139, 92, 246, 0.3);
+          box-shadow: 0 3px 8px rgba(121, 68, 148, 0.3);
           transition: all 0.2s ease;
 
           &:hover {
-            --background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+            --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+            box-shadow: 0 4px 12px rgba(121, 68, 148, 0.4);
           }
         }
 
@@ -538,7 +606,7 @@
   // Clean stats grid - matching home page style
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+    grid-template-columns: repeat(4, 1fr); 
     gap: 12px;
     margin: 0 20px 30px 20px;
     position: relative;
@@ -559,7 +627,7 @@
 
   .stat-card {
     background: white;
-    border: 2px solid rgba(139, 92, 246, 0.1);
+    border: 2px solid rgba(121, 68, 148, 0.1);
     border-radius: 16px;
     padding: 16px 12px;
     display: flex;
@@ -568,14 +636,14 @@
     text-align: center;
     position: relative;
     transition: all 0.3s ease;
-    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+    box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
     min-width: 0;
     overflow: hidden;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
-      border-color: #8b5cf6;
+      box-shadow: 0 8px 24px rgba(121, 68, 148, 0.2);
+      border-color: #794494;
     }
 
     .stat-icon {
@@ -626,7 +694,7 @@
     }
 
     &.cards .stat-icon {
-      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(135deg, #794494, #794494);
     }
 
     &.skipped .stat-icon {
@@ -657,17 +725,17 @@
 
       ion-icon {
         font-size: 18px;
-        color: #8b5cf6;
+        color: #794494;
       }
     }
   }
 
   .chart-section {
     background: white;
-    border: 2px solid rgba(139, 92, 246, 0.1);
+    border: 2px solid rgba(121, 68, 148, 0.1);
     border-radius: 20px;
     padding: 24px;
-    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+    box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
 
     .chart-container {
       height: 300px;
@@ -845,7 +913,7 @@
         
         ion-icon {
           font-size: 18px;
-          color: #8b5cf6;
+          color: #794494;
         }
         
         @media (max-width: 768px) {
@@ -881,8 +949,8 @@
     border-radius: 24px;
     padding: 0;
     text-align: center;
-    box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
-    border: 2px solid rgba(139, 92, 246, 0.1);
+    box-shadow: 0 12px 40px rgba(121, 68, 148, 0.15);
+    border: 2px solid rgba(121, 68, 148, 0.1);
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -930,7 +998,7 @@
     content: '';
     position: absolute;
     inset: -2px;
-    background: linear-gradient(135deg, #8b5cf6, #a78bfa, #c4b5fd);
+    background: linear-gradient(135deg, #794494, #794494, #794494);
     border-radius: 24px;
     opacity: 0;
     z-index: -1;
@@ -941,8 +1009,8 @@
   .category-performance-card:hover,
   .recent-sessions-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
-    border-color: #8b5cf6;
+    box-shadow: 0 20px 50px rgba(121, 68, 148, 0.25);
+    border-color: #794494;
   }
 
   .category-performance-card:hover::before,
@@ -954,7 +1022,7 @@
   .recent-sessions-card .card-glow {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+    background: linear-gradient(135deg, transparent, rgba(121, 68, 148, 0.1), transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
@@ -975,8 +1043,8 @@
     
     ion-icon {
       font-size: 64px;
-      color: #8b5cf6;
-      filter: drop-shadow(0 6px 16px rgba(139, 92, 246, 0.3));
+      color: #794494;
+      filter: drop-shadow(0 6px 16px rgba(121, 68, 148, 0.3));
     }
     
     @media (max-width: 768px) {
@@ -1038,7 +1106,7 @@
 
   .category-performance-card .play-button,
   .recent-sessions-card .play-button {
-    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    background: linear-gradient(135deg, #794494, #794494);
     color: white;
     padding: 16px 28px;
     border-radius: 32px;
@@ -1050,7 +1118,7 @@
     justify-content: center;
     gap: 8px;
     margin-top: auto;
-    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 8px 24px rgba(121, 68, 148, 0.3);
     transition: all 0.3s ease;
     border: none;
     cursor: pointer;
@@ -1086,8 +1154,8 @@
   .category-performance-card:hover .play-button,
   .recent-sessions-card:hover .play-button {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(139, 92, 246, 0.4);
-    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    box-shadow: 0 12px 32px rgba(121, 68, 148, 0.4);
+    background: linear-gradient(135deg, #794494, #794494);
   }
 
   .session-item {
@@ -1420,12 +1488,12 @@
   }
 }
 
-/* ==== Header (matching Home header) ==== */
+
 .app-header ion-toolbar {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c4b5fd 100%);
+  --background: linear-gradient(135deg, #794494 0%, #794494 50%, #794494 100%);
   --color: white;
   --border-width: 0;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 20px rgba(121, 68, 148, 0.3);
   padding: 0 8px;
 }
 .app-title {
@@ -1456,10 +1524,10 @@
 }
 .icon-btn ion-icon { font-size: 20px; }
 
-/* Add bottom padding so content isn't hidden behind footer */
+
 .progress-screen { padding-bottom: 140px; }
 
-/* ==== Footer (matching header gradient) ==== */
+
 .tab-footer {
   position: fixed; bottom: 0; left: 0; right: 0;
   background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
@@ -1512,7 +1580,7 @@
 }
 .tab-footer .tab-item.active:not(.center-home) span { color: #334155; }
 
-/* Center home circle */
+
 .tab-footer .tab-item.center-home .home-circle {
   width: 68px; height: 68px;
   background: linear-gradient(135deg, #667eea 0%, #e0ccf4 50%, #f093fb 100%);
@@ -1525,7 +1593,7 @@
 
 // Animations removed
 
-/* Mobile tweaks for custom date range */
+
 @media (max-width: 480px) {
   .progress-screen { 
     padding-bottom: 150px; 
@@ -1633,13 +1701,13 @@
   }
 }
 
-/* Caregiver Bottom Navigation */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -1679,7 +1747,7 @@
           animation: glow 2s ease-in-out infinite alternate;
           
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }
@@ -1781,13 +1849,13 @@
   }
 }
 
-/* Patient Mode Bottom Navigation */
+
 .patient-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;

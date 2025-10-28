@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
 
-/* ===== Header ===== */
+
 ion-header ion-toolbar {
   --background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
   --color: #1e293b;
@@ -22,7 +22,7 @@ ion-header ion-title {
   color: #1e293b;
 }
 
-/* ===== Background ===== */
+
 .category-performance-screen {
   --ion-background-color: transparent;
   background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
@@ -59,9 +59,7 @@ ion-header ion-title {
   }
 }
 
-/* =========================================================
-   FLOATING DECOR
-   ========================================================= */
+
 .floating-elements {
   pointer-events: none;
   opacity: .15;
@@ -82,9 +80,7 @@ ion-header ion-title {
 .floating-elements .emoji-3 { top: 60%; left: 5%; }
 .floating-elements .emoji-4 { top: 70%; right: 10%; }
 
-/* =========================================================
-   LOADING STATE
-   ========================================================= */
+
 .loading-container {
   display: flex;
   flex-direction: column;
@@ -105,9 +101,7 @@ ion-header ion-title {
   margin: 0;
 }
 
-/* =========================================================
-   SECTIONS & HEADERS
-   ========================================================= */
+
 .game-section {
   margin: 25px 0;
   padding: 0 10px;
@@ -136,7 +130,7 @@ ion-header ion-title {
     text-shadow: 0 2px 10px rgba(0,0,0,.1);
 
     &::after { 
-      content: '✨'; 
+      content: ''; 
       font-size: 16px; 
       animation: sparkle 2s ease-in-out infinite; 
     }
@@ -151,9 +145,7 @@ ion-header ion-title {
   }
 }
 
-/* =========================================================
-   CATEGORY GRID & CARDS
-   ========================================================= */
+
 .category-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -231,9 +223,7 @@ ion-header ion-title {
   }
 }
 
-/* =========================================================
-   GENERIC / GLOBAL
-   ========================================================= */
+
 ion-content { 
   --padding-bottom: 100px; 
   --overflow: auto; 
@@ -244,16 +234,14 @@ ion-content {
   overflow-x: visible; 
 }
 
-/* Focus rings */
+
 .category-card:focus-visible {
   outline: 3px solid #8b9dc3;
   outline-offset: 3px;
   border-radius: 16px;
 }
 
-/* =========================================================
-   ANIMATIONS
-   ========================================================= */
+
 @keyframes slideInLeft {
   from {
     opacity: 0;
@@ -270,9 +258,7 @@ ion-content {
   50% { opacity: 0.7; transform: scale(1.2); }
 }
 
-/* =========================================================
-   ACCESSIBILITY: REDUCED MOTION
-   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .floating-elements *, 
   .category-card,
@@ -281,9 +267,7 @@ ion-content {
   }
 }
 
-/* =========================================================
-   MOBILE TUNING
-   ========================================================= */
+
 @media (max-width: 480px) {
   .category-performance-screen { 
     padding: 8px; 
@@ -314,9 +298,7 @@ ion-content {
   }
 }
 
-/* =========================================================
-   EXTRA-SMALL
-   ========================================================= */
+
 @media (max-width: 360px) {
   .category-performance-screen { 
     padding: 6px; 

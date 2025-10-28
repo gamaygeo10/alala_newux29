@@ -61,17 +61,17 @@ export class FirebaseTestComponent {
     this.connectionStatus = null;
     
     try {
-      // Test if Firebase services are available
+      
       const currentUser = this.firebaseService.getCurrentUser();
       
       this.connectionStatus = {
         success: true,
-        message: `✅ Firebase connection successful! Current user: ${currentUser ? currentUser.email : 'Not logged in'}`
+        message: ` Firebase connection successful! Current user: ${currentUser ? currentUser.email : 'Not logged in'}`
       };
     } catch (error: any) {
       this.connectionStatus = {
         success: false,
-        message: `❌ Firebase connection failed: ${error.message}`
+        message: ` Firebase connection failed: ${error.message}`
       };
     } finally {
       this.testing = false;
@@ -82,7 +82,7 @@ export class FirebaseTestComponent {
     if (!this.testEmail || !this.testPassword) {
       this.authResult = {
         success: false,
-        message: '❌ Please enter both email and password'
+        message: ' Please enter both email and password'
       };
       return;
     }
@@ -94,12 +94,12 @@ export class FirebaseTestComponent {
       const user = await this.firebaseService.signup(this.testEmail, this.testPassword, 'Test User');
       this.authResult = {
         success: true,
-        message: `✅ Signup successful! Created user: ${user.email} with nested data structure`
+        message: ` Signup successful! Created user: ${user.email} with nested data structure`
       };
     } catch (error: any) {
       this.authResult = {
         success: false,
-        message: `❌ Signup failed: ${error.message}`
+        message: ` Signup failed: ${error.message}`
       };
     } finally {
       this.testing = false;
@@ -110,7 +110,7 @@ export class FirebaseTestComponent {
     if (!this.testEmail || !this.testPassword) {
       this.authResult = {
         success: false,
-        message: '❌ Please enter both email and password'
+        message: ' Please enter both email and password'
       };
       return;
     }
@@ -122,12 +122,12 @@ export class FirebaseTestComponent {
       const user = await this.firebaseService.login(this.testEmail, this.testPassword);
       this.authResult = {
         success: true,
-        message: `✅ Authentication successful! Logged in as: ${user.email}`
+        message: ` Authentication successful! Logged in as: ${user.email}`
       };
     } catch (error: any) {
       this.authResult = {
         success: false,
-        message: `❌ Authentication failed: ${error.message}`
+        message: ` Authentication failed: ${error.message}`
       };
     } finally {
       this.testing = false;
@@ -149,12 +149,12 @@ export class FirebaseTestComponent {
 
       this.dataResult = {
         success: true,
-        message: '✅ Game session saved to nested structure: users/{uid}/userProgress/stats/gameSessions/'
+        message: ' Game session saved to nested structure: users/{uid}/userProgress/stats/gameSessions/'
       };
     } catch (error: any) {
       this.dataResult = {
         success: false,
-        message: `❌ Failed to save game session: ${error.message}`
+        message: ` Failed to save game session: ${error.message}`
       };
     } finally {
       this.testing = false;
@@ -174,20 +174,20 @@ export class FirebaseTestComponent {
           skippedCards: 5
         },
         categoryStats: [
-          { name: 'People', icon: '👨‍👩‍👧‍👦', accuracy: 85, cardsPlayed: 20, avgTime: 10 },
-          { name: 'Places', icon: '🏠', accuracy: 75, cardsPlayed: 15, avgTime: 14 }
+          { name: 'People', icon: '‍‍‍', accuracy: 85, cardsPlayed: 20, avgTime: 10 },
+          { name: 'Places', icon: '', accuracy: 75, cardsPlayed: 15, avgTime: 14 }
         ],
         lastCalculated: new Date().toISOString()
       });
 
       this.dataResult = {
         success: true,
-        message: '✅ Progress updated in nested structure: users/{uid}/userProgress/stats'
+        message: ' Progress updated in nested structure: users/{uid}/userProgress/stats'
       };
     } catch (error: any) {
       this.dataResult = {
         success: false,
-        message: `❌ Failed to update progress: ${error.message}`
+        message: ` Failed to update progress: ${error.message}`
       };
     } finally {
       this.testing = false;
@@ -206,12 +206,12 @@ export class FirebaseTestComponent {
 
       this.dataResult = {
         success: true,
-        message: `✅ Data loaded successfully! Progress: ${JSON.stringify(progress, null, 2)}, Sessions: ${sessions.length} found`
+        message: ` Data loaded successfully! Progress: ${JSON.stringify(progress, null, 2)}, Sessions: ${sessions.length} found`
       };
     } catch (error: any) {
       this.dataResult = {
         success: false,
-        message: `❌ Failed to load data: ${error.message}`
+        message: ` Failed to load data: ${error.message}`
       };
     } finally {
       this.testing = false;

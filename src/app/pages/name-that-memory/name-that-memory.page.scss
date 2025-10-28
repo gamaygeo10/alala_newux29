@@ -1,26 +1,79 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
 
-/* ===== Header ===== */
-.app-header ion-toolbar {
-  --background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
-  --color: #1e293b;
-  --min-height: 64px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.15);
-  padding: 0 8px;
+.lavender-container {
+  padding: 16px;
+  margin-bottom: 16px;
 }
-.app-title { font-weight: 900; font-size: 20px; letter-spacing: .5px; }
-.mode-toggle {
-  --background: rgba(255,255,255,0.15);
-  --border-radius: 18px;
-  height: 34px; display: flex; align-items: center; gap: 6px;
-  color: #1e293b; padding: 0 10px; font-size: 12px; font-weight: 700;
-}
-.mode-toggle ion-icon { font-size: 16px; }
-.mode-toggle:hover { background: rgba(255,255,255,0.25); }
-.icon-btn { --background: transparent; color: #1e293b; margin-left: 4px; }
-.icon-btn ion-icon { font-size: 22px; }
 
-/* ===== Background (scrollable) ===== */
+.welcome-section {
+  flex-shrink: 0;
+  
+  .welcome-content {
+    background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+    border: 2px solid #ddd6fe;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
+  }
+  
+  .settings-btn {
+    --color: #794494;
+    --background: rgba(121, 68, 148, 0.1);
+    --border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #794494;
+    }
+  }
+}
+
+
 .game-home-screen {
   --ion-background-color: transparent;
   background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
@@ -73,7 +126,7 @@
   50% { transform: translateY(-20px) rotate(180deg); }
 }
 
-/* ===== Progress ===== */
+
 .progress-container {
   margin: 20px 16px;
   .progress-bar {
@@ -85,7 +138,7 @@
   }
 }
 
-/* ===== Empty State ===== */
+
 .empty-state-wrapper {
   display: flex; justify-content: center; align-items: center; min-height: 60vh;
   .empty-state {
@@ -102,12 +155,12 @@
   }
 }
 
-/* ===== Game Container ===== */
+
 .game-container {
   padding: 0 16px; position: relative; z-index: 10;
 }
 
-/* ===== Focus Banner ===== */
+
 .focus-banner {
   background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
   color: white; padding: 16px 24px; border-radius: 16px; text-align: center;
@@ -115,7 +168,7 @@
   box-shadow: 0 4px 16px rgba(201, 168, 246, 0.3);
 }
 
-/* ===== Question Card ===== */
+
 .question-card-wrapper {
   display: flex; justify-content: center; margin-bottom: 32px;
   .question-card {
@@ -136,7 +189,7 @@
   }
 }
 
-/* ===== Options ===== */
+
 .options-container {
   .options-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;
@@ -155,7 +208,7 @@
     .skip-card {
       background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
       color: white; border: none; box-shadow: 0 4px 16px rgba(201, 168, 246, 0.3);
-      grid-column: 1 / -1; /* Span both columns */
+      grid-column: 1 / -1; 
       .skip-content {
         display: flex; align-items: center; justify-content: center; gap: 8px;
         .skip-icon { font-size: 18px; }
@@ -168,7 +221,7 @@
   }
 }
 
-/* ===== Category Picker ===== */
+
 .picker-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center;
@@ -232,7 +285,7 @@
   }
 }
 
-/* ===== Result Modals ===== */
+
 .result-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center;
@@ -246,7 +299,7 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     border: 2px solid rgba(201, 168, 246, 0.2);
     
-    /* Make modal square */
+    
     aspect-ratio: 1;
     width: min(80vw, 80vh);
     height: min(80vw, 80vh);
@@ -289,7 +342,7 @@
   }
 }
 
-/* ===== Responsive ===== */
+
 @media (max-width: 768px) {
   .game-container { padding: 0 12px; }
   .question-card-wrapper .question-card {
@@ -301,7 +354,7 @@
     padding: 24px; 
     margin: 10px;
     
-    /* Responsive square sizing */
+    
     width: min(85vw, 75vh);
     height: min(85vw, 75vh);
     max-width: min(85vw, 75vh);
@@ -319,7 +372,7 @@
   .result-modal { 
     padding: 20px;
     
-    /* Mobile square sizing */
+    
     width: min(90vw, 70vh);
     height: min(90vw, 70vh);
     max-width: min(90vw, 70vh);

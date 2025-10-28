@@ -1,21 +1,24 @@
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- Back button (left) -->
-    <ion-buttons slot="start">
-      <ion-button class="icon-btn back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-
-    <!-- Title (center) -->
-    <ion-title class="app-title">Category Match</ion-title>
-
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="game-home-screen" [fullscreen]="true">
 
-  <!-- Floating Background Elements (same as Home) -->
+  <div class="welcome-section">
+    <div class="welcome-content">
+      <ion-buttons slot="start">
+        <ion-button class="back-btn" fill="clear" (click)="goBack()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <div class="welcome-icon">
+        <ion-icon name="swap-horizontal-outline"></ion-icon>
+      </div>
+      <div class="welcome-text">
+        <h1>Category Match</h1>
+        <p>Sort items by category</p>
+      </div>
+      
+    </div>
+  </div>
+
+  
   <div class="floating-circles">
     <div class="floating-circle circle-1"></div>
     <div class="floating-circle circle-2"></div>
@@ -23,23 +26,33 @@
   </div>
 
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🧠</div>
-    <div class="floating-emoji emoji-2">💭</div>
-    <div class="floating-emoji emoji-3">❤️</div>
-    <div class="floating-emoji emoji-4">🌟</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="swap-horizontal-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="trophy-outline"></ion-icon>
+    </div>
   </div>
 
-  <!-- Progress (silent) -->
+  
   <div class="progress-container" *ngIf="totalQuestions > 0">
     <div class="progress-bar" role="progressbar" [attr.aria-valuenow]="progressPct" aria-valuemin="0" aria-valuemax="100">
       <div class="progress-fill" [style.width.%]="progressPct"></div>
     </div>
   </div>
 
-  <!-- Empty -->
+  
   <div *ngIf="gameCards.length === 0" class="empty-state-wrapper">
     <div class="empty-state">
-      <div class="empty-icon">🧠</div>
+      <div class="empty-icon">
+        <ion-icon name="swap-horizontal-outline"></ion-icon>
+      </div>
       <h2>No Cards Yet</h2>
       <p class="empty-message">Add People, Places, or Objects to start.</p>
       <ion-button color="primary" routerLink="/home" expand="block" class="glow-button">
@@ -49,15 +62,15 @@
     </div>
   </div>
 
-  <!-- Game -->
+  
   <div *ngIf="gameCards.length > 0" class="game-container">
 
-    <!-- Gentle instruction -->
+    
     <div class="focus-banner" aria-hidden="true">
       Choose the correct category
     </div>
 
-    <!-- Current Card -->
+    
     <div class="question-card-wrapper" *ngIf="currentCard">
       <div class="question-card">
         <div class="image-container">
@@ -72,7 +85,7 @@
       </div>
     </div>
 
-    <!-- Options + Skip -->
+    
     <div class="options-container" *ngIf="!showResult && currentCard && !showGameComplete">
       <div class="options-grid">
         <button
@@ -102,12 +115,12 @@
   </div>
 </ion-content>
 
-<!-- Result per-question (white, fixed size, purple border) -->
+
 <div *ngIf="showResult" class="result-overlay" role="dialog" aria-modal="true">
   <div class="result-modal result-modal--light">
     <div class="result-icon" [class.correct]="isCorrect">
-      <span *ngIf="isCorrect">✅</span>
-      <span *ngIf="!isCorrect">💙</span>
+      <span *ngIf="isCorrect"></span>
+      <span *ngIf="!isCorrect"></span>
     </div>
 
     <h2 *ngIf="isCorrect" class="result-title">You recognized that perfectly!</h2>
@@ -123,7 +136,7 @@
   </div>
 </div>
 
-<!-- Game Complete (white, fixed size, gradient buttons) -->
+
 <div *ngIf="showGameComplete" class="result-overlay" role="dialog" aria-modal="true">
   <div class="result-modal result-modal--light">
     <div class="result-medallion result-medallion--light">

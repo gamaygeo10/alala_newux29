@@ -17,15 +17,15 @@ export class SettingsPage implements OnInit {
   showQRCode = false;
   isPatientMode: boolean = false;
 
-  // === Security code (alphanumeric, no vowels/Y, unique locally) ===
+  
   securityCode = '';
   private USED_CODES_KEY = 'alala_used_security_codes_v1';
   private readonly CODE_LEN = 24;
-  // No vowels (A,E,I,O,U) and no Y => prevents real words.
-  // Also remove 0/1/O/I for readability.
+  
+  
   private readonly ALPHABET = '23456789BCDFGHJKLMNPQRSTVWXZ';
 
-  // Caregiver password state
+  
   hasPin = false;
   maskedPin = '—';
   revealedPin = '';
@@ -35,13 +35,13 @@ export class SettingsPage implements OnInit {
 
   saving = false;
 
-  // Form model (pin)
+  
   form = { currentPin: '', newPin: '', confirmPin: '' };
   showCurrent = false;
   showNew = false;
   showConfirm = false;
 
-  // Inline edit states
+  
   isEditingName = false;
   isEditingEmail = false;
   nameDraft = '';
@@ -49,17 +49,17 @@ export class SettingsPage implements OnInit {
   savingName = false;
   savingEmail = false;
 
-  // Photo inputs
+  
   @ViewChild('cameraInput') cameraInput!: ElementRef<HTMLInputElement>;
   @ViewChild('galleryInput') galleryInput!: ElementRef<HTMLInputElement>;
 
-  // Trusted contacts
+  
   trustedContacts: any[] = [];
   contactSecurityCode = '';
   isScanning = false;
   isAddingContact = false;
 
-  // Dropdown sections state
+  
   expandedSections: { [key: string]: boolean } = {
     security: false,
     password: false,
@@ -90,11 +90,11 @@ export class SettingsPage implements OnInit {
         const data = await this.firebaseService.getUserData(user.uid);
         this.userData = data || {};
         
-        // Use Firebase security code if available, otherwise use UID as security code
+        
         if (this.userData?.securityCode) {
           this.securityCode = String(this.userData.securityCode);
         } else {
-          // Use UID as the security code for caregiver linking
+          
           this.securityCode = user.uid;
           this.userData.securityCode = user.uid;
         }
@@ -103,7 +103,7 @@ export class SettingsPage implements OnInit {
         return;
       }
     } catch {}
-    // fallback to legacy local
+    
     this.loadUserData();
     if (this.userData?.securityCode) {
       this.securityCode = String(this.userData.securityCode);
@@ -113,7 +113,7 @@ export class SettingsPage implements OnInit {
     this.generateQRData();
   }
 
-  /* ---------- Profile data ---------- */
+  
 
   loadUserData() {
     const stored = localStorage.getItem('userData');
@@ -126,7 +126,7 @@ export class SettingsPage implements OnInit {
       appName: 'ALALA',
       name: this.userData.name || '',
       email: this.userData.email || '',
-      sec: this.securityCode          // include code in QR payload
+      sec: this.securityCode          
     };
     this.qrCodeData = JSON.stringify(patientProfile);
     try {
@@ -140,7 +140,7 @@ export class SettingsPage implements OnInit {
     }
   }
 
-  /* ---------- Security code (alphanumeric, no words) ---------- */
+  
 
   private async ensureSecurityCode() {
     const validRe = new RegExp(`^[${this.ALPHABET}]{${this.CODE_LEN}}$`);
@@ -152,7 +152,7 @@ export class SettingsPage implements OnInit {
       return;
     }
 
-    // Generate new security code and save to Firebase
+    
     let code = '';
     const used = this._getUsedCodes();
     do {
@@ -162,7 +162,7 @@ export class SettingsPage implements OnInit {
     this.securityCode = code;
     this.userData = { ...(this.userData || {}), securityCode: code };
     
-    // Save to Firebase
+    
     try {
       const currentUser = this.firebaseService.getCurrentUser();
       if (currentUser) {
@@ -178,12 +178,12 @@ export class SettingsPage implements OnInit {
   }
 
   private secureRandomFromAlphabet(len: number, alphabet: string): string {
-    // Rejection sampling to avoid modulo bias
+    
     const out: string[] = [];
     const n = alphabet.length;
-    const maxUnbiased = Math.floor(256 / n) * n; // highest multiple of n < 256
+    const maxUnbiased = Math.floor(256 / n) * n; 
 
-    const buf = new Uint8Array(len * 2); // overshoot buffer
+    const buf = new Uint8Array(len * 2); 
     while (out.length < len) {
       crypto.getRandomValues(buf);
       for (let i = 0; i < buf.length && out.length < len; i++) {
@@ -219,7 +219,7 @@ export class SettingsPage implements OnInit {
       .catch(() => {});
   }
 
-  /* ---------- Avatar: camera/gallery ---------- */
+  
 
   async openPhotoSheet() {
     const sheet = await this.actionSheetCtrl.create({
@@ -260,7 +260,7 @@ export class SettingsPage implements OnInit {
     });
   }
 
-  /* ---------- Inline Name edit ---------- */
+  
 
   beginNameEdit() {
     if (this.isEditingName) return;
@@ -288,7 +288,7 @@ export class SettingsPage implements OnInit {
     this.nameDraft = '';
   }
 
-  /* ---------- Inline Email edit ---------- */
+  
 
   beginEmailEdit() {
     if (this.isEditingEmail) return;
@@ -321,7 +321,7 @@ export class SettingsPage implements OnInit {
     this.emailDraft = '';
   }
 
-  /* ---------- Caregiver PIN ---------- */
+  
 
   async loadPinState() {
     try {
@@ -393,12 +393,12 @@ export class SettingsPage implements OnInit {
         this.saving = false; return;
       }
 
-      // Save to Firebase per account
+      
       await this.firebaseService.setCaregiverPassword(currentUser.uid, this.form.newPin);
       
       this.form = { currentPin: '', newPin: '', confirmPin: '' };
       this.showCurrent = this.showNew = this.showConfirm = false;
-      this.isEditingPassword = false; // Close editing mode
+      this.isEditingPassword = false; 
 
       this.loadPinState();
       await this.toast(savedPin ? 'Password updated' : 'Password set', 'success');
@@ -459,7 +459,7 @@ export class SettingsPage implements OnInit {
     this.showMasked = !this.showMasked;
   }
 
-  /* ---------- Misc ---------- */
+  
 
   toggleQRCode() { this.showQRCode = !this.showQRCode; }
 
@@ -485,7 +485,7 @@ export class SettingsPage implements OnInit {
             localStorage.removeItem('placesCards');
             localStorage.removeItem('objectsCards');
             localStorage.removeItem('gameSessions');
-            localStorage.removeItem('patientDetails'); // Clear patient details
+            localStorage.removeItem('patientDetails'); 
             await this.toast('All data cleared', 'success');
           }
         }
@@ -499,7 +499,7 @@ export class SettingsPage implements OnInit {
     await t.present();
   }
 
-  /* ---------- Trusted Contacts ---------- */
+  
 
   loadTrustedContacts() {
     try {
@@ -522,7 +522,7 @@ export class SettingsPage implements OnInit {
   async scanQRCode() {
     this.isScanning = true;
     try {
-      // For now, show an alert since we don't have camera permissions set up
+      
       const alert = await this.alertCtrl.create({
         header: 'QR Code Scanner',
         message: 'QR code scanning will be available in a future update. For now, please use the security code option.',
@@ -545,19 +545,19 @@ export class SettingsPage implements OnInit {
 
     this.isAddingContact = true;
     try {
-      // Check if contact already exists
+      
       const existingContact = this.trustedContacts.find(c => c.securityCode === this.contactSecurityCode);
       if (existingContact) {
         await this.toast('This contact is already added', 'warning');
         return;
       }
 
-      // Generate sequential family name (FAMILY 1, FAMILY 2, etc.)
+      
       const familyNumber = this.trustedContacts.length + 1;
       const familyName = `FAMILY ${familyNumber}`;
 
-      // Simulate looking up the contact by security code
-      // In a real app, this would make an API call to find the user by their security code
+      
+      
       const mockContact = {
         id: Date.now().toString(),
         name: familyName,
@@ -598,7 +598,7 @@ export class SettingsPage implements OnInit {
           role: 'destructive',
           handler: () => {
             this.trustedContacts = this.trustedContacts.filter(c => c.id !== contactId);
-            // Renumber remaining contacts to maintain sequential order
+            
             this.renumberFamilyContacts();
             this.saveTrustedContacts();
             this.toast(`${familyName} removed`, 'success');
@@ -610,7 +610,7 @@ export class SettingsPage implements OnInit {
   }
 
   private renumberFamilyContacts() {
-    // Renumber all contacts to maintain FAMILY 1, FAMILY 2, etc. sequence
+    
     this.trustedContacts.forEach((contact, index) => {
       const newFamilyNumber = index + 1;
       contact.name = `FAMILY ${newFamilyNumber}`;
@@ -631,12 +631,12 @@ export class SettingsPage implements OnInit {
   onPatientModeToggle() {
     this.isPatientMode = !this.isPatientMode;
     localStorage.setItem('patientMode', this.isPatientMode.toString());
-    console.log('Patient mode toggled:', this.isPatientMode);
+    
   }
 
   startPasswordEdit() {
     this.isEditingPassword = true;
-    // Clear form when starting to edit
+    
     this.form = {
       currentPin: '',
       newPin: '',
@@ -646,7 +646,7 @@ export class SettingsPage implements OnInit {
 
   cancelPasswordEdit() {
     this.isEditingPassword = false;
-    // Clear form when canceling
+    
     this.form = {
       currentPin: '',
       newPin: '',
@@ -655,19 +655,19 @@ export class SettingsPage implements OnInit {
   }
 
   private checkPatientMode() {
-    // Check if we're in patient mode
+    
     const patientMode = localStorage.getItem('patientMode');
     this.isPatientMode = patientMode === 'true';
   }
 
-  // Dropdown functionality
+  
   toggleSection(section: string) {
     this.expandedSections[section] = !this.expandedSections[section];
   }
 
-  // New security methods
+  
   changePassword() {
-    // Navigate to password change page or show modal
+    
     this.toast('Password change feature coming soon!', 'primary');
   }
 

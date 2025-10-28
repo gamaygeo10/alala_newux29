@@ -12,16 +12,16 @@
 <ion-content class="recent-sessions-screen" fullscreen>
   <div class="header-spacer"></div>
   
-  <!-- Loading State -->
+  
   <div *ngIf="isLoading" class="loading-container">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Loading session history...</p>
   </div>
 
-  <!-- Recent Sessions Section -->
+  
   <div class="game-section" *ngIf="!isLoading">
     <div class="section-header-text">
-      <h2>📅 Recent Sessions</h2>
+      <h2> Recent Sessions</h2>
       <p>Your latest activity and performance</p>
     </div>
 
@@ -58,12 +58,20 @@
     </div>
   </div>
 
-  <!-- Floating decorative elements -->
+  
   <div class="floating-elements">
-    <div class="floating-emoji emoji-1">🌟</div>
-    <div class="floating-emoji emoji-2">💫</div>
-    <div class="floating-emoji emoji-3">✨</div>
-    <div class="floating-emoji emoji-4">🎈</div>
+    <div class="floating-emoji emoji-1">
+      <ion-icon name="time-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-2">
+      <ion-icon name="calendar-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-3">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
+    <div class="floating-emoji emoji-4">
+      <ion-icon name="trophy-outline"></ion-icon>
+    </div>
   </div>
 </ion-content>
 

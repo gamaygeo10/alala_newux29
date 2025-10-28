@@ -26,8 +26,8 @@ export class MemoryMatchingPage implements OnInit {
   gameStarted: boolean = false;
   gameCompleted: boolean = false;
 
-  // Card emojis for matching
-  cardEmojis = ['🐶', '🐱', '🐰', '🦋', '🌸', '🍎'];
+  
+  cardEmojis = ['', '', '', '', '', ''];
 
   constructor(private router: Router, private firebaseService: FirebaseService) { }
 
@@ -39,7 +39,7 @@ export class MemoryMatchingPage implements OnInit {
     this.cards = [];
     const emojis = this.cardEmojis.slice(0, this.totalPairs);
     
-    // Create pairs
+    
     emojis.forEach((emoji, index) => {
       this.cards.push({
         emoji: emoji,
@@ -55,7 +55,7 @@ export class MemoryMatchingPage implements OnInit {
       });
     });
 
-    // Shuffle cards
+    
     this.shuffleCards();
   }
 
@@ -93,7 +93,7 @@ export class MemoryMatchingPage implements OnInit {
     const secondCard = this.cards[secondIndex];
 
     if (firstCard.emoji === secondCard.emoji) {
-      // Match found!
+      
       setTimeout(() => {
         firstCard.isMatched = true;
         secondCard.isMatched = true;
@@ -107,7 +107,7 @@ export class MemoryMatchingPage implements OnInit {
         }
       }, 500);
     } else {
-      // No match
+      
       setTimeout(() => {
         firstCard.isFlipped = false;
         secondCard.isFlipped = false;
@@ -117,24 +117,24 @@ export class MemoryMatchingPage implements OnInit {
   }
 
   async calculateFinalScore() {
-    // Bonus points for fewer moves
+    
     const efficiency = Math.max(0, 50 - this.moves);
     this.score += efficiency * 10;
 
-    // Save session data to Firebase
+    
     const sessionData = {
       category: 'memory-matching',
       totalQuestions: this.totalPairs,
       correctAnswers: this.matchedPairs,
-      skipped: 0, // Memory matching doesn't have skip functionality
-      totalTime: 0, // You may want to add time tracking
+      skipped: 0, 
+      totalTime: 0, 
       timestamp: Date.now()
     };
 
-    // Save to Firebase using the progress page helper
+    
     try {
       await ProgressPage.saveGameSession(this.firebaseService, sessionData);
-      console.log('Memory Matching session saved to Firebase');
+      
     } catch (error) {
       console.error('Error saving Memory Matching session:', error);
     }

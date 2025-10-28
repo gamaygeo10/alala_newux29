@@ -14,18 +14,18 @@ import type { Unsubscribe } from '@firebase/firestore';
 export class HomePage implements OnInit, OnDestroy {
   isPatientMode = false;
 
-  // profile values shown in the header
+  
   userPhoto = '';
   userName = '';
 
-  // Today's progress stats
+  
   todayStats = {
     accuracy: 0,
     cardsToday: 0,
     avgTime: 0
   };
 
-  // listeners
+  
   private profileListener?: (e: any) => void;
   private sessionsUnsub?: Unsubscribe;
 
@@ -44,13 +44,12 @@ export class HomePage implements OnInit, OnDestroy {
     this.loadTodayStats();
     this.attachRealtimeToday();
 
-    // Update Home immediately when Settings saves profile
+    
     this.profileListener = () => this.loadUserProfile();
     window.addEventListener('user-profile-updated', this.profileListener);
     
-    // Listen for user login events to refresh data
+    
     window.addEventListener('user-logged-in', (e: any) => {
-      console.log('Home page: User logged in event received', e.detail);
       this.loadUserProfile();
       this.loadTodayStats();
     });
@@ -64,23 +63,22 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter() {
-    // Refresh today's stats when user returns to home page
+    
     this.loadTodayStats();
-    // Also refresh user profile in case it was updated elsewhere
+    
     this.loadUserProfile();
   }
 
   async loadTodayStats() {
     try {
-      // Check if user is authenticated
+      
       const currentUser = this.firebaseService.getCurrentUser();
       if (!currentUser) {
-        console.log('📊 User not authenticated, showing empty stats');
         this.todayStats = { accuracy: 0, cardsToday: 0, avgTime: 0 };
         return;
       }
 
-      // Get today's sessions
+      
       const todaySessions = await this.getTodaySessions();
 
       if (todaySessions.length === 0) {
@@ -88,7 +86,7 @@ export class HomePage implements OnInit, OnDestroy {
         return;
       }
 
-      // Calculate today's stats
+      
       const totalQuestions = todaySessions.reduce((sum: number, s: any) => sum + s.totalQuestions, 0);
       const totalCorrect = todaySessions.reduce((sum: number, s: any) => sum + s.correctAnswers, 0);
       const totalTime = todaySessions.reduce((sum: number, s: any) => sum + s.totalTime, 0);
@@ -99,7 +97,7 @@ export class HomePage implements OnInit, OnDestroy {
         avgTime: totalQuestions > 0 ? Math.round(totalTime / totalQuestions) : 0
       };
 
-      console.log('📊 Today\'s stats loaded:', this.todayStats);
+      
     } catch (error) {
       console.error('Error loading today\'s stats:', error);
       this.todayStats = { accuracy: 0, cardsToday: 0, avgTime: 0 };
@@ -110,7 +108,7 @@ export class HomePage implements OnInit, OnDestroy {
     try {
       this.sessionsUnsub?.();
       this.sessionsUnsub = this.firebaseService.subscribeToGameSessions((sessions) => {
-        // Filter for today and update stats in realtime
+        
         const today = new Date();
         const startOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 0);
         const endOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59);
@@ -139,7 +137,7 @@ export class HomePage implements OnInit, OnDestroy {
     try {
       const allSessions = await this.firebaseService.getUserGameSessions();
 
-      // Filter for today's sessions
+      
       const today = new Date();
       const startOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 0);
       const endOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 23, 59, 59);
@@ -160,7 +158,7 @@ export class HomePage implements OnInit, OnDestroy {
       return todaySessions;
     } catch (error) {
       console.error('Error getting today\'s sessions:', error);
-      // Fallback to localStorage (per-user)
+      
       const uid = localStorage.getItem('userId');
       const key = uid ? `gameSessions:${uid}` : 'gameSessions';
       const sessions = localStorage.getItem(key);
@@ -178,42 +176,42 @@ export class HomePage implements OnInit, OnDestroy {
     }
   }
 
-  /* ---------------- Profile ---------------- */
+  
   private async loadUserProfile() {
     try {
-      console.log('🔄 Loading user profile...');
       
-      // Get user profile from Firebase
+      
+      
       const userProfile = await this.firebaseService.getUserProfile();
-      console.log('📊 Firebase user profile:', userProfile);
+      
       
       if (userProfile) {
-        // Use Firebase user data
+        
         this.userName = userProfile.name || userProfile.patientInfo?.name || 'User';
-        // Add cache-busting parameter to force image refresh
+        
         this.userPhoto = userProfile.photo ? `${userProfile.photo}?t=${Date.now()}` : '';
         
-        console.log(`🏠 Home page: Loaded profile from Firebase - Name: ${this.userName}, Photo: ${this.userPhoto ? 'Present' : 'Not present'}`);
+        
       } else {
-        // Fallback to Firebase auth user
+        
         const user = this.firebaseService.getCurrentUser();
         this.userName = user?.displayName || 'Guest';
         this.userPhoto = '';
         
-        console.log(`🏠 Home page: Using Firebase auth user: ${this.userName}`);
+        
       }
       
-      // Additional fallback to local storage if Firebase data is not available
+      
       if (!this.userName || this.userName === 'Guest') {
         const raw = localStorage.getItem('userData');
         const data = raw ? JSON.parse(raw) : {};
         this.userName = data?.name || data?.caregiverInfo?.name || data?.patientInfo?.name || 'User';
         this.userPhoto = data?.photo ? `${data.photo}?t=${Date.now()}` : '';
         
-        console.log(`🏠 Home page: Fallback to localStorage - Name: ${this.userName}, Photo: ${this.userPhoto ? 'Present' : 'Not present'}`);
+        
       }
       
-      // Force change detection to update the UI
+      
       this.cdr.detectChanges();
       
     } catch (e) {
@@ -223,18 +221,18 @@ export class HomePage implements OnInit, OnDestroy {
     }
   }
 
-  /* ---------------- Refresh Data ---------------- */
+  
   async refreshData() {
-    console.log('🔄 Manual refresh triggered');
+    
     try {
-      // Show loading state
+      
       const loading = await this.loadingCtrl.create({
         message: 'Refreshing data...',
         duration: 1000
       });
       await loading.present();
 
-      // Refresh all data
+      
       await Promise.all([
         this.loadUserProfile(),
         this.loadTodayStats()
@@ -242,7 +240,7 @@ export class HomePage implements OnInit, OnDestroy {
 
       await loading.dismiss();
       
-      // Show success toast
+      
       const toast = await this.toastCtrl.create({
         message: 'Data refreshed successfully!',
         duration: 2000,
@@ -264,8 +262,8 @@ export class HomePage implements OnInit, OnDestroy {
     }
   }
 
-  /* ---------------- Patient Mode ---------------- */
-  // Enable via card button
+  
+  
   async enablePatientMode() {
     const currentUser = this.firebaseService.getCurrentUser();
     if (!currentUser) {
@@ -275,7 +273,7 @@ export class HomePage implements OnInit, OnDestroy {
 
     const savedPin = await this.firebaseService.getCaregiverPassword(currentUser.uid);
 
-    // If no password exists yet, require setting it first in Settings
+    
     if (!savedPin) {
       const alert = await this.alertCtrl.create({
         header: 'Set Caregiver Password',
@@ -294,22 +292,22 @@ export class HomePage implements OnInit, OnDestroy {
       return;
     }
 
-    // Password exists → allow entering Patient Mode
+    
     this.isPatientMode = true;
     localStorage.setItem('patientMode', 'true');
     this.presentToast('Patient Mode enabled');
-    // notify others (e.g., pages listening)
+    
     window.dispatchEvent(new CustomEvent('patientMode-changed', { detail: true }));
   }
 
-  // Header chip toggle behavior
+  
   async onPatientModeToggle() {
     if (!this.isPatientMode) {
-      // Try to enable; will enforce "set password first" if missing
+      
       await this.enablePatientMode();
       return;
     }
-    // Exiting still requires password (unchanged)
+    
     await this.promptExitPatientMode();
   }
 
@@ -371,15 +369,15 @@ export class HomePage implements OnInit, OnDestroy {
     this.isPatientMode = false;
     localStorage.setItem('patientMode', 'false');
     this.presentToast('Standard Mode enabled');
-    // notify others
+    
     window.dispatchEvent(new CustomEvent('patientMode-changed', { detail: false }));
     return true;
   }
 
-  // Not used directly anymore for PM flow but kept if referenced elsewhere
+  
   togglePatientMode() {
     if (!this.isPatientMode) {
-      // route through enablePatientMode to enforce password requirement
+      
       this.enablePatientMode();
     } else {
       this.promptExitPatientMode();
@@ -387,7 +385,7 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
 
-  /* ---------------- Misc / shared ---------------- */
+  
   navigateToGame(gameType: string) {
     switch (gameType) {
       case 'name-that-memory':
@@ -403,7 +401,7 @@ export class HomePage implements OnInit, OnDestroy {
         this.router.navigate(['/color-sequence']);
         break;
       default:
-        console.log('Game not implemented yet:', gameType);
+        
     }
   }
 

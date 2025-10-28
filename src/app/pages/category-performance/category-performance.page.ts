@@ -11,10 +11,10 @@ import { Location } from '@angular/common';
 export class CategoryPerformancePage implements OnInit {
   isLoading = true;
   categoryStats: any[] = [
-    { name: 'People',        icon: '👤', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Places',        icon: '📍', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Objects',       icon: '📦', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-    { name: 'Category Match',icon: '🧩', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
+    { name: 'People',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Places',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Objects',       icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+    { name: 'Category Match',icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
   ];
 
   constructor(
@@ -33,7 +33,7 @@ export class CategoryPerformancePage implements OnInit {
       this.calculateCategoryStats(sessions);
     } catch (error) {
       console.error('Error loading category stats:', error);
-      // Fallback to localStorage
+      
       const uid = localStorage.getItem('userId');
       const key = uid ? `gameSessions:${uid}` : 'gameSessions';
       const sessionsData = localStorage.getItem(key);
@@ -45,12 +45,12 @@ export class CategoryPerformancePage implements OnInit {
   }
 
   calculateCategoryStats(sessions: any[]) {
-    // Reset baseline
+    
     this.categoryStats = [
-      { name: 'People',        icon: '👤', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Places',        icon: '📍', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Objects',       icon: '📦', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
-      { name: 'Category Match',icon: '🧩', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
+      { name: 'People',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Places',        icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Objects',       icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 },
+      { name: 'Category Match',icon: '', accuracy: 0, cardsPlayed: 0, avgTime: 0 }
     ];
 
     const byName = (name: string) => this.categoryStats.find(c => c.name === name)!;
@@ -75,7 +75,7 @@ export class CategoryPerformancePage implements OnInit {
     const objectsSessions = sessions.filter(s => norm(s) === 'objects' || norm(s) === 'name-that-memory-objects');
     const cmSessions      = sessions.filter(s => norm(s) === 'category-match' || norm(s) === 'categorymatch');
 
-    console.log(`📊 Category stats: people=${peopleSessions.length}, places=${placesSessions.length}, objects=${objectsSessions.length}, cm=${cmSessions.length}`);
+    
 
     accumulate('People', peopleSessions);
     accumulate('Places', placesSessions);

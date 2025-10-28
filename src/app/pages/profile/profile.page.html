@@ -1,18 +1,22 @@
-<ion-header>
-  <ion-toolbar class="lavender-toolbar">
-    <ion-buttons slot="start">
-      <ion-button class="back-btn" (click)="goBack()">
-        <ion-icon name="arrow-back"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title class="lavender-title">Patient Profile</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="lavender-content">
   <div class="lavender-container">
     
-    <!-- Patient Header -->
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-icon">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Patient Profile</h1>
+          <p>Your magical memory companion</p>
+        </div>
+        <ion-button routerLink="/settings" class="settings-btn" fill="clear" *ngIf="!isPatientMode" aria-label="Settings">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+    
+    
     <div class="patient-header">
       <div class="patient-avatar">
         <ion-icon name="person-circle"></ion-icon>
@@ -26,7 +30,7 @@
       </div>
     </div>
 
-    <!-- Patient Details Section -->
+    
     <div class="cute-card patient-section">
       <div class="card-header">
         <div class="header-content">
@@ -83,7 +87,7 @@
       </div>
     </div>
 
-    <!-- Caregiver Details Section -->
+    
     <div class="cute-card caregiver-section">
       <div class="card-header">
         <div class="header-content">
@@ -143,7 +147,7 @@
   </div>
 </ion-content>
 
-<!-- Caregiver Bottom Navigation -->
+
 <div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
   <div class="nav-container">
     
@@ -185,7 +189,7 @@
   </div>
 </div>
 
-<!-- Patient Mode Bottom Navigation -->
+
 <div class="patient-bottom-nav" *ngIf="isPatientMode">
   <div class="nav-container">
     <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">

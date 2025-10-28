@@ -28,7 +28,7 @@ export class RecentSessionsPage implements OnInit {
       this.processRecentSessions(sessions);
     } catch (error) {
       console.error('Error loading recent sessions:', error);
-      // Fallback to localStorage
+      
       const uid = localStorage.getItem('userId');
       const key = uid ? `gameSessions:${uid}` : 'gameSessions';
       const sessionsData = localStorage.getItem(key);
@@ -40,7 +40,7 @@ export class RecentSessionsPage implements OnInit {
   }
 
   processRecentSessions(sessions: any[]) {
-    // Sort by timestamp (newest first) and take the most recent 20
+    
     const sortedSessions = sessions
       .filter(session => session.timestamp)
       .sort((a, b) => {

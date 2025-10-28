@@ -10,12 +10,20 @@ import { Location } from '@angular/common';
 })
 export class MediaAlbumsPage implements OnInit {
 
+  isPatientMode: boolean = false;
+
   constructor(private router: Router, private location: Location) {}
 
   ngOnInit() {
+    this.loadPatientMode();
   }
 
   goBack() {
     this.location.back();
+  }
+
+  loadPatientMode() {
+    const savedMode = localStorage.getItem('patientMode');
+    this.isPatientMode = savedMode === 'true';
   }
 }

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* ===== Lavender Theme Settings Page ===== */
+
 .lavender-content {
   --background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 50%, #ede8ff 100%);
   font-family: 'Poppins', sans-serif;
@@ -16,12 +16,12 @@
   gap: 16px;
 }
 
-/* ===== Lavender Header ===== */
+
 .lavender-toolbar {
-  --background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c4b5fd 100%);
+  --background: linear-gradient(135deg, #794494 0%, #794494 50%, #794494 100%);
   --color: white;
   --border-width: 0;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 4px 20px rgba(121, 68, 148, 0.3);
 }
 
 .lavender-title {
@@ -47,19 +47,19 @@
   }
 }
 
-/* ===== Cute Cards ===== */
+
 .cute-card {
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15);
   overflow: hidden;
-  border: 2px solid rgba(139, 92, 246, 0.1);
+  border: 2px solid rgba(121, 68, 148, 0.1);
   position: relative;
 }
 
 .card-header {
   padding: 20px 20px 16px 20px;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  border-bottom: 1px solid rgba(121, 68, 148, 0.1);
   
   .header-content {
     display: flex;
@@ -70,7 +70,7 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(135deg, #794494, #794494);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -94,7 +94,7 @@
       
       p {
         font-size: 0.85rem;
-        color: #8b5cf6;
+        color: #794494;
         margin: 0;
   font-weight: 500;
 }
@@ -119,7 +119,7 @@
   }
 }
 
-/* ===== Profile Section ===== */
+
 .profile-section {
   padding: 20px;
   
@@ -133,17 +133,17 @@
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(135deg, #794494, #794494);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 3px solid rgba(139, 92, 246, 0.2);
+      border: 3px solid rgba(121, 68, 148, 0.2);
       cursor: pointer;
       transition: all 0.2s ease;
       
       &:hover {
         transform: scale(1.05);
-        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        box-shadow: 0 8px 25px rgba(121, 68, 148, 0.3);
       }
       
       img {
@@ -161,8 +161,8 @@
     
     .avatar-actions {
 ion-button {
-        --color: #8b5cf6;
-        --background: rgba(139, 92, 246, 0.1);
+        --color: #794494;
+        --background: rgba(121, 68, 148, 0.1);
         --border-radius: 50%;
         width: 40px;
         height: 40px;
@@ -201,11 +201,11 @@ ion-button {
           font-weight: 500;
           cursor: pointer;
           transition: all 0.2s ease;
-          border: 1px solid rgba(139, 92, 246, 0.1);
+          border: 1px solid rgba(121, 68, 148, 0.1);
           
           &:hover {
             background: #f3e8ff;
-            border-color: rgba(139, 92, 246, 0.2);
+            border-color: rgba(121, 68, 148, 0.2);
           }
         }
         
@@ -215,8 +215,8 @@ ion-button {
         }
         
         ion-button {
-          --color: #8b5cf6;
-          --background: rgba(139, 92, 246, 0.1);
+          --color: #794494;
+          --background: rgba(121, 68, 148, 0.1);
           --border-radius: 50%;
           width: 36px;
           height: 36px;
@@ -233,20 +233,20 @@ ion-button {
           --padding-start: 16px;
           --padding-end: 16px;
           --color: #2d1b69;
-          border: 1px solid rgba(139, 92, 246, 0.2);
+          border: 1px solid rgba(121, 68, 148, 0.2);
         }
       }
     }
   }
 }
 
-/* ===== Password Section ===== */
+
 .password-section {
   padding: 0;
   
   .current-password-display {
     background: #f8fafc;
-    border: 1px solid rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(121, 68, 148, 0.1);
     border-radius: 12px;
     padding: 16px;
     margin-bottom: 20px;
@@ -273,8 +273,8 @@ ion-button {
       }
       
       .toggle-btn {
-        --color: #8b5cf6;
-        --background: rgba(139, 92, 246, 0.1);
+        --color: #794494;
+        --background: rgba(121, 68, 148, 0.1);
         --border-radius: 50%;
         width: 32px;
         height: 32px;
@@ -293,16 +293,16 @@ ion-button {
     margin-top: 20px;
     
     .primary-btn {
-      --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      --background: linear-gradient(135deg, #794494, #794494);
       --color: white;
       --border-radius: 12px;
       height: 48px;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
       
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        box-shadow: 0 6px 20px rgba(121, 68, 148, 0.4);
       }
     }
     
@@ -335,14 +335,14 @@ ion-button {
         display: flex;
         align-items: center;
         background: #f9f5ff;
-        border: 1px solid rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(121, 68, 148, 0.1);
         border-radius: 12px;
         padding: 4px;
         transition: all 0.2s ease;
         
         &:focus-within {
-          border-color: rgba(139, 92, 246, 0.3);
-          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+          border-color: rgba(121, 68, 148, 0.3);
+          box-shadow: 0 0 0 3px rgba(121, 68, 148, 0.1);
         }
         
         ion-input {
@@ -355,8 +355,8 @@ ion-button {
         }
         
         .eye-btn {
-          --color: #8b5cf6;
-          --background: rgba(139, 92, 246, 0.1);
+          --color: #794494;
+          --background: rgba(121, 68, 148, 0.1);
           --border-radius: 50%;
           width: 36px;
           height: 36px;
@@ -376,16 +376,16 @@ ion-button {
       margin-top: 24px;
       
       .primary-btn {
-        --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        --background: linear-gradient(135deg, #794494, #794494);
         --color: white;
   --border-radius: 12px;
         height: 48px;
         font-weight: 600;
-        box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+        box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
         
         &:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+          box-shadow: 0 6px 20px rgba(121, 68, 148, 0.4);
         }
       }
       
@@ -409,14 +409,14 @@ ion-button {
     gap: 8px;
     margin-top: 16px;
     padding: 12px 16px;
-    background: rgba(139, 92, 246, 0.05);
+    background: rgba(121, 68, 148, 0.05);
     border-radius: 8px;
     font-size: 0.85rem;
     color: #6b7280;
     line-height: 1.4;
     
     ion-icon {
-      color: #8b5cf6;
+      color: #794494;
       font-size: 16px;
       flex-shrink: 0;
     }
@@ -427,22 +427,22 @@ ion-button {
   }
 }
 
-/* ===== QR Section ===== */
+
 .qr-section {
   padding: 20px;
   
   .cute-button {
-    --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    --background: linear-gradient(135deg, #794494, #794494);
     --color: white;
     --border-radius: 12px;
     height: 48px;
     font-weight: 600;
-    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
     margin-bottom: 20px;
     
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+      box-shadow: 0 6px 20px rgba(121, 68, 148, 0.4);
     }
 }
 
@@ -491,12 +491,12 @@ ion-button {
             background: white;
             padding: 8px 12px;
             border-radius: 8px;
-            border: 1px solid rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(121, 68, 148, 0.1);
           }
           
           ion-button {
-            --color: #8b5cf6;
-            --background: rgba(139, 92, 246, 0.1);
+            --color: #794494;
+            --background: rgba(121, 68, 148, 0.1);
             --border-radius: 50%;
             width: 36px;
             height: 36px;
@@ -522,7 +522,7 @@ ion-button {
       
       ion-icon {
         font-size: 48px;
-        color: #8b5cf6;
+        color: #794494;
         margin-bottom: 16px;
       }
       
@@ -534,7 +534,7 @@ ion-button {
   }
 }
 
-/* ===== Contacts Section ===== */
+
 .contacts-section {
   padding: 20px;
   
@@ -542,17 +542,17 @@ ion-button {
     margin-bottom: 24px;
     
     .cute-button {
-      --background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      --background: linear-gradient(135deg, #794494, #794494);
       --color: white;
       --border-radius: 12px;
       height: 48px;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
       margin-bottom: 16px;
       
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        box-shadow: 0 6px 20px rgba(121, 68, 148, 0.4);
       }
     }
     
@@ -568,13 +568,13 @@ ion-button {
       left: 0;
       right: 0;
       height: 1px;
-        background: rgba(139, 92, 246, 0.2);
+        background: rgba(121, 68, 148, 0.2);
     }
 
     span {
         background: white;
       padding: 0 16px;
-        color: #8b5cf6;
+        color: #794494;
         font-weight: 500;
         font-size: 0.9rem;
       }
@@ -597,12 +597,12 @@ ion-button {
         --padding-start: 16px;
         --padding-end: 16px;
         --color: #2d1b69;
-        border: 1px solid rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(121, 68, 148, 0.1);
         height: 48px;
         
         &:focus-within {
-          border-color: rgba(139, 92, 246, 0.3);
-          box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+          border-color: rgba(121, 68, 148, 0.3);
+          box-shadow: 0 0 0 3px rgba(121, 68, 148, 0.1);
         }
       }
     }
@@ -624,13 +624,13 @@ ion-button {
       background: #f9f5ff;
       border-radius: 12px;
       margin-bottom: 12px;
-      border: 1px solid rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(121, 68, 148, 0.1);
       
       .contact-avatar {
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        background: linear-gradient(135deg, #794494, #794494);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -678,7 +678,7 @@ ion-button {
   }
 }
 
-/* ===== Options Section ===== */
+
 .options-section {
   padding: 20px;
   
@@ -692,12 +692,12 @@ ion-button {
     margin-bottom: 12px;
     cursor: pointer;
     transition: all 0.2s ease;
-    border: 1px solid rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(121, 68, 148, 0.1);
     
     &:hover {
       background: #f3e8ff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.15);
+      box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
     }
     
     .option-icon {
@@ -744,19 +744,19 @@ ion-button {
     }
     
     .option-arrow {
-      color: #8b5cf6;
+      color: #794494;
       font-size: 18px;
     }
   }
 }
 
-/* ===== Lavender Bottom Navigation ===== */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -796,7 +796,7 @@ ion-button {
           animation: glow 2s ease-in-out infinite alternate;
 
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }
@@ -842,7 +842,7 @@ ion-button {
   }
 }
 
-/* ===== Android Responsive Design ===== */
+
 @media (max-width: 768px) {
   .lavender-container {
     padding: 12px;
@@ -1165,7 +1165,7 @@ ion-button {
   }
 }
 
-/* ===== Glow Animation ===== */
+
 @keyframes glow {
   0% {
     box-shadow: 0 0 20px rgba(255,255,255,0.8);
@@ -1175,14 +1175,14 @@ ion-button {
   }
 }
 
-/* ===== Dropdown Functionality ===== */
+
 .card-header {
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
   
   &:hover {
-    background: rgba(139, 92, 246, 0.05);
+    background: rgba(121, 68, 148, 0.05);
     border-radius: 20px 20px 0 0;
   }
   
@@ -1201,12 +1201,12 @@ ion-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(121, 68, 148, 0.1);
           border-radius: 50%;
     transition: all 0.2s ease;
     
     ion-icon {
-      color: #8b5cf6;
+      color: #794494;
       font-size: 18px;
       transition: transform 0.2s ease;
     }
@@ -1229,7 +1229,7 @@ ion-button {
   }
 }
 
-/* ===== Security Options ===== */
+
 .security-options {
   display: flex;
   flex-direction: column;
@@ -1254,7 +1254,7 @@ ion-button {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-      background: linear-gradient(45deg, #8b5cf6, #a78bfa);
+      background: linear-gradient(45deg, #794494, #794494);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1283,13 +1283,13 @@ ion-button {
     }
     
     .security-arrow {
-      color: #8b5cf6;
+      color: #794494;
       font-size: 16px;
     }
   }
 }
 
-/* ===== Options Section (No Card) ===== */
+
 .options-section {
   display: flex;
   flex-direction: column;
@@ -1352,19 +1352,19 @@ ion-button {
     }
     
     .option-arrow {
-      color: #8b5cf6;
+      color: #794494;
       font-size: 16px;
     }
   }
 }
 
-/* ===== Lavender Bottom Navigation ===== */
+
 .caregiver-bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
   z-index: 1000;
   padding: 8px 0;
@@ -1404,7 +1404,7 @@ ion-button {
           animation: glow 2s ease-in-out infinite alternate;
           
           ion-icon {
-            color: #8b5cf6;
+            color: #794494;
           }
         }
       }

@@ -1,4 +1,4 @@
-// src/app/services/people.service.ts
+
 import { Injectable } from '@angular/core';
 
 @Injectable({

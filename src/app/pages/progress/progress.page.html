@@ -1,31 +1,28 @@
-<!-- Simple App Header (same look as Home) -->
-<ion-header class="app-header">
-  <ion-toolbar>
-    <!-- ALALA title on the left -->
-    <ion-buttons slot="start">
-      <ion-title class="app-title">ALALA</ion-title>
-    </ion-buttons>
-
-    <ion-buttons slot="end">
-      <!-- Settings -->
-      <ion-button routerLink="/settings" class="icon-btn">
-        <ion-icon name="settings-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-
 <ion-content class="progress-screen">
-  <!-- Loading Spinner -->
+  <div class="lavender-container">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-icon">
+          <ion-icon name="analytics-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Progress</h1>
+          <p>Your magical memory companion</p>
+        </div>
+        <ion-button routerLink="/settings" class="settings-btn" fill="clear" *ngIf="!isPatientMode" aria-label="Settings">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  
   <div class="loading-container" *ngIf="isLoading">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Loading your progress...</p>
   </div>
 
-  <!-- Content (only show when not loading) -->
+  
   <div *ngIf="!isLoading">
-    <!-- Period Selection -->
+    
     <div class="period-selector">
       <ion-segment [(ngModel)]="selectedPeriod" (ionChange)="onPeriodChange()">
         <ion-segment-button value="today">
@@ -46,7 +43,7 @@
       </ion-segment>
     </div>
 
-    <!-- Custom Date Range (only show when custom is selected) -->
+    
     <div class="custom-range" *ngIf="selectedPeriod === 'custom'">
       <div class="custom-range-header">
         <h3>
@@ -64,7 +61,7 @@
         </div>
       </div>
 
-      <!-- iOS-Style Wheel Date Picker -->
+      
       <div class="ios-date-picker" *ngIf="isDateRangePickerOpen">
         <div class="picker-header">
           <div class="header-content">
@@ -76,7 +73,7 @@
         </div>
         
         <div class="picker-content">
-          <!-- Start Date Section -->
+          
           <div class="date-section">
             <div class="section-header">
               <div class="section-icon start-icon">
@@ -91,7 +88,7 @@
               <div class="wheel-column month-wheel">
                 <div class="wheel-label">MONTH</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate months for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let month of monthOptions; let i = index"
                        [class.selected]="startMonth === month.value"
@@ -116,7 +113,7 @@
               <div class="wheel-column day-wheel">
                 <div class="wheel-label">DAY</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate days for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let day of getDaysInMonth(startMonth, startYear); let i = index"
                        [class.selected]="startDay == day.toString()"
@@ -141,7 +138,7 @@
               <div class="wheel-column year-wheel">
                 <div class="wheel-label">YEAR</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate years for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let year of availableYears; let i = index"
                        [class.selected]="startYear == year.toString()"
@@ -165,12 +162,12 @@
             </div>
           </div>
           
-          <!-- Separator -->
+          
           <div class="date-separator">
             <ion-icon name="arrow-forward"></ion-icon>
           </div>
           
-          <!-- End Date Section -->
+          
           <div class="date-section">
             <div class="section-header">
               <div class="section-icon end-icon">
@@ -185,7 +182,7 @@
               <div class="wheel-column month-wheel">
                 <div class="wheel-label">MONTH</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate months for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let month of monthOptions; let i = index"
                        [class.selected]="endMonth === month.value"
@@ -210,7 +207,7 @@
               <div class="wheel-column day-wheel">
                 <div class="wheel-label">DAY</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate days for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let day of getDaysInMonth(endMonth, endYear); let i = index"
                        [class.selected]="endDay == day.toString()"
@@ -235,7 +232,7 @@
               <div class="wheel-column year-wheel">
                 <div class="wheel-label">YEAR</div>
                 <div class="wheel-scroll">
-                  <!-- Duplicate years for infinite loop -->
+                  
                   <div class="wheel-item" 
                        *ngFor="let year of availableYears; let i = index"
                        [class.selected]="endYear == year.toString()"
@@ -271,7 +268,7 @@
       </div>
     </div>
 
-    <!-- Overall Stats Cards -->
+    
     <div class="stats-grid">
       <div class="stat-card accuracy">
         <div class="stat-icon">
@@ -314,9 +311,9 @@
       </div>
     </div>
 
-    <!-- Progress Chart -->
+    
     <div class="chart-section">
-      <h2>Accuracy Over Time</h2>
+      <h2>Accuracy Over Time - {{ selectedPeriod === 'today' ? 'Today' : (selectedPeriod === 'week' ? 'Week View' : (selectedPeriod === 'month' ? 'Month View' : 'Progress')) }}</h2>
       <div class="chart-container" *ngIf="chartLoaded">
         <canvas #accuracyChart></canvas>
       </div>
@@ -329,9 +326,9 @@
       </div>
     </div>
 
-    <!-- Category Performance and Recent Sessions - Side by Side -->
+    
     <div class="cards-container">
-      <!-- Category Performance -->
+      
       <div class="category-section">
         <div class="section-header-text">
           <h2>
@@ -358,7 +355,7 @@
         </div>
       </div>
 
-      <!-- Recent Sessions -->
+      
       <div class="session-section">
         <div class="section-header-text">
           <h2>
@@ -386,9 +383,8 @@
       </div>
     </div>
   </div>
-</ion-content>
 
-<!-- Caregiver Bottom Navigation -->
+
 <div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
   <div class="nav-container">
     
@@ -430,7 +426,7 @@
   </div>
 </div>
 
-<!-- Patient Mode Bottom Navigation -->
+
 <div class="patient-bottom-nav" *ngIf="isPatientMode">
   <div class="nav-container">
     <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">

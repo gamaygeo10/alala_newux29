@@ -1,64 +1,50 @@
-<ion-header>
-  <ion-toolbar class="lavender-header">
-    <ion-buttons slot="start">
-      <ion-button class="back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title class="lavender-title">Media Albums</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="lavender-content" [scrollY]="true" fullscreen>
 
-<ion-content class="lavender-content" [scrollY]="false">
   <div class="lavender-container">
     
-    <!-- Welcome Section -->
     <div class="welcome-section">
       <div class="welcome-content">
-        <div class="welcome-icon">📸</div>
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="images-outline"></ion-icon>
+        </div>
         <div class="welcome-text">
           <h1>Your precious memories</h1>
           <p>Browse and manage your photos and videos</p>
         </div>
+        
       </div>
     </div>
 
-    <!-- Media Categories Grid -->
-    <div class="categories-grid">
-      
-      <!-- Photo Memories Card -->
-      <div class="category-card photo-card" routerLink="/photo-memories">
-        <div class="card-background"></div>
-        <div class="card-content">
-          <div class="card-icon">📷</div>
-          <div class="card-info">
-            <h3>Photo Memories</h3>
-            <p>Browse your photo collection</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
-          </div>
-        </div>
+    
+    <div class="main-actions">
+      <div class="action-card photo-action" routerLink="/photo-memories">
         <div class="card-glow"></div>
+        <div class="action-icon">
+          <ion-icon name="images-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <h2>Photo Memories</h2>
+          <p>Browse your photo collection</p>
+        </div>
       </div>
 
-      <!-- Video Memories Card -->
-      <div class="category-card video-card" routerLink="/video-memories">
-        <div class="card-background"></div>
-        <div class="card-content">
-          <div class="card-icon">🎬</div>
-          <div class="card-info">
-            <h3>Video Memories</h3>
-            <p>Watch special moments</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
-          </div>
-        </div>
+      <div class="action-card video-action" routerLink="/video-memories">
         <div class="card-glow"></div>
+        <div class="action-icon">
+          <ion-icon name="videocam-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <h2>Video Memories</h2>
+          <p>Watch special moments</p>
+        </div>
       </div>
-
     </div>
 
   </div>
+
 </ion-content>

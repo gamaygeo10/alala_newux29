@@ -11,7 +11,7 @@ interface PlaceCard {
   label?: string;
   image?: string;
   audio?: string;
-  duration?: number; // seconds
+  duration?: number; 
 }
 
 @Component({
@@ -33,14 +33,14 @@ export class PlacesPage implements OnInit, OnDestroy {
   duration = 0;
   private rafId: number | null = null;
 
-  // Skip tracking
+  
   skipCount = 0;
   skippedCardIds: string[] = [];
 
-  // Image modal
+  
   isImageModalOpen = false;
 
-  // Audio context management
+  
   private audioContext: AudioContext | null = null;
 
   private modeListener = (e: any) => {
@@ -64,38 +64,38 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.placeCards = this.getCards();
     if (this.placeCards.length > 0) this.setCard(0);
 
-    // React to Patient Mode changes from Home
+    
     window.addEventListener('patientMode-changed', this.modeListener);
 
-    // Cross-device realtime: subscribe to flashcards and filter Places
+    
     this.attachFlashcardsSubscription();
 
-    // Listen for user login events to refresh data
+    
     window.addEventListener('user-logged-in', (e: any) => {
-      console.log('Places page: User logged in event received', e.detail);
+      
       this.placeCards = this.getCards();
       if (this.placeCards.length > 0) this.setCard(0);
       this.attachFlashcardsSubscription();
     });
 
-    // Listen for flashcard updates from add-flashcard page
+    
     window.addEventListener('flashcard-added', (e: any) => {
-      console.log('📍 Places page: Flashcard added event received', e.detail);
+      
       if (e.detail?.category === 'places') {
-        console.log('📍 Places page: Places flashcard added, reloading from local storage...');
-        // Load from local storage immediately (like Photo Memories does)
+        
+        
         this.reloadFromLocalStorage();
-        // Don't call refreshData() here to avoid lag and infinite loops
+        
       }
     });
     
     window.addEventListener('flashcard-updated', (e: any) => {
-      console.log('📍 Places page: Flashcard updated event received', e.detail);
+      
       if (e.detail?.category === 'places') {
-        console.log('📍 Places page: Places flashcard updated, reloading from local storage...');
-        // Load from local storage immediately
+        
+        
         this.reloadFromLocalStorage();
-        // Don't call refreshData() here to avoid lag and infinite loops
+        
       }
     });
   }
@@ -120,14 +120,14 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.persistSessionHistory();
   }
 
-  // ===== Patient mode =====
+  
   private loadPatientMode() {
     try {
       this.isPatientMode = localStorage.getItem('patientMode') === 'true';
     } catch { this.isPatientMode = false; }
   }
 
-  // ===== Data IO (Places only) =====
+  
   private storageKey(): string {
     const user = this.firebaseService.getCurrentUser();
     const uid = user ? user.uid : 'anon';
@@ -141,9 +141,9 @@ export class PlacesPage implements OnInit, OnDestroy {
     localStorage.setItem(this.storageKey(), JSON.stringify(cards));
   }
 
-  // legacy handler removed; Firebase subscription is the single source now
+  
 
-  // ===== Card navigation =====
+  
   setCard(index: number) {
     if (this.placeCards.length === 0) {
       this.currentCard = null;
@@ -159,7 +159,7 @@ export class PlacesPage implements OnInit, OnDestroy {
   nextCard() { this.setCard(this.currentIndex + 1); }
   prevCard() { this.setCard(this.currentIndex - 1); }
 
-  // ===== Skip (recorded) =====
+  
   skipCurrent() {
     if (!this.currentCard) return;
     this.skipCount++;
@@ -167,7 +167,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.nextCard();
   }
 
-  // ===== Audio Validation =====
+  
   private isValidAudioSource(src: string): boolean {
     if (!src) return false;
     if (src.startsWith('data:audio/')) return true;
@@ -179,11 +179,11 @@ export class PlacesPage implements OnInit, OnDestroy {
     return false;
   }
 
-  // ===== Audio =====
+  
   private buildPlayer(src?: string, storedDuration?: number) {
     this.stopAudio();
 
-    console.log('🔊 Places buildPlayer called with:', { src: src?.substring(0, 50), storedDuration });
+    
 
     if (!src) {
       this.duration = 0;
@@ -215,7 +215,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     });
 
     this.currentAudio.addEventListener('timeupdate', () => {
-      // Round to 2 decimal places to avoid micro-updates causing change detection errors
+      
       const newTime = Math.round((this.currentAudio?.currentTime || 0) * 100) / 100;
       if (Math.abs(newTime - this.currentTime) >= 0.1) {
         this.currentTime = newTime;
@@ -236,7 +236,7 @@ export class PlacesPage implements OnInit, OnDestroy {
   }
 
   toggleAudio() {
-    console.log('🔊 Places toggleAudio called:', { 
+    console.log(' Places toggleAudio called:', { 
       hasCurrentAudio: !!this.currentAudio, 
       isPlaying: this.isPlaying,
       audioSrc: this.currentAudio?.src?.substring(0, 50)
@@ -262,11 +262,11 @@ export class PlacesPage implements OnInit, OnDestroy {
   }
 
   private startRaf() {
-    // Disabled requestAnimationFrame to avoid ExpressionChangedAfterItHasBeenCheckedError
-    // The timeupdate event will handle currentTime updates
+    
+    
   }
   private stopRaf() {
-    // No longer needed since we're not using requestAnimationFrame
+    
   }
 
   stopAudio() {
@@ -298,7 +298,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     return `${min}:${sec < 10 ? '0' : ''}${sec}`;
   }
 
-  // ===== Add / Delete =====
+  
 
   async deleteCurrentCard() {
     if (!this.currentCard) return;
@@ -313,12 +313,12 @@ export class PlacesPage implements OnInit, OnDestroy {
           role: 'destructive',
           handler: async () => {
             try {
-              // Delete from Firebase using the card ID and category
+              
               if (this.currentCard?.id) {
                 await this.firebaseService.deleteFlashcard(this.currentCard.id, 'places');
               }
 
-              // Update local state
+              
               const idx = this.currentIndex;
               const list = this.getCards();
               list.splice(idx, 1);
@@ -332,7 +332,7 @@ export class PlacesPage implements OnInit, OnDestroy {
                 this.stopAudio();
               }
 
-              // Show success confirmation
+              
               const successAlert = await this.alertCtrl.create({
                 header: 'Success!',
                 message: 'Place deleted successfully!',
@@ -340,7 +340,7 @@ export class PlacesPage implements OnInit, OnDestroy {
               });
               await successAlert.present();
 
-              // Notify other pages that a card was deleted
+              
               window.dispatchEvent(new CustomEvent('card-deleted', { 
                 detail: { cardId: this.currentCard?.id, category: 'places' } 
               }));
@@ -364,11 +364,11 @@ export class PlacesPage implements OnInit, OnDestroy {
   async editCurrentCard() {
     if (!this.currentCard) return;
 
-    // Navigate to add-flashcard page with edit mode
+    
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategory: 'places',
-        editCardId: this.currentCard.id, // Add the card ID for edit mode
+        editCardId: this.currentCard.id, 
         editLabel: this.currentCard.label,
         editImage: this.currentCard.image,
         editAudio: this.currentCard.audio,
@@ -381,7 +381,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.router.navigate(['/memory-categories']);
   }
 
-  // ===== Persist session stats =====
+  
   private persistSessionHistory() {
     try {
       const key = 'placesViewHistory';
@@ -400,24 +400,24 @@ export class PlacesPage implements OnInit, OnDestroy {
     try {
       this.flashcardsUnsub?.();
       
-      // Debug: Check user authentication
+      
       const user = this.firebaseService.getCurrentUser();
-      console.log('📍 Places page: Current user:', user?.uid || 'NO USER');
+      
       
       if (!user) {
-        console.warn('📍 Places page: No authenticated user, cannot load flashcards');
+        console.warn(' Places page: No authenticated user, cannot load flashcards');
         return;
       }
       
-      // Use structured game flashcards subscription (merges structured + flat paths)
+      
       this.flashcardsUnsub = this.firebaseService.subscribeToGameFlashcards((all: any[]) => {
-        console.log('📍 Places page: Received flashcards from Firebase:', all?.length || 0, 'total');
         
-        // Filter for builtin Places category
+        
+        
         const places = (all || []).filter((c: any) => (c?.category || '').toLowerCase() === 'places');
-        console.log('📍 Places page: Filtered places cards:', places.length);
         
-        // Map to local shape and de-duplicate by label+image
+        
+        
         const seen = new Set<string>();
         const mapped = places
           .map((c: any) => ({
@@ -432,21 +432,21 @@ export class PlacesPage implements OnInit, OnDestroy {
             if (seen.has(key)) return false; seen.add(key); return true;
           });
         
-        console.log('📍 Places page: Final mapped cards:', mapped.length);
         
-        // Only update if Firebase has data, otherwise preserve local storage
+        
+        
         if (mapped.length > 0) {
-          console.log('📍 Places page: Firebase has data, updating with Firebase cards');
-          // Update local storage for offline support
+          
+          
           this.saveCards(mapped);
           
           this.placeCards = mapped;
           if (this.placeCards.length > 0 && !this.currentCard) this.setCard(0);
           
-          console.log(`📍 Places page: Loaded ${mapped.length} places flashcards from Firebase`);
+          
         } else {
-          console.log('📍 Places page: Firebase returned empty, preserving local storage data');
-          // Don't override local storage data if Firebase is empty
+          
+          
           if (this.placeCards.length === 0) {
             this.placeCards = this.getCards();
             if (this.placeCards.length > 0 && !this.currentCard) this.setCard(0);
@@ -458,7 +458,7 @@ export class PlacesPage implements OnInit, OnDestroy {
     }
   }
 
-  // Image modal methods
+  
   openImageModal() {
     if (this.currentCard?.image) {
       this.isImageModalOpen = true;
@@ -469,14 +469,14 @@ export class PlacesPage implements OnInit, OnDestroy {
     this.isImageModalOpen = false;
   }
 
-  // Force reload from local storage (lightweight, no Firebase calls)
+  
   reloadFromLocalStorage() {
-    console.log('📍 Places page: Force reloading from local storage...');
+    
     const previousCount = this.placeCards.length;
     this.placeCards = this.getCards();
-    console.log('📍 Places page: Reloaded cards from local storage:', this.placeCards.length);
     
-    // Only update UI if data actually changed
+    
+    
     if (previousCount !== this.placeCards.length) {
       if (this.placeCards.length > 0 && !this.currentCard) {
         this.setCard(0);
@@ -485,14 +485,14 @@ export class PlacesPage implements OnInit, OnDestroy {
         this.stopAudio();
       }
       
-      // Force UI update only when data changes
+      
       this.cdr.detectChanges();
     }
   }
 
-  // Manual refresh method
+  
   async refreshData() {
-    console.log('📍 Places page: Manual refresh triggered');
+    
     this.placeCards = this.getCards();
     if (this.placeCards.length > 0) {
       this.setCard(0);
@@ -502,25 +502,25 @@ export class PlacesPage implements OnInit, OnDestroy {
     }
     this.attachFlashcardsSubscription();
     
-    // If no cards found, try direct loading as fallback
+    
     if (this.placeCards.length === 0) {
-      console.log('📍 Places page: No cards found, trying direct loading...');
+      
       await this.loadFlashcardsDirectly();
     }
   }
 
-  // Direct Firebase loading as fallback
+  
   async loadFlashcardsDirectly() {
     try {
       const user = this.firebaseService.getCurrentUser();
       if (!user) {
-        console.warn('📍 Places page: No user for direct loading');
+        console.warn(' Places page: No user for direct loading');
         return;
       }
 
-      console.log('📍 Places page: Loading flashcards directly from Firebase');
       
-      // Import Firebase functions dynamically
+      
+      
       const { getDocs, collection, query, orderBy } = await import('@angular/fire/firestore');
       const { getFirestore } = await import('@angular/fire/firestore');
       
@@ -537,7 +537,7 @@ export class PlacesPage implements OnInit, OnDestroy {
         duration: doc.data()['duration'] || 0
       }));
 
-      console.log('📍 Places page: Direct load result:', cards.length, 'cards');
+      
       
       if (cards.length > 0) {
         this.placeCards = cards;
@@ -545,7 +545,7 @@ export class PlacesPage implements OnInit, OnDestroy {
         if (!this.currentCard) this.setCard(0);
       }
     } catch (error) {
-      console.error('📍 Places page: Direct loading failed:', error);
+      console.error(' Places page: Direct loading failed:', error);
     }
   }
 }

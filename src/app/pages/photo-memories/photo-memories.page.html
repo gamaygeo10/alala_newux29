@@ -1,21 +1,30 @@
-<ion-header>
-  <ion-toolbar class="lavender-header">
-    <ion-buttons slot="start">
-      <ion-button class="back-btn" fill="clear" (click)="goBack()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title class="lavender-title">Photo Memories</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="lavender-content" [scrollY]="false">
   <div class="lavender-container">
 
-    <!-- Gallery Container -->
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="images-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Photo Memories</h1>
+          <p>Browse your captured moments</p>
+        </div>
+        <ion-button routerLink="/settings" class="settings-btn" fill="clear" *ngIf="!isPatientMode" aria-label="Settings">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    
     <div class="gallery-container" *ngIf="cards.length > 0">
       
-      <!-- Selection Header -->
+      
       <div class="selection-header" *ngIf="isSelectionMode">
         <div class="selection-controls">
           <ion-button fill="clear" class="cancel-btn" (click)="toggleSelectionMode()">
@@ -37,7 +46,7 @@
         <div class="selection-count">{{ selectedCards.size }} selected</div>
       </div>
 
-      <!-- Swipeable Gallery -->
+      
       <div class="swipeable-gallery" 
            (swipeleft)="onSwipeLeft()" 
            (swiperight)="onSwipeRight()"
@@ -45,7 +54,7 @@
            (touchmove)="onTouchMove($event)"
            (touchend)="onTouchEnd($event)">
         
-        <!-- Gallery Grid -->
+        
         <div class="gallery-grid" [style.transform]="'translateX(' + swipeOffset + 'px)'">
           <div
             class="gallery-item"
@@ -53,7 +62,7 @@
             [class.selected]="selectedCards.has(card.id)"
             (click)="isSelectionMode ? toggleCardSelection(card.id) : openDetailView(card, i)">
           
-          <!-- Gallery Image -->
+          
           <img [src]="imgSrc(card)" [alt]="card.label || 'Memory'" class="gallery-image" />
         </div>
         </div>
@@ -61,16 +70,18 @@
 
     </div>
 
-    <!-- Floating Select Multiple Button -->
+    
     <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="!isSelectionMode && cards.length > 0">
       <ion-fab-button class="select-multiple-fab" (click)="toggleSelectionMode()">
         <ion-icon name="checkmark-circle-outline"></ion-icon>
       </ion-fab-button>
     </ion-fab>
 
-    <!-- Empty State -->
+    
     <div class="empty-state" *ngIf="cards.length === 0">
-      <div class="empty-icon">📷</div>
+      <div class="empty-icon">
+        <ion-icon name="camera-outline"></ion-icon>
+      </div>
       <h2 class="empty-title">No photos yet</h2>
       <p class="empty-subtitle">Start adding photos to create your memory collection</p>
       <ion-button expand="block" class="empty-action" routerLink="/add-flashcard">
@@ -82,7 +93,7 @@
   </div>
 </ion-content>
 
-<!-- Detail Modal -->
+
 <ion-modal [isOpen]="showDetailModal" (didDismiss)="closeDetailView()" class="detail-modal">
   <ng-template>
     <div class="modal-content" 
@@ -92,7 +103,7 @@
          (touchmove)="onTouchMove($event)"
          (touchend)="onTouchEnd($event)">
       
-      <!-- Navigation Arrows -->
+      
       <div class="nav-arrows">
         <ion-button fill="clear" class="nav-btn prev-btn" (click)="prevImage()" *ngIf="cards.length > 1">
           <ion-icon name="chevron-back"></ion-icon>

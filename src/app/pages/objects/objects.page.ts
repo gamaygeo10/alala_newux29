@@ -11,7 +11,7 @@ interface ObjectCard {
   label?: string;
   image?: string;
   audio?: string;
-  duration?: number; // seconds
+  duration?: number; 
 }
 
 @Component({
@@ -33,14 +33,14 @@ export class ObjectsPage implements OnInit, OnDestroy {
   duration = 0;
   private rafId: number | null = null;
 
-  // Skip tracking
+  
   skipCount = 0;
   skippedCardIds: string[] = [];
 
-  // Image modal
+  
   isImageModalOpen = false;
 
-  // Audio context management
+  
   private audioContext: AudioContext | null = null;
 
   private modeListener = (e: any) => {
@@ -64,30 +64,30 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.objectCards = this.getCards();
     if (this.objectCards.length > 0) this.setCard(0);
 
-    // React to Patient Mode changes from Home
+    
     window.addEventListener('patientMode-changed', this.modeListener);
 
-    // Cross-device realtime: subscribe to flashcards and filter Objects
+    
     this.attachFlashcardsSubscription();
 
-    // Listen for user login events to refresh data
+    
     window.addEventListener('user-logged-in', (e: any) => {
-      console.log('Objects page: User logged in event received', e.detail);
+      
       this.objectCards = this.getCards();
       if (this.objectCards.length > 0) this.setCard(0);
       this.attachFlashcardsSubscription();
     });
 
-    // Listen for flashcard updates from add-flashcard page
+    
     window.addEventListener('flashcard-added', (e: any) => {
-      console.log('Objects page: Flashcard added event received', e.detail);
+      
       if (e.detail?.category === 'objects') {
         this.refreshData();
       }
     });
     
     window.addEventListener('flashcard-updated', (e: any) => {
-      console.log('Objects page: Flashcard updated event received', e.detail);
+      
       if (e.detail?.category === 'objects') {
         this.refreshData();
       }
@@ -114,14 +114,14 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.persistSessionHistory();
   }
 
-  // ===== Patient mode =====
+  
   private loadPatientMode() {
     try {
       this.isPatientMode = localStorage.getItem('patientMode') === 'true';
     } catch { this.isPatientMode = false; }
   }
 
-  // ===== Data IO (Objects only) =====
+  
   private storageKey(): string {
     const user = this.firebaseService.getCurrentUser();
     const uid = user ? user.uid : 'anon';
@@ -135,9 +135,9 @@ export class ObjectsPage implements OnInit, OnDestroy {
     localStorage.setItem(this.storageKey(), JSON.stringify(cards));
   }
 
-  // legacy handler removed; Firebase subscription is the single source now
+  
 
-  // ===== Card navigation =====
+  
   setCard(index: number) {
     if (this.objectCards.length === 0) {
       this.currentCard = null;
@@ -153,7 +153,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
   nextCard() { this.setCard(this.currentIndex + 1); }
   prevCard() { this.setCard(this.currentIndex - 1); }
 
-  // ===== Skip (recorded) =====
+  
   skipCurrent() {
     if (!this.currentCard) return;
     this.skipCount++;
@@ -161,7 +161,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.nextCard();
   }
 
-  // ===== Audio Validation =====
+  
   private isValidAudioSource(src: string): boolean {
     if (!src) return false;
     if (src.startsWith('data:audio/')) return true;
@@ -173,7 +173,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     return false;
   }
 
-  // ===== Audio =====
+  
   private buildPlayer(src?: string, storedDuration?: number) {
     this.stopAudio();
 
@@ -207,7 +207,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     });
 
     this.currentAudio.addEventListener('timeupdate', () => {
-      // Round to 2 decimal places to avoid micro-updates causing change detection errors
+      
       const newTime = Math.round((this.currentAudio?.currentTime || 0) * 100) / 100;
       if (Math.abs(newTime - this.currentTime) >= 0.1) {
         this.currentTime = newTime;
@@ -248,11 +248,11 @@ export class ObjectsPage implements OnInit, OnDestroy {
   }
 
   private startRaf() {
-    // Disabled requestAnimationFrame to avoid ExpressionChangedAfterItHasBeenCheckedError
-    // The timeupdate event will handle currentTime updates
+    
+    
   }
   private stopRaf() {
-    // No longer needed since we're not using requestAnimationFrame
+    
   }
 
   stopAudio() {
@@ -284,7 +284,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     return `${min}:${sec < 10 ? '0' : ''}${sec}`;
   }
 
-  // ===== Add / Delete =====
+  
 
   async deleteCurrentCard() {
     if (!this.currentCard) return;
@@ -299,12 +299,12 @@ export class ObjectsPage implements OnInit, OnDestroy {
           role: 'destructive',
           handler: async () => {
             try {
-              // Delete from Firebase using the card ID and category
+              
               if (this.currentCard?.id) {
                 await this.firebaseService.deleteFlashcard(this.currentCard.id, 'objects');
               }
 
-              // Update local state
+              
               const idx = this.currentIndex;
               const list = this.getCards();
               list.splice(idx, 1);
@@ -318,7 +318,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
                 this.stopAudio();
               }
 
-              // Show success confirmation
+              
               const successAlert = await this.alertCtrl.create({
                 header: 'Success!',
                 message: 'Object deleted successfully!',
@@ -326,7 +326,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
               });
               await successAlert.present();
 
-              // Notify other pages that a card was deleted
+              
               window.dispatchEvent(new CustomEvent('card-deleted', { 
                 detail: { cardId: this.currentCard?.id, category: 'objects' } 
               }));
@@ -350,7 +350,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
   async editCurrentCard() {
     if (!this.currentCard) return;
 
-    // Navigate to add-flashcard page with edit mode
+    
     this.router.navigate(['/add-flashcard'], {
       queryParams: {
         defaultCategory: 'objects',
@@ -367,7 +367,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.router.navigate(['/memory-categories']);
   }
 
-  // ===== Persist session stats =====
+  
   private persistSessionHistory() {
     try {
       const key = 'objectsViewHistory';
@@ -385,7 +385,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
   private attachFlashcardsSubscription() {
     try {
       this.flashcardsUnsub?.();
-      // Use structured game flashcards subscription which merges structured + flat collections
+      
       this.flashcardsUnsub = (this.firebaseService as any).subscribeToGameFlashcards?.(async (all: any[]) => {
         const objs = (all || []).filter((c: any) => (c?.category || '').toLowerCase() === 'objects');
         const seen = new Set<string>();
@@ -393,20 +393,20 @@ export class ObjectsPage implements OnInit, OnDestroy {
           .map((c: any) => ({ id: c.id, label: c.label, image: c.src || c.image, audio: c.audio || undefined, duration: Number(c.duration || 0) }))
           .filter((c: any) => { const key = `${(c.label||'').toLowerCase()}::${c.image||''}`; if (seen.has(key)) return false; seen.add(key); return true; });
         
-        // Update local storage for offline support
+        
         this.saveCards(mapped);
         
         this.objectCards = mapped;
         if (this.objectCards.length > 0 && !this.currentCard) this.setCard(0);
         
-        console.log(`📦 Objects page: Loaded ${mapped.length} objects flashcards from Firebase`);
+        
       });
     } catch (e) {
       console.error('Failed to attach flashcards subscription:', e);
     }
   }
 
-  // Image modal methods
+  
   openImageModal() {
     if (this.currentCard?.image) {
       this.isImageModalOpen = true;
@@ -417,9 +417,9 @@ export class ObjectsPage implements OnInit, OnDestroy {
     this.isImageModalOpen = false;
   }
 
-  // Manual refresh method
+  
   async refreshData() {
-    console.log('📦 Objects page: Manual refresh triggered');
+    
     this.objectCards = this.getCards();
     if (this.objectCards.length > 0) {
       this.setCard(0);
@@ -429,25 +429,25 @@ export class ObjectsPage implements OnInit, OnDestroy {
     }
     this.attachFlashcardsSubscription();
     
-    // If no cards found, try direct loading as fallback
+    
     if (this.objectCards.length === 0) {
-      console.log('📦 Objects page: No cards found, trying direct loading...');
+      
       await this.loadFlashcardsDirectly();
     }
   }
 
-  // Direct Firebase loading as fallback
+  
   async loadFlashcardsDirectly() {
     try {
       const user = this.firebaseService.getCurrentUser();
       if (!user) {
-        console.warn('📦 Objects page: No user for direct loading');
+        console.warn(' Objects page: No user for direct loading');
         return;
       }
 
-      console.log('📦 Objects page: Loading flashcards directly from Firebase');
       
-      // Import Firebase functions dynamically
+      
+      
       const { getDocs, collection, query, orderBy } = await import('@angular/fire/firestore');
       const { getFirestore } = await import('@angular/fire/firestore');
       
@@ -464,7 +464,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
         duration: doc.data()['duration'] || 0
       }));
 
-      console.log('📦 Objects page: Direct load result:', cards.length, 'cards');
+      
       
       if (cards.length > 0) {
         this.objectCards = cards;
@@ -472,7 +472,7 @@ export class ObjectsPage implements OnInit, OnDestroy {
         if (!this.currentCard) this.setCard(0);
       }
     } catch (error) {
-      console.error('📦 Objects page: Direct loading failed:', error);
+      console.error(' Objects page: Direct loading failed:', error);
     }
   }
 }

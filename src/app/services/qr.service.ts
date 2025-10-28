@@ -10,7 +10,7 @@ interface ScanResult {
 export class QrService {
   constructor() { }
 
-  /** Try scanning using available runtime plugins; fallback to prompt paste */
+  
   async scan(): Promise<ScanResult> {
     const anyWin: any = window as any;
     const plugin = anyWin?.Capacitor?.Plugins?.BarcodeScanner || anyWin?.BarcodeScanner;
@@ -20,7 +20,7 @@ export class QrService {
         const text: string = (res?.barcodes?.[0]?.rawValue) || res?.content || res?.text || '';
         return { text: text || '' };
       } catch {
-        // continue to fallback
+        
       }
     }
     const pasted = prompt('Scanner unavailable. Paste QR text or security code:') || '';
