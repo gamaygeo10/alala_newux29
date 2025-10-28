@@ -324,6 +324,10 @@
     height: 48px;
     transition: none;
     
+    ion-icon[slot="start"] {
+      font-size: 24px;
+    }
+    
     &:hover {
       --background: rgba(121, 68, 148, 0.1);
       --border-color: #794494;

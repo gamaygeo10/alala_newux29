@@ -2,48 +2,77 @@
 
 
 .lavender-content {
-  --background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 50%, #ede8ff 100%);
+  --ion-background-color: #faf8ff;
+  --ion-text-color: #2d1b69;
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #faf8ff 0%, #f3f0ff 50%, #ede8ff 100%);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #c966ff 0%, #7d92f1 100%);
+  position: relative;
 }
 
 .lavender-container {
-  padding: 16px;
-  background: transparent;
-  min-height: calc(100vh - 56px - 80px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  min-height: calc(100vh - 80px);
+  padding: 16px;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 100px;
 }
 
 
-.lavender-toolbar {
-  --background: linear-gradient(135deg, #794494 0%, #794494 50%, #794494 100%);
-  --color: white;
-  --border-width: 0;
-  box-shadow: 0 4px 20px rgba(121, 68, 148, 0.3);
-}
-
-.lavender-title {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: white;
-  letter-spacing: 0.5px;
-}
-
-.back-btn {
-  --color: white;
-  --background: rgba(255,255,255,0.15);
-  --ripple-color: rgba(255,255,255,0.1);
-  --border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  margin: 0 4px;
-  backdrop-filter: blur(10px);
+.welcome-section {
+  flex-shrink: 0;
   
-  ion-icon {
-    font-size: 1.2rem;
+  .welcome-content {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .back-btn {}
+  
+  .welcome-icon {
+    background: transparent;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: none;
+    
+    ion-icon {
+      color: #794494;
+      font-size: 32px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
   }
 }
 

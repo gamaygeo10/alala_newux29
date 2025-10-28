@@ -1,5 +1,5 @@
 .signup-content {
-  --background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
+  --background: linear-gradient(135deg, #c966ff 0%, #7d92f1 100%);
 }
 
 .signup-container {
@@ -7,9 +7,9 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 20px;
   overflow: hidden;
+  gap: 20px;
 }
 
 .background-animation {
@@ -52,20 +52,57 @@
   }
 }
 
-// Animations removed
-
-.header-section {
+.welcome-section {
+  flex-shrink: 0;
+  z-index: 10;
   position: relative;
-  z-index: 1;
-  margin-bottom: 20px;
-
-  .back-btn {
-    --color: white;
-    --background: rgba(255, 255, 255, 0.2);
-    --border-radius: 12px;
-    width: 44px;
-    height: 44px;
-    backdrop-filter: blur(10px);
+  
+  .welcome-content {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
   }
 }
 

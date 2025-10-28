@@ -38,7 +38,7 @@ ion-header ion-title {
 
 
 .login-content {
-  --background: linear-gradient(135deg, #faf5ff 0%, #f3ecff 50%, #f9f2ff 100%);
+  --background: linear-gradient(135deg, #c966ff 0%, #7d92f1 100%);
 }
 
 .login-container {
@@ -46,9 +46,9 @@ ion-header ion-title {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 20px;
   overflow: hidden;
+  gap: 20px;
 }
 
 .background-animation {
@@ -87,6 +87,60 @@ ion-header ion-title {
   }
 }
 
+.welcome-section {
+  flex-shrink: 0;
+  z-index: 10;
+  position: relative;
+  
+  .welcome-content {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(121, 68, 148, 0.15);
+  }
+  
+  .welcome-icon {
+    background: linear-gradient(135deg, #794494, #794494);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(121, 68, 148, 0.3);
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+  
+  .welcome-text {
+    flex: 1;
+    min-width: 0;
+    
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1b69;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0; 
+      font-weight: 500;
+    }
+  }
+}
+
 .logo-section {
   text-align: center;
   margin-bottom: 40px;
@@ -94,26 +148,28 @@ ion-header ion-title {
   position: relative;
 
     .app-logo-container {
-      margin-bottom: 20px;
+      margin-bottom: 15px;
 
       .logo-ring {
-        width: 120px;
-        height: 120px;
+        width: 100px;
+        height: 100px;
         margin: 0 auto;
         border-radius: 50%;
-        background: linear-gradient(135deg, rgba(202,166,255,0.12), rgba(230,201,255,0.12));
-        backdrop-filter: blur(8px);
-        display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 10px 36px rgba(120,64,168,0.08);
-        border: 1px solid rgba(230,220,255,0.5);
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         animation: pulse 3s ease-in-out infinite;
 
-        .app-logo { font-size: 60px; color: #4b1f66; }
+        .app-logo { font-size: 50px; color: white; }
       }
     }
 
   .app-name {
-    font-size: 48px;
+    font-size: 42px;
     font-weight: 700;
     color: white;
     margin: 0;
@@ -123,8 +179,8 @@ ion-header ion-title {
 
   .tagline {
     color: rgba(255, 255, 255, 0.8);
-    font-size: 16px;
-    margin: 10px 0 0 0;
+    font-size: 14px;
+    margin: 8px 0 0 0;
     font-weight: 300;
   }
 }

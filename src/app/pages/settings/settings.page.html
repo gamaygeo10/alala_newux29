@@ -1,17 +1,22 @@
-<ion-header>
-  <ion-toolbar class="lavender-toolbar">
-    <ion-buttons slot="start">
-      <ion-button class="back-btn" routerLink="/home">
-        <ion-icon name="arrow-back"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-title class="lavender-title">Settings</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content class="lavender-content">
   <div class="lavender-container">
     
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <ion-buttons slot="start">
+          <ion-button class="back-btn" fill="clear" (click)="goBack()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+        <div class="welcome-icon">
+          <ion-icon name="settings-outline"></ion-icon>
+        </div>
+        <div class="welcome-text">
+          <h1>Settings</h1>
+          <p>Manage your account settings</p>
+        </div>
+      </div>
+    </div>
     
     <div class="cute-card security-card">
       <div class="card-header" (click)="toggleSection('security')">

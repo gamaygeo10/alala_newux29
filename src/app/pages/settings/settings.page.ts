@@ -660,6 +660,10 @@ export class SettingsPage implements OnInit {
     this.isPatientMode = patientMode === 'true';
   }
 
+  goBack() {
+    this.router.navigate(['/home']);
+  }
+
   
   toggleSection(section: string) {
     this.expandedSections[section] = !this.expandedSections[section];

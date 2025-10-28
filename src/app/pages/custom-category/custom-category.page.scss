@@ -58,16 +58,15 @@
   
   .add-btn {
     --color: #794494;
-    --background: rgba(121, 68, 148, 0.1);
-    --border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
+    --background: transparent;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
     flex-shrink: 0;
     margin: 0;
     
     ion-icon {
-      font-size: 24px;
+      font-size: 32px;
       color: #794494;
     }
   }
@@ -343,6 +342,10 @@ ion-back-button::part(icon) {
   fill: #fff !important;
   stroke: #fff !important;
 }
+
+/* Transparent background + larger icon */
+.icon-btn.settings-btn { --background: transparent; background: transparent; width: 52px; height: 52px; }
+.icon-btn.settings-btn ion-icon { font-size: 32px; }
 
 
 ion-back-button:hover,
