@@ -22,40 +22,16 @@
     </div>
   </div>
   
-  <div class="floating-circles">
-    <div class="floating-circle circle-1"></div>
-    <div class="floating-circle circle-2"></div>
-    <div class="floating-circle circle-3"></div>
-  </div>
-  <div class="floating-elements">
-    <div class="floating-emoji emoji-1">
-      <ion-icon name="grid-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-2">
-      <ion-icon name="star-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-3">
-      <ion-icon name="sparkles-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-4">
-      <ion-icon name="flower-outline"></ion-icon>
-    </div>
-  </div>
-
   <div class="page-body">
     
-    <div *ngIf="!currentCard" class="empty-state-wrapper">
-      <div class="empty-state">
-        <div class="empty-icon">
-          <ion-icon name="grid-outline"></ion-icon>
-        </div>
-        <h2>No Items Yet</h2>
-        <p class="empty-message">Add an item to this category to get started.</p>
-        <ion-button color="primary" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategoryId: id }" expand="block" class="btn-grad-purple big-btn" *ngIf="!isPatientMode">
-          <ion-icon name="add" slot="start"></ion-icon>
-          Add to {{ title }}
-        </ion-button>
-      </div>
+    <div *ngIf="!currentCard" class="empty-state">
+      <ion-icon class="empty-icon" name="grid-outline"></ion-icon>
+      <h2 class="empty-title">No Items yet</h2>
+      <p class="empty-subtitle">Tap the + to add an item.</p>
+      <ion-button class="empty-btn" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategoryId: id }" *ngIf="!isPatientMode">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Add Item
+      </ion-button>
     </div>
 
     

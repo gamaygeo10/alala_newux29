@@ -16,29 +16,7 @@
       </div>
       
     </div>
-  </div>
-
-  
-  <div class="floating-circles">
-    <div class="floating-circle circle-1"></div>
-    <div class="floating-circle circle-2"></div>
-    <div class="floating-circle circle-3"></div>
-  </div>
-
-  <div class="floating-elements">
-    <div class="floating-emoji emoji-1">
-      <ion-icon name="swap-horizontal-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-2">
-      <ion-icon name="checkmark-circle-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-3">
-      <ion-icon name="star-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-4">
-      <ion-icon name="trophy-outline"></ion-icon>
-    </div>
-  </div>
+  </div>  
 
   
   <div class="progress-container" *ngIf="totalQuestions > 0">
@@ -48,18 +26,14 @@
   </div>
 
   
-  <div *ngIf="gameCards.length === 0" class="empty-state-wrapper">
-    <div class="empty-state">
-      <div class="empty-icon">
-        <ion-icon name="swap-horizontal-outline"></ion-icon>
-      </div>
-      <h2>No Cards Yet</h2>
-      <p class="empty-message">Add People, Places, or Objects to start.</p>
-      <ion-button color="primary" routerLink="/home" expand="block" class="glow-button">
-        <ion-icon name="add" slot="start"></ion-icon>
-        Add Cards
-      </ion-button>
-    </div>
+  <div *ngIf="gameCards.length === 0" class="empty-state">
+    <ion-icon class="empty-icon" name="swap-horizontal-outline"></ion-icon>
+    <h2 class="empty-title">No Cards yet</h2>
+    <p class="empty-subtitle">Tap the + to add a memory.</p>
+    <ion-button class="empty-btn" routerLink="/home">
+      <ion-icon name="add" slot="start"></ion-icon>
+      Add Cards
+    </ion-button>
   </div>
 
   

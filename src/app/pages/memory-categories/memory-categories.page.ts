@@ -259,4 +259,8 @@ export class MemoryCategoriesPage implements OnInit, OnDestroy {
       detail: { isPatientMode: this.isPatientMode } 
     }));
   }
+
+  getCategoryIcon(c: UserCategory): string {
+    return c.emoji || 'bookmarks-outline';
+  }
 }

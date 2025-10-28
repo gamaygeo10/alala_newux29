@@ -19,6 +19,18 @@
         
       </div>
     </div>
+    
+    
+    <div class="add-category-section" *ngIf="!isPatientMode">
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        class="add-category-btn"
+        (click)="onAddCategory()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Create New Category
+      </ion-button>
+    </div>
 
     
     <div class="categories-grid">
@@ -27,13 +39,12 @@
       <div class="category-card people-card" routerLink="/people">
         <div class="card-background"></div>
         <div class="card-content">
-          <div class="card-icon">‍‍‍</div>
+          <div class="card-icon">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
           <div class="card-info">
             <h3>People</h3>
             <p>Family & Friends</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
           </div>
         </div>
         <div class="card-glow"></div>
@@ -43,13 +54,12 @@
       <div class="category-card places-card" routerLink="/places">
         <div class="card-background"></div>
         <div class="card-content">
-          <div class="card-icon"></div>
+          <div class="card-icon">
+            <ion-icon name="location-outline"></ion-icon>
+          </div>
           <div class="card-info">
             <h3>Places</h3>
             <p>Special Locations</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
           </div>
         </div>
         <div class="card-glow"></div>
@@ -59,13 +69,12 @@
       <div class="category-card objects-card" routerLink="/objects">
         <div class="card-background"></div>
         <div class="card-content">
-          <div class="card-icon"></div>
+          <div class="card-icon">
+            <ion-icon name="cube-outline"></ion-icon>
+          </div>
           <div class="card-info">
             <h3>Objects</h3>
             <p>Meaningful Items</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
           </div>
         </div>
         <div class="card-glow"></div>
@@ -96,86 +105,17 @@
 
         <div class="card-background"></div>
         <div class="card-content">
-          <div class="card-icon">{{ c.emoji || '️' }}</div>
+          <div class="card-icon">
+            <ion-icon [name]="getCategoryIcon(c)"></ion-icon>
+          </div>
           <div class="card-info">
             <h3>{{ c.name }}</h3>
             <p>{{ c.description || 'Custom category' }}</p>
-          </div>
-          <div class="card-action">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
           </div>
         </div>
         <div class="card-glow"></div>
       </div>
 
     </div>
-
-    
-    <div class="add-category-section" *ngIf="!isPatientMode">
-      <ion-button 
-        expand="block" 
-        fill="outline" 
-        class="add-category-btn"
-        (click)="onAddCategory()">
-        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
-        Create New Category
-      </ion-button>
-    </div>
-
   </div>
 
-
-<div class="caregiver-bottom-nav" *ngIf="!isPatientMode">
-  <div class="nav-container">
-    
-    <div class="nav-item" routerLink="/home">
-      <div class="nav-icon home-icon">
-        <ion-icon name="home"></ion-icon>
-      </div>
-      <span class="nav-label">Home</span>
-    </div>
-    
-    <div class="nav-item active" routerLink="/memory-categories">
-      <div class="nav-icon">
-        <ion-icon name="albums-outline"></ion-icon>
-      </div>
-      <span class="nav-label">Memories</span>
-    </div>
-    
-    <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">
-      <div class="nav-icon">
-        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
-      </div>
-      <span class="nav-label">{{ isPatientMode ? 'Patient' : 'Caregiver' }}</span>
-    </div>
-    
-    <div class="nav-item" routerLink="/settings">
-      <div class="nav-icon">
-        <ion-icon name="settings-outline"></ion-icon>
-      </div>
-      <span class="nav-label">Settings</span>
-    </div>
-    
-    <div class="nav-item" routerLink="/profile">
-      <div class="nav-icon">
-        <ion-icon name="person-outline"></ion-icon>
-      </div>
-      <span class="nav-label">Profile</span>
-    </div>
-
-  </div>
-</div>
-
-
-<div class="patient-bottom-nav" *ngIf="isPatientMode">
-  <div class="nav-container">
-    <div class="nav-item caregiver-mode" (click)="onPatientModeToggle()">
-      <div class="nav-icon caregiver-icon">
-        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
-      </div>
-      <span class="nav-label">{{ isPatientMode ? 'Patient' : 'Caregiver' }}</span>
-    </div>
-  </div>
-</div>
-
-</ion-content>

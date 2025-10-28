@@ -22,46 +22,16 @@
     </div>
   </div>
   
-  <div class="floating-circles">
-    <div class="floating-circle circle-1"></div>
-    <div class="floating-circle circle-2"></div>
-    <div class="floating-circle circle-3"></div>
-  </div>
-  <div class="floating-elements">
-    <div class="floating-emoji emoji-1">
-      <ion-icon name="cube-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-2">
-      <ion-icon name="gift-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-3">
-      <ion-icon name="diamond-outline"></ion-icon>
-    </div>
-    <div class="floating-emoji emoji-4">
-      <ion-icon name="star-outline"></ion-icon>
-    </div>
-  </div>
-
   <div class="page-body" style="padding-bottom: 80px;">
     
-    <div *ngIf="!currentCard" class="empty-state-wrapper">
-      <div class="empty-state">
-        <div class="empty-icon">
-          <ion-icon name="cube-outline"></ion-icon>
-        </div>
-        <h2>No Objects Yet</h2>
-        <p class="empty-message">Add some familiar objects to get started.</p>
-        <ion-button
-          color="primary"
-          [routerLink]="['/add-flashcard']"
-          [queryParams]="{ defaultCategory: 'objects' }"
-          expand="block"
-          class="btn-grad-purple big-btn"
-          *ngIf="!isPatientMode">
-          <ion-icon name="add" slot="start"></ion-icon>
-          Add Object
-        </ion-button>
-      </div>
+    <div *ngIf="!currentCard" class="empty-state">
+      <ion-icon class="empty-icon" name="cube-outline"></ion-icon>
+      <h2 class="empty-title">No Objects yet</h2>
+      <p class="empty-subtitle">Tap the + to add an object.</p>
+      <ion-button class="empty-btn" [routerLink]="['/add-flashcard']" [queryParams]="{ defaultCategory: 'objects' }" *ngIf="!isPatientMode">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Add Object
+      </ion-button>
     </div>
 
     

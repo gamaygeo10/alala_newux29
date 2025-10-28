@@ -113,7 +113,7 @@
   position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: auto;
   .floating-circle {
     position: absolute; border-radius: 50%; opacity: .1;
-    background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
+    background: linear-gradient(135deg, #794494 0%, #794494 100%);
     animation: float 15s ease-in-out infinite;
   }
   .circle-1 { width: 80px; height: 80px; top: 15%; left: 10%; animation-delay: 0s; }
@@ -130,27 +130,62 @@
 .progress-container {
   margin: 20px 16px;
   .progress-bar {
-    height: 8px; background: rgba(201, 168, 246, 0.2); border-radius: 4px; overflow: hidden;
+    height: 8px; background: rgba(121, 68, 148, 0.2); border-radius: 4px; overflow: hidden;
     .progress-fill {
-      height: 100%; background: linear-gradient(90deg, #c9a8f6 0%, #e8c9ff 100%);
+      height: 100%; background: linear-gradient(90deg, #794494 0%, #794494 100%);
       transition: width 0.3s ease; border-radius: 4px;
     }
   }
 }
 
 
-.empty-state-wrapper {
-  display: flex; justify-content: center; align-items: center; min-height: 60vh;
-  .empty-state {
-    text-align: center; padding: 40px 20px; background: white; border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(201, 168, 246, 0.15); border: 2px solid rgba(201, 168, 246, 0.1);
-    .empty-icon { font-size: 48px; margin-bottom: 16px; }
-    h2 { margin: 0 0 8px 0; font-size: 24px; font-weight: 800; color: #1e293b; }
-    .empty-message { margin: 0 0 24px 0; color: #64748b; font-size: 16px; }
-    .glow-button {
-      --background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
-      --color: white; --border-radius: 12px; font-weight: 700;
-      box-shadow: 0 4px 16px rgba(201, 168, 246, 0.3);
+.empty-state {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: transparent;
+  
+  .empty-icon {
+    font-size: 80px;
+    color: #794494;
+    margin-bottom: 24px;
+  }
+  
+  .empty-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #794494;
+    margin-bottom: 12px;
+  }
+  
+  .empty-subtitle {
+    font-size: 16px;
+    color: #794494;
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+  
+  .empty-btn {
+    --color: white;
+    --background: linear-gradient(135deg, #794494 0%, #794494 100%);
+    --border-radius: 24px;
+    --padding-start: 32px;
+    --padding-end: 32px;
+    font-weight: 600;
+    height: 48px;
+    box-shadow: 0 8px 24px rgba(121, 68, 148, 0.3);
+    
+    &:hover {
+      --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(121, 68, 148, 0.4);
     }
   }
 }
@@ -162,10 +197,10 @@
 
 
 .focus-banner {
-  background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
+  background: linear-gradient(135deg, #794494 0%, #794494 100%);
   color: white; padding: 16px 24px; border-radius: 16px; text-align: center;
   font-weight: 700; font-size: 18px; margin-bottom: 24px;
-  box-shadow: 0 4px 16px rgba(201, 168, 246, 0.3);
+  box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
 }
 
 
@@ -173,7 +208,7 @@
   display: flex; justify-content: center; margin-bottom: 32px;
   .question-card {
     background: white; border-radius: 20px; padding: 24px; text-align: center;
-    box-shadow: 0 8px 32px rgba(201, 168, 246, 0.15); border: 2px solid rgba(201, 168, 246, 0.1);
+    box-shadow: 0 8px 32px rgba(121, 68, 148, 0.15); border: 2px solid rgba(121, 68, 148, 0.1);
     max-width: 450px; width: 100%;
     .image-frame {
       width: 380px; height: 380px; margin: 0 auto 20px; border-radius: 16px;
@@ -194,20 +229,20 @@
   .options-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;
     .option-button {
-      background: white; border: 2px solid rgba(201, 168, 246, 0.2); border-radius: 16px;
+      background: white; border: 2px solid rgba(121, 68, 148, 0.2); border-radius: 16px;
       padding: 16px 20px; font-size: 16px; font-weight: 600; color: #1e293b;
-      box-shadow: 0 4px 16px rgba(201, 168, 246, 0.1); transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(121, 68, 148, 0.1); transition: all 0.3s ease;
       cursor: pointer; display: flex; align-items: center; justify-content: space-between;
       &:hover {
-        background: rgba(201, 168, 246, 0.1); border-color: rgba(201, 168, 246, 0.4);
-        box-shadow: 0 6px 20px rgba(201, 168, 246, 0.2); transform: translateY(-2px);
+        background: rgba(121, 68, 148, 0.1); border-color: rgba(121, 68, 148, 0.4);
+        box-shadow: 0 6px 20px rgba(121, 68, 148, 0.2); transform: translateY(-2px);
       }
       .option-text { flex: 1; text-align: left; }
-      .option-caret { font-size: 18px; color: #c9a8f6; }
+      .option-caret { font-size: 18px; color: #794494; }
     }
     .skip-card {
-      background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
-      color: white; border: none; box-shadow: 0 4px 16px rgba(201, 168, 246, 0.3);
+      background: linear-gradient(135deg, #794494 0%, #794494 100%);
+      color: white; border: none; box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
       grid-column: 1 / -1; 
       .skip-content {
         display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -229,11 +264,11 @@
   .picker-card {
     background: white; border-radius: 24px; padding: 24px; max-width: 90%; max-height: 80%;
     overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    border: 2px solid rgba(201, 168, 246, 0.2);
+    border: 2px solid rgba(121, 68, 148, 0.2);
 .picker-topbar {
       display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
   .icon-round {
-        --background: rgba(201, 168, 246, 0.1); --color: #c9a8f6; --border-radius: 50%;
+        --background: rgba(121, 68, 148, 0.1); --color: #794494; --border-radius: 50%;
         width: 40px; height: 40px;
         ion-icon { font-size: 20px; }
       }
@@ -248,21 +283,21 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
       .game-card {
         background: white; border-radius: 16px; padding: 20px; text-align: center;
-        box-shadow: 0 4px 16px rgba(201, 168, 246, 0.1); border: 2px solid rgba(201, 168, 246, 0.1);
+        box-shadow: 0 4px 16px rgba(121, 68, 148, 0.1); border: 2px solid rgba(121, 68, 148, 0.1);
         cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
         &:hover {
-          transform: translateY(-4px); box-shadow: 0 8px 24px rgba(201, 168, 246, 0.2);
-          border-color: rgba(201, 168, 246, 0.3);
+          transform: translateY(-4px); box-shadow: 0 8px 24px rgba(121, 68, 148, 0.2);
+          border-color: rgba(121, 68, 148, 0.3);
         }
         .ribbon {
           position: absolute; top: 8px; right: 8px;
-          background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
+          background: linear-gradient(135deg, #794494 0%, #794494 100%);
           color: white; padding: 4px 8px; border-radius: 8px; font-size: 10px;
           font-weight: 600; text-transform: uppercase;
         }
         .card-glow {
           position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-          background: linear-gradient(135deg, rgba(201, 168, 246, 0.05) 0%, rgba(232, 201, 255, 0.05) 100%);
+          background: linear-gradient(135deg, rgba(121, 68, 148, 0.05) 0%, rgba(121, 68, 148, 0.05) 100%);
           opacity: 0; transition: opacity 0.3s ease;
         }
         &:hover .card-glow { opacity: 1; }
@@ -270,14 +305,14 @@
           margin-bottom: 12px;
           ion-icon {
             font-size: 32px;
-            color: #c9a8f6;
+            color: #794494;
           }
         }
         h3 { margin: 0 0 8px 0; font-size: 18px; font-weight: 700; color: #1e293b; }
         p { margin: 0 0 12px 0; font-size: 14px; color: #64748b; }
         .stats {
           display: flex; align-items: center; justify-content: center; gap: 6px;
-          font-size: 12px; color: #c9a8f6; font-weight: 600;
+          font-size: 12px; color: #794494; font-weight: 600;
           ion-icon { font-size: 14px; }
         }
       }
@@ -297,7 +332,7 @@
     text-align: center;
     max-width: 90%; 
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    border: 2px solid rgba(201, 168, 246, 0.2);
+    border: 2px solid rgba(121, 68, 148, 0.2);
     
     
     aspect-ratio: 1;
@@ -327,16 +362,16 @@
       }
     }
     .result-answer {
-      background: rgba(201, 168, 246, 0.1); border-radius: 12px; padding: 16px; margin-bottom: 24px;
+      background: rgba(121, 68, 148, 0.1); border-radius: 12px; padding: 16px; margin-bottom: 24px;
       .answer-label { font-size: 14px; color: #64748b; margin-bottom: 4px; }
       .answer-value { font-size: 18px; font-weight: 700; color: #10b981; }
     }
     .btn-grad-purple {
-      --background: linear-gradient(135deg, #c9a8f6 0%, #e8c9ff 100%);
-      --color: white; --border-radius: 16px; --box-shadow: 0 8px 24px rgba(201, 168, 246, 0.3);
+      --background: linear-gradient(135deg, #794494 0%, #794494 100%);
+      --color: white; --border-radius: 16px; --box-shadow: 0 8px 24px rgba(121, 68, 148, 0.3);
       font-weight: 600; height: 48px;
       &:hover {
-        --box-shadow: 0 12px 32px rgba(201, 168, 246, 0.4); transform: translateY(-2px);
+        --box-shadow: 0 12px 32px rgba(121, 68, 148, 0.4); transform: translateY(-2px);
       }
     }
   }

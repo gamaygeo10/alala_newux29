@@ -22,16 +22,17 @@
 }
 
 .back-btn {
-  --background: rgba(255,255,255,0.15) !important;
-  --color: white !important;
-  --border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  backdrop-filter: blur(10px);
+  --color: #794494;
+  --background: transparent;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  flex-shrink: 0;
+  margin: 0;
   
   ion-icon {
-    font-size: 20px;
-    color: white !important;
+    font-size: 24px;
+    color: #794494;
   }
 }
 
@@ -314,44 +315,50 @@
 
 
 .empty-state {
-  flex: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
   text-align: center;
   
   .empty-icon {
-    font-size: 64px;
+    font-size: 80px;
     color: #794494;
-    margin-bottom: 16px;
+    margin-bottom: 24px;
   }
   
   .empty-title {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
-    color: #2d1b69;
-    margin-bottom: 8px;
+    color: #794494;
+    margin-bottom: 12px;
   }
   
   .empty-subtitle {
     font-size: 16px;
-    color: #6b7280;
-    margin-bottom: 24px;
+    color: #794494;
+    margin-bottom: 32px;
+    opacity: 0.85;
   }
   
   .empty-btn {
-    --background: linear-gradient(135deg, #794494 0%, #794494 100%);
     --color: white;
-    --border-radius: 16px;
-    --box-shadow: 0 4px 16px rgba(121, 68, 148, 0.3);
+    --background: linear-gradient(135deg, #794494 0%, #794494 100%);
+    --border-radius: 24px;
+    --padding-start: 32px;
+    --padding-end: 32px;
     font-weight: 600;
     height: 48px;
+    box-shadow: 0 8px 24px rgba(121, 68, 148, 0.3);
     
     &:hover {
       --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
       transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(121, 68, 148, 0.4);
     }
   }
 }
@@ -896,19 +903,6 @@
 }
 
 
-.empty-state-wrapper {
-  display: flex; align-items: center; justify-content: center;
-  height: calc(100vh - 64px); padding: 16px;
-}
-.empty-state {
-  background: rgba(255,255,255,.96);
-  border-radius: 20px; padding: 40px; text-align: center;
-  width: 100%; max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
-}
-.empty-icon { font-size: 72px; margin-bottom: 12px; color: #8b9dc3; }
-.empty-state h2 { margin: 0 0 10px; color: #000; font-weight: 900; }
-.empty-message { margin: 6px 0 18px; color: #666; }
 
 
 .reels-container {

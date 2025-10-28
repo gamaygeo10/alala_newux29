@@ -66,6 +66,21 @@
       color: #794494;
     }
   }
+  
+  .back-btn {
+    --color: #794494;
+    --background: transparent;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    flex-shrink: 0;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 24px;
+      color: #794494;
+    }
+  }
 }
 
 
@@ -367,44 +382,56 @@
 
 
 .empty-state {
-  flex: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px 20px;
+  padding: 20px;
+  background: transparent;
   
   .empty-icon {
-    font-size: 64px;
-    margin-bottom: 16px;
-    opacity: 0.6;
-  }
-  
-  .empty-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #2d1b69;
-    margin-bottom: 8px;
-  }
-  
-  .empty-subtitle {
-    font-size: 14px;
-    color: #6b7280;
+    font-size: 80px;
+    color: #794494;
     margin-bottom: 24px;
   }
   
-  .empty-action {
+  .empty-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #794494;
+    margin-bottom: 12px;
+  }
+  
+  .empty-subtitle {
+    font-size: 16px;
+    color: #794494;
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+  
+  .empty-btn {
     --color: white;
-    --background: linear-gradient(135deg, #794494, #794494);
-    --border-radius: 12px;
+    --background: linear-gradient(135deg, #794494 0%, #794494 100%);
+    --border-radius: 24px;
+    --padding-start: 32px;
+    --padding-end: 32px;
     font-weight: 600;
+    height: 48px;
+    box-shadow: 0 8px 24px rgba(121, 68, 148, 0.3);
     
     &:hover {
-      --background: linear-gradient(135deg, #794494, #794494);
+      --background: linear-gradient(135deg, #794494 0%, #9333ea 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(121, 68, 148, 0.4);
     }
   }
 }
+
 
 
 .select-multiple-fab {

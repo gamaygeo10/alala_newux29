@@ -15,9 +15,6 @@
           <h1>Photo Memories</h1>
           <p>Browse your captured moments</p>
         </div>
-        <ion-button routerLink="/settings" class="settings-btn" fill="clear" *ngIf="!isPatientMode" aria-label="Settings">
-          <ion-icon name="settings-outline"></ion-icon>
-        </ion-button>
       </div>
     </div>
 
@@ -78,15 +75,13 @@
     </ion-fab>
 
     
-    <div class="empty-state" *ngIf="cards.length === 0">
-      <div class="empty-icon">
-        <ion-icon name="camera-outline"></ion-icon>
-      </div>
-      <h2 class="empty-title">No photos yet</h2>
-      <p class="empty-subtitle">Start adding photos to create your memory collection</p>
-      <ion-button expand="block" class="empty-action" routerLink="/add-flashcard">
-        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
-        Add Your First Photo
+    <div *ngIf="cards.length === 0" class="empty-state">
+      <ion-icon class="empty-icon" name="images-outline"></ion-icon>
+      <h2 class="empty-title">No Photos yet</h2>
+      <p class="empty-subtitle">Tap the + to add a photo.</p>
+      <ion-button class="empty-btn" *ngIf="!isPatientMode" routerLink="/add-flashcard">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Add Photo
       </ion-button>
     </div>
 
